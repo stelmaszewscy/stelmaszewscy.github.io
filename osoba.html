@@ -82,8 +82,9 @@ footer{margin-top:40px;text-align:center;font-family:"Courier New",monospace;fon
     var g=Math.floor(Math.log2(k))+1;
     var span=Math.pow(2,4-g);
     var row=(k-Math.pow(2,g-1))*span+1;
-    var d=(k===1)?{n:o.imie,d:o.daty,m:o.miejsca}:((o.tablica&&o.tablica[k])||{});
-    var c=el("div","p"+(d.n?"":" empty")+(d.h?" hip":""));
+var a=(k===1)?[o.imie,o.daty,o.miejsca,""]:((o.tablica&&o.tablica[k])||[]);
+var d={n:a[0],d:a[1],m:a[2],z:a[3]};
+   var c=el("div","p"+(d.n?"":" empty")+(d.h?" hip":""));
     c.style.gridColumn=String(g);
     c.style.gridRow=row+" / span "+span;
     c.appendChild(el("span","n",String(k)));
@@ -91,6 +92,7 @@ footer{margin-top:40px;text-align:center;font-family:"Courier New",monospace;fon
       c.appendChild(el("b","",d.n));
       if(d.d)c.appendChild(el("span","d",d.d));
       if(d.m)c.appendChild(el("span","m",d.m));
+     if(d.z)c.appendChild(el("span","m",d.z));
       if(d.h)c.appendChild(el("span","m","hipoteza"));
     }else{
       c.appendChild(el("span","","brak danych"));
@@ -99,6 +101,29 @@ footer{margin-top:40px;text-align:center;font-family:"Courier New",monospace;fon
   }
   scroll.appendChild(ped);
   app.appendChild(scroll);
+ var tab=o.tablica||{},maxk=0;
+Object.keys(tab).forEach(function(k){maxk=Math.max(maxk,+k);});
+var maxg=Math.floor(Math.log2(maxk||1))+1;
+if(maxg>4){
+  app.appendChild(el("h2","","Dalsze pokolenia przodków"));
+  app.appendChild(el("p","note","Lista według numerów Sosa. Rodzice osoby o numerze N mają numery 2N (ojciec) i 2N+1 (matka)."));
+  for(var gg=5;gg<=maxg;gg++){
+    var ks=Object.keys(tab).map(Number).filter(function(k){return Math.floor(Math.log2(k))+1===gg;}).sort(function(x,y){return x-y;});
+    if(!ks.length)continue;
+    app.appendChild(el("h3","gen","Pokolenie "+gg+" ("+ks.length+" os.)"));
+    var gl=el("ul","gl");
+    ks.forEach(function(k){
+      var p=tab[k],li=el("li");
+      li.appendChild(el("span","sn",k+". "));
+      li.appendChild(el("b","",p[0]));
+      if(p[1])li.appendChild(document.createTextNode(", "+p[1]));
+      var extra=[p[2],p[3]].filter(Boolean).join("; ");
+      if(extra)li.appendChild(el("span","mm",extra));
+      gl.appendChild(li);
+    });
+    app.appendChild(gl);
+  }
+}
 
   if(o.zrodla&&o.zrodla.length){
     app.appendChild(el("h2","","Źródła"));

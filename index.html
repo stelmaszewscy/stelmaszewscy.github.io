@@ -139,6 +139,79 @@ footer{
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
   a.card{display:block;color:inherit;text-decoration:none}
 .card .dates{font-family:"Courier New",monospace;font-size:.85rem;color:var(--red)}
+  /* mapa rodzinna */
+.map-box{
+  position:relative; margin-top:16px;
+  border:2px solid var(--line); box-shadow:6px 6px 0 var(--shadow);
+  background:var(--paper2); overflow:hidden;
+}
+.map-box img{
+  display:block; width:100%; height:auto;
+  filter:sepia(.12) contrast(1.02);
+  transition:filter .6s;
+}
+body.night .map-box img{filter:brightness(.82) contrast(1.08) sepia(.2)}
+
+.pin{
+  position:absolute; transform:translate(-50%,-35%);
+  display:flex; flex-direction:column; align-items:center;
+  background:none; border:none; padding:0; cursor:pointer; z-index:10;
+  transition:transform .15s;
+}
+.pin:hover,.pin.active{transform:translate(-50%,-35%) scale(1.08); z-index:20}
+.pin-num{
+  width:25px; height:25px; border-radius:50%;
+  background:var(--red); color:#f7f1e3; border:2px solid #f7f1e3;
+  font-family:"Courier New",monospace; font-size:13px; font-weight:bold;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:2px 2px 0 rgba(0,0,0,.5);
+}
+.pin.gold .pin-num{background:var(--gold); color:#2b1d12}
+.pin.active .pin-num{box-shadow:0 0 0 3px var(--gold), 3px 3px 0 rgba(0,0,0,.6)}
+.pin-lbl{
+  margin-top:3px; padding:1px 6px;
+  background:#2b1d12; color:#e9dcc0; border:1px solid var(--gold);
+  font-family:"Courier New",monospace; font-size:11px; letter-spacing:.03em;
+  white-space:nowrap; box-shadow:2px 2px 0 rgba(0,0,0,.45);
+}
+
+/* okienko opisu miejsca pod mapą */
+.place-panel{
+  position:relative; margin-top:16px; padding:18px 20px;
+  background:var(--paper2); border:1px solid var(--line);
+  border-left:5px solid var(--red); box-shadow:5px 5px 0 var(--shadow);
+}
+.place-panel.gold{border-left-color:var(--gold)}
+.place-panel::before{
+  content:""; position:absolute; inset:5px; border:1px dashed var(--line);
+  pointer-events:none; opacity:.55;
+}
+.place-head{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.place-badge{
+  width:26px; height:26px; border-radius:50%;
+  background:var(--red); color:#f7f1e3;
+  font-family:"Courier New",monospace; font-weight:bold; font-size:13px;
+  display:inline-flex; align-items:center; justify-content:center;
+}
+.place-panel.gold .place-badge{background:var(--gold); color:#2b1d12}
+.place-head h3{margin:0; font-size:1.35rem; font-variant:small-caps}
+.place-period{
+  font-family:"Courier New",monospace; font-size:.82rem;
+  color:var(--red); text-transform:uppercase; letter-spacing:.08em;
+}
+.place-body p{margin:.65em 0 0; max-width:72ch}
+.place-empty{font-style:italic; opacity:.75}
+.place-links{
+  margin-top:12px; padding-top:10px; border-top:1px dashed var(--line);
+  font-family:"Courier New",monospace; font-size:.82rem;
+}
+.place-links a{color:var(--red); text-decoration:none; border-bottom:1px solid var(--red); margin-right:12px}
+.place-links a:hover{background:var(--red); color:var(--paper)}
+
+@media (max-width:600px){
+  .pin-num{width:20px; height:20px; font-size:11px}
+  .pin-lbl{font-size:9px; padding:1px 4px}
+}
 </style>
 </head>
 <body>
@@ -187,7 +260,23 @@ footer{
   <p id="none" class="hide"><i>Brak wyników. W księdze nie ma takiej pozycji.</i></p>
 
   <div class="rule"></div>
+<h2>Geografia rodu</h2>
+  <p class="lead">Kliknij wybrany punkt na mapie, aby otworzyć zapiski z dziejów rodziny w danym miejscu.</p>
 
+  <div class="map-box">
+    <img src="mapa.jpg" alt="Mapa miejsc związanych z rodziną Stelmaszewskich">
+    <div id="map-pins"></div>
+  </div>
+
+  <div class="place-panel" id="place-panel">
+    <div class="place-head">
+      <span class="place-badge" id="place-num">1</span>
+      <h3 id="place-name">Gdynia</h3>
+      <span class="place-period" id="place-period"></span>
+    </div>
+    <div class="place-body" id="place-body"></div>
+    <div class="place-links hide" id="place-links"></div>
+  </div>
   <h2>Pełne drzewo</h2>
   <p class="lead">Szczegółowe drzewo z wyszukiwarką znajdziesz na Geneanet. Osoby żyjące są tam ukryte.</p>
   <a class="btn" href="https://gw.geneanet.org/stelmach_w" target="_blank" rel="noopener">Otwórz drzewo</a>
@@ -258,6 +347,93 @@ var facts=[
   "Granice parafii nie pytały rodzin o zdanie."
 ];
 document.getElementById("fact").textContent="\u201E"+facts[Math.floor(Math.random()*facts.length)]+"\u201D";
+  // renderowanie kart osób z dane.js (jeśli #grid jest pusty)
+(function(){
+  var grid=document.getElementById("grid");
+  if(grid && !grid.children.length && window.OSOBY){
+    OSOBY.forEach(function(o){
+      var a=document.createElement("a");
+      a.className="card";
+      a.href="osoba.html?id="+encodeURIComponent(o.id);
+      a.innerHTML=
+        '<div class="where">'+(o.region||o.rola)+'</div>'+
+        '<h3>'+o.imie+'</h3>'+
+        '<div class="dates">'+o.daty+'</div>'+
+        '<p>'+o.krotko+'</p>';
+      grid.appendChild(a);
+    });
+    cards=document.querySelectorAll(".card");
+  }
+})();
+
+// interaktywna mapa miejsc
+(function(){
+  if(!window.MIEJSCA) return;
+  var layer=document.getElementById("map-pins");
+  var panel=document.getElementById("place-panel");
+  var pNum=document.getElementById("place-num");
+  var pName=document.getElementById("place-name");
+  var pPeriod=document.getElementById("place-period");
+  var pBody=document.getElementById("place-body");
+  var pLinks=document.getElementById("place-links");
+
+  function openPlace(m){
+    layer.querySelectorAll(".pin").forEach(function(b){
+      b.classList.toggle("active", Number(b.dataset.id)===m.id);
+    });
+    panel.classList.toggle("gold", Boolean(m.zlota));
+    pNum.textContent=m.id;
+    pName.textContent=m.nazwa;
+    pPeriod.textContent=m.okres ? "\u00B7 "+m.okres : "";
+
+    pBody.innerHTML="";
+    if(m.opis && m.opis.length){
+      m.opis.forEach(function(txt){
+        var p=document.createElement("p");
+        p.textContent=txt;
+        pBody.appendChild(p);
+      });
+    }else{
+      var empty=document.createElement("p");
+      empty.className="place-empty";
+      empty.textContent="Karta miejsca gotowa do uzupełnienia w pliku dane.js.";
+      pBody.appendChild(empty);
+    }
+
+    pLinks.innerHTML="";
+    if(m.osoby && m.osoby.length && window.OSOBY){
+      var label=document.createElement("span");
+      label.textContent="Powiązane karty: ";
+      pLinks.appendChild(label);
+      m.osoby.forEach(function(oid){
+        var os=OSOBY.find(function(x){return x.id===oid;});
+        if(os){
+          var link=document.createElement("a");
+          link.href="osoba.html?id="+encodeURIComponent(os.id);
+          link.textContent=os.imie;
+          pLinks.appendChild(link);
+        }
+      });
+      pLinks.classList.remove("hide");
+    }else{
+      pLinks.classList.add("hide");
+    }
+  }
+
+  MIEJSCA.forEach(function(m){
+    var btn=document.createElement("button");
+    btn.type="button";
+    btn.className="pin"+(m.zlota?" gold":"");
+    btn.dataset.id=m.id;
+    btn.style.left=m.x+"%";
+    btn.style.top=m.y+"%";
+    btn.innerHTML='<span class="pin-num">'+m.id+'</span><span class="pin-lbl">'+m.nazwa+'</span>';
+    btn.addEventListener("click",function(){openPlace(m);});
+    layer.appendChild(btn);
+  });
+
+  openPlace(MIEJSCA[0]);
+})();
 </script>
 </body>
 </html>

@@ -137,6 +137,8 @@ footer{
 }
 @media (max-width:600px){ .stamp{position:static; display:inline-block; margin-top:10px} }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  a.card{display:block;color:inherit;text-decoration:none}
+.card .dates{font-family:"Courier New",monospace;font-size:.85rem;color:var(--red)}
 </style>
 </head>
 <body>
@@ -177,42 +179,11 @@ footer{
     <div class="stat"><b data-n="3">0</b><small>kontynenty</small></div>
   </div>
 
-  <h2>Linie rodowe</h2>
-  <p>Wpisz nazwisko lub region, aby przefiltrować księgę.</p>
-  <input class="search" id="q" type="search" placeholder="np. Warmia, Kujawy, Świniarski...">
-
-  <div class="grid" id="grid">
-    <article class="card">
-      <div class="where">Wielkopolska</div>
-      <h3>Stelmaszewscy / Stelmaszakowie</h3>
-      <p>Parafia Sławno i okolice. Kształtowanie się nazwisk pod administracją pruską.</p>
-    </article>
-    <article class="card">
-      <div class="where">Warmia</div>
-      <h3>Świniarscy</h3>
-      <p>Linia warmińska. Zapisy ustalone ze źródeł, pytania otwarte wyraźnie oznaczone.</p>
-    </article>
-    <article class="card">
-      <div class="where">Kujawy / Pomorze</div>
-      <h3>Czapiewscy</h3>
-      <p>Rodziny chłopskie i ich wędrówki między parafiami.</p>
-    </article>
-    <article class="card">
-      <div class="where">Kujawy / Brazylia</div>
-      <h3>Teledzińscy</h3>
-      <p>Od Kujaw przez emigrację za ocean. Zapisy w wersji polskiej i zlatynizowanej.</p>
-    </article>
-    <article class="card">
-      <div class="where">Kopaniarze</div>
-      <h3>Laskowscy i Kuchańscy</h3>
-      <p>Linia z okolic Kopaniarzy, w trakcie porządkowania.</p>
-    </article>
-    <article class="card">
-      <div class="where">Wołyń</div>
-      <h3>Kasprowiczowie</h3>
-      <p>Wsie wołyńskie i ich mieszkańcy. Prace oparte na metrykach.</p>
-    </article>
-  </div>
+ <h2>Pradziadkowie i prababcie</h2>
+<p>Wybierz osobę, aby zobaczyć tablicę przodków i opis rodziny. Możesz też filtrować po nazwisku lub regionie.</p>
+<input class="search" id="q" type="search" placeholder="np. Czapiewska, Warmia, Wołyń...">
+<div class="grid" id="grid"></div>
+<p id="none" class="hide"><i>Brak wyników. W księdze nie ma takiej pozycji.</i></p>
   <p id="none" class="hide"><i>Brak wyników. W księdze nie ma takiej pozycji.</i></p>
 
   <div class="rule"></div>
@@ -228,7 +199,7 @@ footer{
     Archiwum rodzinne Stelmaszewskich &middot; Księga w opracowaniu &middot; <span id="year"></span>
   </footer>
 </div>
-
+<script src="dane.js"></script>
 <script>
 // maszyna do pisania
 (function(){

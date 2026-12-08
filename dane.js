@@ -327,20 +327,23 @@ window.MIEJSCA = [
     x: 44.6,
     y: 19.8,
     zlota: true,
-    okres: "",
+    okres: "od 1938 r.",
     opis: [
-      // Wpisz akapity opisu, np.:
-      // "Tu wpisz historię rodziny w Gdyni na podstawie dokumentów."
+      "Swiniarscy osiedli w Gdyni w 1938 r. Rok później Jan Medard został zmobilizowany, a 30 listopada 1939 r. jego żonę Stanisławę z czworgiem dzieci wysiedlono do wsi Głuche na Podlasiu. Wrócili latem 1945 r. na gruzy własnego domu.",
+      "Po wojnie Gdynia stała się miejscem rodziny na stałe: zamieszkał tu Franciszek Stelmaszewski (1915-1980), a Maria Teresa z Swiniarskich (1929-2018), lekarz dentysta, mieszkała tu do końca życia. W Gdyni zmarli też Jan Medard (1979) i Stanisława (1981)."
     ],
-    osoby: ["stanislawa-kasprowicz"] // opcjonalne powiązania z kartami z OSOBY
+    osoby: ["jan-medard-swiniarski", "stanislawa-kasprowicz"]
   },
   {
     id: 2,
     nazwa: "Ziemia Gnieźnieńska",
     x: 37.2,
     y: 41.0,
-    okres: "",
-    opis: [],
+    okres: "XVIII w. - ok. 1900",
+    opis: [
+      "Stelmaszewscy, w starszych zapisach Stelmaszakowie, żyli w parafiach Kłecko i Sławno. Karczmarz Jan mieszkał w Witakowicach (1785), potem jako rolnik w Głębokim, gdzie w 1804 r. urodził się jego syn Ignacy. Wnuk Jana, Antoni (1833-1879), był wyrobnikiem dniówkowym, a jego syn Jan przyszedł na świat w 1874 r. w Charbowie.",
+      "Była to rodzina biednych, często migrujących chłopów. Jan ożenił się z Ewą Biernacką 4 listopada 1900 r. w gnieźnieńskiej farze, a po 1902 r. młodzi przenieśli się pod Poznań."
+    ],
     osoby: ["jan-stelmaszewski"]
   },
   {
@@ -348,17 +351,23 @@ window.MIEJSCA = [
     nazwa: "Poznań",
     x: 32.0,
     y: 46.2,
-    okres: "",
-    opis: [],
-    osoby: []
+    okres: "od ok. 1902 r.",
+    opis: [
+      "Jan i Ewa Stelmaszewscy zamieszkali w Żabikowie koło Lubonia. W 1915 r. urodził się tu ich syn Franciszek, ochrzczony w Wirach. Jan zmarł w Luboniu w 1942 r. i został pochowany w Wirach, Ewa zmarła w Luboniu w 1950 r.",
+      "W okolice Poznania przeniósł się też Michał Biernacki (1849-1925), ojciec Ewy, który zmarł w Poznaniu. Po wojnie Franciszek wyjechał do Gdyni."
+    ],
+    osoby: ["jan-stelmaszewski", "ewa-biernacka"]
   },
   {
     id: 4,
     nazwa: "Worczyn",
     x: 94.5,
     y: 61.2,
-    okres: "",
-    opis: [],
+    okres: "XIX w.",
+    opis: [
+      "W Worczynie na Wołyniu 19 listopada 1897 r. urodziła się Stanisława Kasprowicz. Jej rodzina, Kasprowiczowie, Czadowscy i Stadniccy, pochodziła z Wołynia: chłop Piotr Stadnicki z Korytnicy zmarł w 1855 r. na tyfus w szpitalu we Włodzimierzu Wołyńskim.",
+      "To najsłabiej udokumentowana linia w drzewie i czeka na dalsze poszukiwania."
+    ],
     osoby: ["stanislawa-kasprowicz"]
   },
   {
@@ -366,8 +375,11 @@ window.MIEJSCA = [
     nazwa: "Klucz Lubawski",
     x: 59.3,
     y: 29.0,
-    okres: "",
-    opis: [],
+    okres: "XVIII w. - 1899 r.",
+    opis: [
+      "Swiniarscy, Laskowscy i Kochańscy mieszkali w Kopaniarzach, Grabaczu i Napierkach w parafii Rumian. Najstarsze ślady sięgają połowy XVIII w. (Stanisław Kochański, ok. 1745), a Franciszek Swiniarski (zm. 1884) w 1860 r. figuruje jako parobek.",
+      "Jan Medard Swiniarski urodził się w Grabaczu 9 czerwca 1899 r., już po śmierci ojca. Wpisy pochodzą z ksiąg parafii Rumian i USC Kostkowo z czasów zaboru pruskiego."
+    ],
     osoby: ["jan-medard-swiniarski"]
   },
   {
@@ -375,35 +387,46 @@ window.MIEJSCA = [
     nazwa: "Ziemia Gostynińska",
     x: 49.2,
     y: 45.6,
-    okres: "",
-    opis: [],
-    osoby: ["teodozja-czapiewska"]
+    okres: "od XVII w.",
+    opis: [
+      "Leśniewice i Kędziory to gniazdo szlacheckich rodów: Czapiewskich, Klarzyńskich, Pomorskich i Podczaskich. Adam Czapiewski mieszkał w Leśniewicach od 1772 r., jego syn Franciszek Salezy w 1842 r. był właścicielem części Małych Leśniewic, a Dionizy Klarzyński w 1861 r. części wsi Kędziory.",
+      "Roman Czapiewski (1850-1920) jako żołnierz armii carskiej brał udział w wyzwalaniu Bułgarii. Jego córka Teodozja wyszła za Stanisława Czajkę 20 listopada 1926 r. w Gostyninie i oboje spoczywają na tamtejszym cmentarzu parafialnym."
+    ],
+    osoby: ["teodozja-czapiewska", "stanislaw-czajka"]
   },
   {
     id: 7,
     nazwa: "Żychlin",
     x: 52.3,
     y: 50.4,
-    okres: "",
-    opis: [],
-    osoby: []
+    okres: "od ok. 1785 r.",
+    opis: [
+      "W parafii Żychlin, w Rakowcu i Woli Popowej, mieszkali Czajkowie, Nowaccy i Teledzińscy. Byli to chłopi i ludzie pracy najemnej: Ludwik Teledziński (1829-1909) figuruje jako składownik, parobek i fornal, a wdowa Marianna Piesiak jako wyrobnica.",
+      "We Woli Popowej urodził się w 1887 r. Stanisław Czajka, syn robotnika Walentego i Łucji z Teledzińskich."
+    ],
+    osoby: ["stanislaw-czajka"]
   },
   {
     id: 8,
     nazwa: "Kutno",
     x: 45.2,
     y: 50.8,
-    okres: "",
-    opis: [],
-    osoby: []
+    okres: "XVIII-XX w.",
+    opis: [
+      "Wśród bezpośrednich przodków nikt tu nie mieszkał, ale Kutno wraca w księgach. W 1784 r. ślub wzięli tu Bartłomiej Piesiak i Helena Agnieszka Olejnik, przodkowie Stanisława Czajki. W aktach parafii Kutno i Kutno-Łąkoszyn występują też krewni boczni z rodzin Nowackich, Klarzyńskich i Żakowskich."
+    ],
+    osoby: ["stanislaw-czajka"]
   },
   {
     id: 9,
     nazwa: "Kielce",
     x: 69.2,
     y: 66.0,
-    okres: "",
-    opis: [],
-    osoby: []
+    okres: "XVIII-XX w.",
+    opis: [
+      "Okolice Kielc to dwie linie: Jasińscy i Pakulscy z Samsonowa i Niewachlowa (parafia Tumlin), czyli gospodarze, wyrobnicy i służąca, oraz Kiełbasowie, Gutowie i Wiatrowie z Gaworzyny i Pakosławia.",
+      "Stanisława Jasińska urodziła się w Kielcach w 1904 r. (zmarła w Tucholi w 1954 r.), a Jan Kiełczyński (1898-1978) w Gaworzynie, zmarł w Morawicy. Pobrali się 7 czerwca 1925 r."
+    ],
+    osoby: ["stanislawa-jasinska", "jan-kielczynski"]
   }
 ];

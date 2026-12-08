@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archiwum rodzinne Stelmaszewskich</title>
+<meta name="description" content="Archiwum genealogiczne: linie rodowe, źródła i fragmenty drzewa.">
+<style>
+:root{
+  --paper:#e9dcc0; --paper2:#dccba5; --ink:#2b1d12; --red:#8b1e1e;
+  --gold:#a97c20; --line:#6b4f2a; --shadow:rgba(40,25,10,.35);
+}
+body.night{
+  --paper:#2a2118; --paper2:#352a1d; --ink:#eadfc5; --red:#d9694f;
+  --gold:#e0b04a; --line:#b8975a; --shadow:rgba(0,0,0,.6);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif; line-height:1.6;
+  background:
+    radial-gradient(ellipse at 20% 10%,rgba(255,255,255,.18),transparent 55%),
+    radial-gradient(ellipse at 80% 90%,rgba(0,0,0,.18),transparent 55%),
+    repeating-linear-gradient(0deg,rgba(0,0,0,.025) 0 2px,transparent 2px 4px),
+    var(--paper);
+  transition:background-color .6s,color .6s;
+}
+body::after{ /* delikatny efekt CRT/skanów */
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:50;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px);
+  mix-blend-mode:multiply;
+}
+.wrap{max-width:980px; margin:0 auto; padding:24px 18px 60px}
+
+/* pasek górny */
+.topbar{
+  display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
+  font-family:"Courier New",monospace; font-size:.85rem; letter-spacing:.08em;
+  border-top:3px double var(--line); border-bottom:3px double var(--line);
+  padding:8px 4px; text-transform:uppercase;
+}
+.topbar button{
+  font:inherit; color:var(--ink); background:transparent; cursor:pointer;
+  border:1px solid var(--line); padding:3px 10px; text-transform:uppercase;
+}
+.topbar button:hover{background:var(--ink); color:var(--paper)}
+
+/* nagłówek */
+header{text-align:center; padding:46px 10px 30px; position:relative}
+.crest{font-size:3rem; filter:sepia(1) saturate(2); animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+h1{
+  font-size:clamp(2rem,6vw,3.8rem); margin:.2em 0 .1em; letter-spacing:.04em;
+  font-variant:small-caps; text-shadow:2px 2px 0 var(--shadow);
+}
+.type{
+  font-family:"Courier New",monospace; font-size:1.05rem; min-height:1.6em;
+  border-right:2px solid var(--ink); display:inline-block; padding-right:4px;
+  animation:blink .8s steps(1) infinite;
+}
+@keyframes blink{50%{border-color:transparent}}
+.stamp{
+  position:absolute; right:2%; top:18px; transform:rotate(12deg);
+  border:4px double var(--red); color:var(--red); padding:6px 14px;
+  font-family:"Courier New",monospace; font-weight:bold; letter-spacing:.15em;
+  opacity:.8; font-size:.95rem; text-transform:uppercase;
+}
+.rule{
+  height:14px; margin:18px 0;
+  background:
+    linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat,
+    radial-gradient(circle,var(--gold) 3px,transparent 4px) center/18px 14px repeat-x;
+}
+
+/* ticker */
+.ticker{
+  overflow:hidden; white-space:nowrap; border:1px solid var(--line);
+  background:var(--paper2); font-family:"Courier New",monospace; font-size:.9rem;
+}
+.ticker span{display:inline-block; padding:6px 0; padding-left:100%; animation:scroll 40s linear infinite}
+@keyframes scroll{to{transform:translateX(-100%)}}
+.ticker:hover span{animation-play-state:paused}
+
+/* sekcje */
+h2{
+  font-variant:small-caps; font-size:1.7rem; margin:36px 0 6px;
+  border-bottom:1px solid var(--line); padding-bottom:4px;
+}
+.lead{max-width:70ch}
+.search{
+  width:100%; padding:12px 14px; margin:14px 0 4px; font:inherit;
+  background:var(--paper2); color:var(--ink); border:2px solid var(--line);
+  font-family:"Courier New",monospace;
+}
+.search:focus{outline:3px solid var(--gold)}
+
+/* karty linii rodowych */
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:18px; margin-top:16px}
+.card{
+  position:relative; background:var(--paper2); padding:18px 18px 16px;
+  border:1px solid var(--line); box-shadow:5px 5px 0 var(--shadow);
+  transition:transform .25s, box-shadow .25s;
+}
+.card::before{
+  content:""; position:absolute; inset:5px; border:1px dashed var(--line); pointer-events:none; opacity:.6;
+}
+.card:hover{transform:translate(-3px,-3px) rotate(-.4deg); box-shadow:9px 9px 0 var(--shadow)}
+.card h3{margin:0 0 2px; font-size:1.3rem}
+.card .where{font-family:"Courier New",monospace; font-size:.8rem; color:var(--red); text-transform:uppercase; letter-spacing:.08em}
+.card p{margin:.5em 0 0; font-size:.95rem}
+.hide{display:none}
+
+/* statystyki */
+.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; margin-top:16px}
+.stat{text-align:center; border:3px double var(--line); padding:16px 8px; background:var(--paper2)}
+.stat b{display:block; font-size:2.2rem; font-family:"Courier New",monospace; color:var(--red)}
+.stat small{text-transform:uppercase; letter-spacing:.1em; font-size:.7rem}
+
+/* przycisk */
+.btn{
+  display:inline-block; margin:10px 10px 0 0; padding:12px 22px; text-decoration:none;
+  color:var(--paper); background:var(--ink); font-family:"Courier New",monospace;
+  text-transform:uppercase; letter-spacing:.1em; border:2px solid var(--ink);
+  box-shadow:4px 4px 0 var(--red); transition:transform .15s, box-shadow .15s;
+}
+.btn:hover{transform:translate(2px,2px); box-shadow:2px 2px 0 var(--red)}
+.btn.alt{background:transparent; color:var(--ink)}
+
+.quote{
+  margin:30px 0 0; padding:18px 22px; border-left:5px solid var(--red);
+  background:var(--paper2); font-style:italic;
+}
+footer{
+  margin-top:50px; text-align:center; font-family:"Courier New",monospace; font-size:.8rem;
+  border-top:3px double var(--line); padding-top:14px; opacity:.85;
+}
+@media (max-width:600px){ .stamp{position:static; display:inline-block; margin-top:10px} }
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <span id="date">Rejestr rodzinny</span>
+    <span>Księga nr I</span>
+    <button id="lamp" type="button">Zapal lampę</button>
+  </div>
+
+  <header>
+    <div class="stamp">Archiwum</div>
+    <div class="crest">&#9884;</div>
+    <h1>Archiwum rodzinne<br>Stelmaszewskich</h1>
+    <div><span class="type" id="type"></span></div>
+  </header>
+
+  <div class="ticker"><span>
+    &#10022; Księga w opracowaniu &#10022; Zapisy źródłowe zamiast domysłów &#10022;
+    Metryki po łacinie, polsku, niemiecku i rosyjsku &#10022; Linie rodowe z Wielkopolski,
+    Kujaw, Warmii i Wołynia &#10022; Cmentarze w trakcie cyfryzacji &#10022;
+  </span></div>
+
+  <div class="rule"></div>
+
+  <h2>O archiwum</h2>
+  <p class="lead">
+    Zbiór opracowań rodzinnych oparty na dokumentach: metrykach parafialnych, aktach cywilnych
+    i literaturze. Obowiązuje jedna zasada: <b>bez gdybania</b>. Co nie ma źródła, jest
+    oznaczone jako hipoteza albo w ogóle nie trafia do księgi.
+  </p>
+
+  <div class="stats">
+    <div class="stat"><b data-n="3700">0</b><small>osób w bazie</small></div>
+    <div class="stat"><b data-n="5">0</b><small>głównych regionów</small></div>
+    <div class="stat"><b data-n="4">0</b><small>języki metryk</small></div>
+    <div class="stat"><b data-n="3">0</b><small>kontynenty</small></div>
+  </div>
+
+  <h2>Linie rodowe</h2>
+  <p>Wpisz nazwisko lub region, aby przefiltrować księgę.</p>
+  <input class="search" id="q" type="search" placeholder="np. Warmia, Kujawy, Świniarski...">
+
+  <div class="grid" id="grid">
+    <article class="card">
+      <div class="where">Wielkopolska</div>
+      <h3>Stelmaszewscy / Stelmaszakowie</h3>
+      <p>Parafia Sławno i okolice. Kształtowanie się nazwisk pod administracją pruską.</p>
+    </article>
+    <article class="card">
+      <div class="where">Warmia</div>
+      <h3>Świniarscy</h3>
+      <p>Linia warmińska. Zapisy ustalone ze źródeł, pytania otwarte wyraźnie oznaczone.</p>
+    </article>
+    <article class="card">
+      <div class="where">Kujawy / Pomorze</div>
+      <h3>Czapiewscy</h3>
+      <p>Rodziny chłopskie i ich wędrówki między parafiami.</p>
+    </article>
+    <article class="card">
+      <div class="where">Kujawy / Brazylia</div>
+      <h3>Teledzińscy</h3>
+      <p>Od Kujaw przez emigrację za ocean. Zapisy w wersji polskiej i zlatynizowanej.</p>
+    </article>
+    <article class="card">
+      <div class="where">Kopaniarze</div>
+      <h3>Laskowscy i Kuchańscy</h3>
+      <p>Linia z okolic Kopaniarzy, w trakcie porządkowania.</p>
+    </article>
+    <article class="card">
+      <div class="where">Wołyń</div>
+      <h3>Kasprowiczowie</h3>
+      <p>Wsie wołyńskie i ich mieszkańcy. Prace oparte na metrykach.</p>
+    </article>
+  </div>
+  <p id="none" class="hide"><i>Brak wyników. W księdze nie ma takiej pozycji.</i></p>
+
+  <div class="rule"></div>
+
+  <h2>Pełne drzewo</h2>
+  <p class="lead">Szczegółowe drzewo z wyszukiwarką znajdziesz na Geneanet. Osoby żyjące są tam ukryte.</p>
+  <a class="btn" href="https://gw.geneanet.org/stelmach_w" target="_blank" rel="noopener">Otwórz drzewo</a>
+  <a class="btn alt" href="#grid">Wróć do linii</a>
+
+  <div class="quote" id="fact"></div>
+
+  <footer>
+    Archiwum rodzinne Stelmaszewskich &middot; Księga w opracowaniu &middot; <span id="year"></span>
+  </footer>
+</div>
+
+<script>
+// maszyna do pisania
+(function(){
+  var lines=["Księga rodowa. Zapisy ze źródeł.","Wielkopolska, Kujawy, Warmia, Wołyń.","Bez gdybania. Tylko dokumenty."];
+  var el=document.getElementById("type"),i=0,j=0,del=false;
+  function tick(){
+    var s=lines[i];
+    el.textContent=s.slice(0,j);
+    if(!del&&j<s.length){j++;setTimeout(tick,60);}
+    else if(!del){del=true;setTimeout(tick,1600);}
+    else if(j>0){j--;setTimeout(tick,25);}
+    else{del=false;i=(i+1)%lines.length;setTimeout(tick,300);}
+  }
+  tick();
+})();
+
+// liczniki
+document.querySelectorAll("[data-n]").forEach(function(el){
+  var end=+el.dataset.n,t=0,step=Math.max(1,Math.ceil(end/60));
+  var iv=setInterval(function(){
+    t+=step; if(t>=end){t=end;clearInterval(iv);}
+    el.textContent=end>=1000?t.toLocaleString("pl-PL")+"+":t;
+  },25);
+});
+
+// filtr linii
+var q=document.getElementById("q"),cards=document.querySelectorAll(".card"),none=document.getElementById("none");
+q.addEventListener("input",function(){
+  var v=q.value.trim().toLowerCase(),shown=0;
+  cards.forEach(function(c){
+    var ok=c.textContent.toLowerCase().indexOf(v)>-1;
+    c.classList.toggle("hide",!ok); if(ok)shown++;
+  });
+  none.classList.toggle("hide",shown>0);
+});
+
+// tryb lampy
+var lamp=document.getElementById("lamp");
+lamp.addEventListener("click",function(){
+  var n=document.body.classList.toggle("night");
+  lamp.textContent=n?"Zgaś lampę":"Zapal lampę";
+});
+
+// data w starym stylu
+var m=["stycznia","lutego","marca","kwietnia","maja","czerwca","lipca","sierpnia","września","października","listopada","grudnia"];
+var d=new Date();
+document.getElementById("date").textContent="Anno "+d.getFullYear()+", "+d.getDate()+" "+m[d.getMonth()];
+document.getElementById("year").textContent=d.getFullYear();
+
+// losowa myśl archiwisty
+var facts=[
+  "Metryka nie kłamie, ale pisarz bywał zmęczony.",
+  "Nazwisko potrafi zmienić pisownię trzy razy w jednym pokoleniu.",
+  "Brak wpisu to też informacja.",
+  "Dobry przypis jest wart więcej niż piękna legenda.",
+  "Granice parafii nie pytały rodzin o zdanie."
+];
+document.getElementById("fact").textContent="\u201E"+facts[Math.floor(Math.random()*facts.length)]+"\u201D";
+</script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archiwum rodzinne Stelmaszewskich</title>
+<style>
+:root{--paper:#e9dcc0;--paper2:#dccba5;--ink:#2b1d12;--red:#8b1e1e;--line:#6b4f2a;--shadow:rgba(40,25,10,.35)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.6;
+ background:repeating-linear-gradient(0deg,rgba(0,0,0,.025) 0 2px,transparent 2px 4px),var(--paper)}
+.wrap{max-width:980px;margin:0 auto;padding:24px 18px 60px}
+a{color:var(--red)}
+.back{font-family:"Courier New",monospace;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;
+ border-top:3px double var(--line);border-bottom:3px double var(--line);padding:8px 4px;display:block}
+.role{font-family:"Courier New",monospace;color:var(--red);text-transform:uppercase;letter-spacing:.1em;font-size:.85rem;margin-top:28px}
+h1{font-variant:small-caps;font-size:clamp(2rem,6vw,3.2rem);margin:.1em 0;text-shadow:2px 2px 0 var(--shadow)}
+.dates{font-family:"Courier New",monospace;font-size:1.1rem}
+h2{font-variant:small-caps;font-size:1.6rem;margin:34px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.lead{max-width:70ch}
+.note{font-size:.85rem;opacity:.85;margin:4px 0 12px}
+.scroll{overflow-x:auto;padding:4px 4px 12px}
+.heads,.ped{display:grid;grid-template-columns:repeat(4,minmax(180px,1fr));gap:8px 22px;min-width:800px}
+.heads div{font-family:"Courier New",monospace;font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--red)}
+.ped{grid-template-rows:repeat(8,minmax(54px,auto))}
+.p{display:flex;flex-direction:column;justify-content:center;background:var(--paper2);border:1px solid var(--line);
+ padding:6px 24px 6px 10px;position:relative;box-shadow:3px 3px 0 var(--shadow);font-size:.9rem}
+.p b{display:block;line-height:1.25}
+.p .d{font-family:"Courier New",monospace;font-size:.78rem;color:var(--red)}
+.p .m{font-size:.78rem;opacity:.85}
+.p .n{position:absolute;top:2px;right:6px;font-family:"Courier New",monospace;font-size:.65rem;opacity:.55}
+.p.empty{background:transparent;border-style:dashed;box-shadow:none;opacity:.6;font-style:italic}
+.p.hip b{font-style:italic}
+.nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:40px;
+ font-family:"Courier New",monospace;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}
+footer{margin-top:40px;text-align:center;font-family:"Courier New",monospace;font-size:.8rem;
+ border-top:3px double var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">&larr; Wróć do archiwum</a>
+  <div id="app"></div>
+  <footer>Archiwum rodzinne Stelmaszewskich &middot; Zapisy ze źródeł, bez gdybania</footer>
+</div>
+<script src="dane.js"></script>
+<script>
+(function(){
+  var app=document.getElementById("app");
+  var id=new URLSearchParams(location.search).get("id");
+  var i=OSOBY.findIndex(function(x){return x.id===id;});
+  if(i<0){app.innerHTML='<p>Nie znaleziono takiej osoby. <a href="index.html">Wróć do archiwum</a>.</p>';return;}
+  var o=OSOBY[i];
+  document.title=o.imie+" - Archiwum rodzinne Stelmaszewskich";
+
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined&&txt!=="")e.textContent=txt;return e;}
+
+  app.appendChild(el("div","role",o.rola+(o.region?" \u00B7 "+o.region:"")));
+  app.appendChild(el("h1","",o.imie));
+  app.appendChild(el("div","dates",o.daty));
+
+  app.appendChild(el("h2","","Rodzina i historia"));
+  var box=el("div","lead");
+  o.opis.forEach(function(t){box.appendChild(el("p","",t));});
+  app.appendChild(box);
+
+  app.appendChild(el("h2","","Tablica przodków"));
+  app.appendChild(el("p","note","Numeracja jak w Sosa-Stradonitz (taka sama jak na Geneanet): 1 to ta osoba, 2 ojciec, 3 matka, 4-5 dziadkowie ze strony ojca, 6-7 ze strony matki. Kursywa z adnotacją oznacza hipotezę."));
+
+  var scroll=el("div","scroll");
+  var heads=el("div","heads");
+  ["Osoba","Rodzice","Dziadkowie","Pradziadkowie"].forEach(function(h){heads.appendChild(el("div","",h));});
+  scroll.appendChild(heads);
+
+  var ped=el("div","ped");
+  for(var k=1;k<=15;k++){
+    var g=Math.floor(Math.log2(k))+1;
+    var span=Math.pow(2,4-g);
+    var row=(k-Math.pow(2,g-1))*span+1;
+    var d=(k===1)?{n:o.imie,d:o.daty,m:o.miejsca}:((o.tablica&&o.tablica[k])||{});
+    var c=el("div","p"+(d.n?"":" empty")+(d.h?" hip":""));
+    c.style.gridColumn=String(g);
+    c.style.gridRow=row+" / span "+span;
+    c.appendChild(el("span","n",String(k)));
+    if(d.n){
+      c.appendChild(el("b","",d.n));
+      if(d.d)c.appendChild(el("span","d",d.d));
+      if(d.m)c.appendChild(el("span","m",d.m));
+      if(d.h)c.appendChild(el("span","m","hipoteza"));
+    }else{
+      c.appendChild(el("span","","brak danych"));
+    }
+    ped.appendChild(c);
+  }
+  scroll.appendChild(ped);
+  app.appendChild(scroll);
+
+  if(o.zrodla&&o.zrodla.length){
+    app.appendChild(el("h2","","Źródła"));
+    var ul=el("ul");
+    o.zrodla.forEach(function(s){ul.appendChild(el("li","",s));});
+    app.appendChild(ul);
+  }
+
+  var n=OSOBY.length,prev=OSOBY[(i+n-1)%n],next=OSOBY[(i+1)%n];
+  var nav=el("div","nav");
+  var a1=el("a","","\u2190 "+prev.imie);a1.href="osoba.html?id="+encodeURIComponent(prev.id);
+  var a2=el("a","",next.imie+" \u2192");a2.href="osoba.html?id="+encodeURIComponent(next.id);
+  nav.appendChild(a1);nav.appendChild(a2);
+  app.appendChild(nav);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ród - Archiwum rodzinne Stelmaszewskich</title>
+<style>
+:root{--paper:#e9dcc0;--paper2:#dccba5;--ink:#2b1d12;--red:#8b1e1e;--gold:#a97c20;--line:#6b4f2a;--shadow:rgba(40,25,10,.35)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.6;
+ background:repeating-linear-gradient(0deg,rgba(0,0,0,.025) 0 2px,transparent 2px 4px),var(--paper)}
+.wrap{max-width:980px;margin:0 auto;padding:24px 18px 60px}
+a{color:var(--red)}
+.back{font-family:"Courier New",monospace;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;
+ border-top:3px double var(--line);border-bottom:3px double var(--line);padding:8px 4px;display:block}
+.role{font-family:"Courier New",monospace;color:var(--red);text-transform:uppercase;letter-spacing:.1em;font-size:.85rem;margin-top:28px}
+h1{font-variant:small-caps;font-size:clamp(2rem,6vw,3.2rem);margin:.1em 0;text-shadow:2px 2px 0 var(--shadow)}
+.stat{font-family:"Courier New",monospace;font-size:1rem}
+h2{font-variant:small-caps;font-size:1.6rem;margin:34px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.lead{max-width:70ch}
+.note{font-size:.85rem;opacity:.85;margin:4px 0 14px}
+ol.chain{list-style:none;margin:0;padding:0 0 0 26px;position:relative}
+ol.chain::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;border-left:2px dashed var(--line)}
+ol.chain>li{position:relative;background:var(--paper2);border:1px solid var(--line);padding:10px 14px 12px;margin:0 0 18px;
+ box-shadow:3px 3px 0 var(--shadow)}
+ol.chain>li::before{content:"";position:absolute;left:-26px;top:16px;width:14px;height:14px;border-radius:50%;
+ background:var(--paper);border:3px solid var(--red)}
+ol.chain>li.first::before{background:var(--red)}
+ol.chain>li.last{border-left:5px solid var(--gold)}
+.gen{font-family:"Courier New",monospace;font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--red)}
+.nm{font-size:1.15rem;font-weight:bold;display:block}
+.d{font-family:"Courier New",monospace;font-size:.85rem;color:var(--red)}
+.m,.z{display:block;font-size:.85rem;opacity:.9}
+details{margin-top:8px}
+summary{cursor:pointer;font-family:"Courier New",monospace;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}
+.sib{list-style:none;margin:6px 0 0;padding:0}
+.sib li{padding:3px 0;border-bottom:1px dotted var(--line);font-size:.88rem}
+.sib .c{font-family:"Courier New",monospace;font-size:.75rem;color:var(--red);margin-left:4px}
+.go{display:inline-block;margin-top:8px;font-family:"Courier New",monospace;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}
+.nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:40px;
+ font-family:"Courier New",monospace;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}
+footer{margin-top:40px;text-align:center;font-family:"Courier New",monospace;font-size:.8rem;border-top:3px double var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html#rody">&larr; Wróć do archiwum</a>
+  <div id="app"></div>
+  <footer>Archiwum rodzinne Stelmaszewskich &middot; Zapisy ze źródeł, bez gdybania</footer>
+</div>
+<script src="dane.js"></script>
+<script src="rodziny.js"></script>
+<script>
+(function(){
+  var app=document.getElementById("app");
+  var id=new URLSearchParams(location.search).get("id");
+  var i=RODZINY.findIndex(function(x){return x.id===id;});
+  if(i<0){app.innerHTML='<p>Nie znaleziono takiego rodu. <a href="index.html#rody">Wróć do archiwum</a>.</p>';return;}
+  var f=RODZINY[i];
+  document.title="Ród "+f.nazwisko+" - Archiwum rodzinne Stelmaszewskich";
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined&&txt!=="")e.textContent=txt;return e;}
+
+  app.appendChild(el("div","role","Ród \u00B7 protoplasta: "+f.zalozyciel));
+  app.appendChild(el("h1","",f.nazwisko));
+  app.appendChild(el("div","stat","W bazie: ok. "+f.liczba+" os."));
+
+  app.appendChild(el("h2","","O rodzie"));
+  var box=el("div","lead");
+  f.opis.forEach(function(t){box.appendChild(el("p","",t));});
+  app.appendChild(box);
+
+  app.appendChild(el("h2","","Drzewo potomków (uproszczone)"));
+  app.appendChild(el("p","note","Pokazana jest tylko linia od protoplasty do pradziadka lub prababci. Rodzeństwo jest zwinięte, a liczba przy nim to potomkowie w bazie."));
+
+  var ol=el("ol","chain");
+  f.linia.forEach(function(n,k){
+    var last=k===f.linia.length-1;
+    var li=el("li",(k===0?"first ":"")+(last?"last":""));
+    li.appendChild(el("div","gen",k===0?"Protoplasta":(last?"Pokolenie "+(k+1)+" \u00B7 linia rodzinna":"Pokolenie "+(k+1))));
+    li.appendChild(el("span","nm",n.n));
+    if(n.d)li.appendChild(el("span","d",n.d));
+    if(n.m)li.appendChild(el("span","m",n.m));
+    if(n.z)li.appendChild(el("span","z","w małżeństwie z: "+n.z));
+    if(n.r&&n.r.length){
+      var det=el("details"),sum=el("summary","","Rodzeństwo ("+n.r.length+")");
+      det.appendChild(sum);
+      var ul=el("ul","sib");
+      n.r.forEach(function(s){
+        var sli=el("li","",s[0]+(s[1]?" ("+s[1]+")":""));
+        if(s[2]>0)sli.appendChild(el("span","c","+"+s[2]+" potomków"));
+        ul.appendChild(sli);
+      });
+      det.appendChild(ul);li.appendChild(det);
+    }
+    if(last){
+      var o=(window.OSOBY||[]).find(function(x){return x.id===f.osoba;});
+      var a=el("a","go",(o?o.rola+": ":"")+"strona osoby \u2192");
+      a.href="osoba.html?id="+encodeURIComponent(f.osoba);
+      li.appendChild(a);
+    }
+    ol.appendChild(li);
+  });
+  app.appendChild(ol);
+
+  var n2=RODZINY.length,prev=RODZINY[(i+n2-1)%n2],next=RODZINY[(i+1)%n2];
+  var nav=el("div","nav");
+  var a1=el("a","","\u2190 "+prev.nazwisko);a1.href="rodzina.html?id="+encodeURIComponent(prev.id);
+  var a2=el("a","",next.nazwisko+" \u2192");a2.href="rodzina.html?id="+encodeURIComponent(next.id);
+  nav.appendChild(a1);nav.appendChild(a2);app.appendChild(nav);
+})();
+</script>
+</body>
+</html>

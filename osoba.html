@@ -99,6 +99,18 @@ footer{margin-top:40px;text-align:center;font-family:"Courier New",monospace;fon
 @media (max-width:600px){
   .anc-grid{grid-template-columns:1fr; gap:10px}
 }
+ .p-foto{
+  display:block;
+  width:100%;
+  max-width:170px;
+  max-height:215px;
+  aspect-ratio:1122 / 1402;
+  object-fit:cover;
+  object-position:center top;
+  margin:0 auto 10px;
+  border:1px solid var(--line);
+  box-shadow:2px 2px 0 var(--shadow);
+}
 </style>
 </head>
 <body>
@@ -137,8 +149,29 @@ footer{margin-top:40px;text-align:center;font-family:"Courier New",monospace;fon
   scroll.appendChild(heads);
 
   var ped=el("div","ped");
+ var FOTOS = {
+    "jan-stelmaszewski": "foto/jan-stelmaszewski.png",
+    "ewa-biernacka": "foto/ewa-biernacka.png",
+    "stanislaw-czajka": "foto/stanislaw-czajka.png",
+    "stanislawa-kasprowicz": "foto/stanislawa-kasprowicz.png",
+    "teodozja-czapiewska": "foto/teodozja-czapiewska.png",
+    "jan-medart-swiniarski": "foto/jan-medart-swiniarski.png",
+    "jan-kielczynski": "foto/jan-kielczynski.png",
+    "stanislawa-jasinska": "foto/stanislawa-jasinska.png"
+  };
   for(var k=1;k<=15;k++){
-    var g=Math.floor(Math.log2(k))+1;
+   if(d.n){
+      if(k === 1 && FOTOS[o.id]){
+        var img = document.createElement("img");
+        img.className = "p-foto";
+        img.src = FOTOS[o.id];
+        img.alt = d.n;
+        img.loading = "lazy";
+        img.onerror = function(){ this.remove(); };
+        c.appendChild(img);
+      }
+      c.appendChild(el("b","",d.n)); 
+   var g=Math.floor(Math.log2(k))+1;
     var span=Math.pow(2,4-g);
     var row=(k-Math.pow(2,g-1))*span+1;
 var a=(k===1)?[o.imie,o.dp||o.daty,o.miejsca,o.zawod||""]:((o.tablica&&o.tablica[k])||[]);

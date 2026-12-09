@@ -430,7 +430,7 @@ document.getElementById("fact").textContent="\u201E"+facts[Math.floor(Math.rando
 MIEJSCA.forEach(function(m){
     var btn=document.createElement("button");
     btn.type="button";
-    var sideClass=(m.strona==="lewo")?" side-left":" side-right";
+    var sideClass=(m.strona==="lewo")?" side-left":"";
     btn.className="pin"+(m.zlota?" gold":"")+sideClass;
     btn.dataset.id=m.id;
     btn.style.left=m.x+"%";

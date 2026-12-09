@@ -44,8 +44,9 @@ window.RODZINY = [
    {"n":"Ewa Biernacka","d":"1881-1950","m":"zm. Luboń","z":"Jan Stelmaszewski","r":[["Ignacy Biernacki","ur. 1879",0],["Andrzej Biernacki","ur. 1884",6],["Marianna Biernacka","ur. 1887",0],["Wawrzyn Biernacki","1891-1953",1],["Katarzyna Biernacka","ur. 1894",0],["Franciszek Biernacki","ur. 1896",0]]}]},
  {id:"teledzinski",nazwisko:"Teledziński",osoba:"stanislaw-czajka",poz:[82,30],liczba:151,zalozyciel:"Piotr Teledziński",
   opis:[
-   "Rodzina z Ślęszynka i Woli Popowej w parafii Żychlin. Protoplasta Piotr Teledziński (ok. 1796-1864) był gospodarzem w Ślęszynku, żonatym z Teodozją Łąpieś. Jego wnuk Mateusz (ur. 1849) dał początek największej gałęzi (82 osoby), która w XX w. mieszkała w Brazylii, w stanie Paraná (Palmeira, Papagaios Novos, Ponta Grossa).",
-   "Linia Ludwika (1829-1909) i Łucji Teledzińskiej prowadzi do Stanisława Czajki."],
+   "Rodzina z Ślęszynka i Woli Popowej w parafii Żychlin. Protoplasta Piotr Teledziński (ok. 1796-1864) był gospodarzem w Ślęszynku, żonatym z Teodozją Łąpieś. Byli rodziną dość zamorzną, według księgi ludności stałej gminy Pasieka zamieszkiwał z nim parobek (Antoni Ostrowski) wraz ze swoją rodziną.",
+   "Jego wnuk Mateusz (ur. 1849) dał początek największej gałęzi (82 osoby), która w XX w. mieszkała w Brazylii, w stanie Paraná (Palmeira, Papagaios Novos, Ponta Grossa).",
+   "Jego syn Ludwik wyprowadził się z domu rodzinnego i często zmieniał zawody i miejsca zamieszkania, co można prześledzić w aktach chrztu jego dzieci. Utrzymywał się z pracy najemnej w gospodarstwach rolnych. W 1849 roku, w wieku 20 lat, mieszkał w Ślęszynku, gdzie pracował jako składownik. W latach 1851–1852 przebywał w Grzybowie, pracując jako parobek. Natomiast w 1856 roku ponownie mieszkał w Śleszynku, gdzie w wieku 29 lat był fornalem, czyli pracownikiem gospodarstwa zajmującym się między innymi obsługą koni i pracami polowymi. Linia Ludwika (1829-1909) i Łucji Teledzińskiej prowadzi do Stanisława Czajki."],
   linia:[
    {"n":"Piotr Teledziński","d":"1796-1864","m":"zm. Ślęszyn","z":"Teodozja Łąpieś","r":[]},
    {"n":"Ludwik Teledziński","d":"1829-1909","m":"ur. Szawarocin, zm. Wola Popowa","z":"Anna Nowacka","r":[["Małgorzata Teledzińska","",7],["Felicjan Teledziński","ur. 1827",0],["Tekla Teledzińska","1832-1835",0],["Feliks Teledziński","ur. 1836",3],["Katarzyna Teledzińska","1840-1843",0]]},

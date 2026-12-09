@@ -153,14 +153,15 @@ footer{
 body.night .map-box img{filter:brightness(.82) contrast(1.08) sepia(.2)}
 
 .pin{
-  position:absolute; transform:translate(-50%,-35%);
-  display:flex; flex-direction:column; align-items:center;
+  position:absolute; transform:translate(-50%,-50%);
+  display:flex; flex-direction:row; align-items:center;
   background:none; border:none; padding:0; cursor:pointer; z-index:10;
   transition:transform .15s;
 }
-.pin:hover,.pin.active{transform:translate(-50%,-35%) scale(1.08); z-index:20}
+.pin.side-left{flex-direction:row-reverse}
+.pin:hover,.pin.active{transform:translate(-50%,-50%) scale(1.06); z-index:20}
 .pin-num{
-  width:25px; height:25px; border-radius:50%;
+  width:25px; height:25px; border-radius:50%; flex-shrink:0;
   background:var(--red); color:#f7f1e3; border:2px solid #f7f1e3;
   font-family:"Courier New",monospace; font-size:13px; font-weight:bold;
   display:flex; align-items:center; justify-content:center;
@@ -169,10 +170,16 @@ body.night .map-box img{filter:brightness(.82) contrast(1.08) sepia(.2)}
 .pin.gold .pin-num{background:var(--gold); color:#2b1d12}
 .pin.active .pin-num{box-shadow:0 0 0 3px var(--gold), 3px 3px 0 rgba(0,0,0,.6)}
 .pin-lbl{
-  margin-top:3px; padding:1px 6px;
+  margin-left:5px; padding:1px 6px;
   background:#2b1d12; color:#e9dcc0; border:1px solid var(--gold);
   font-family:"Courier New",monospace; font-size:11px; letter-spacing:.03em;
   white-space:nowrap; box-shadow:2px 2px 0 rgba(0,0,0,.45);
+}
+.pin.side-left .pin-lbl{margin-left:0; margin-right:5px}
+  @media (max-width:600px){
+  .pin-num{width:19px; height:19px; font-size:10px; border-width:1.5px}
+  .pin-lbl{font-size:8.5px; padding:1px 4px; margin-left:3px}
+  .pin.side-left .pin-lbl{margin-left:0; margin-right:3px}
 }
 
 /* okienko opisu miejsca pod mapą */

@@ -194,18 +194,12 @@ if(maxg>4){
   for(var gg=5;gg<=maxg;gg++){
     var ks=Object.keys(tab).map(Number).filter(function(k){return Math.floor(Math.log2(k))+1===gg;}).sort(function(x,y){return x-y;});
     if(!ks.length)continue;
-    app.appendChild(el("h3","gen","Pokolenie "+gg+" ("+ks.length+" os.)"));
-    var gl=el("ul","gl");
+app.appendChild(el("h3","gen","Pokolenie "+gg+" ("+ks.length+" os.)"));
+    var grid=el("div","anc-grid");
     ks.forEach(function(k){
-      var p=tab[k],li=el("li");
-      li.appendChild(el("span","sn",k+". "));
-      li.appendChild(el("b","",p[0]));
-      if(p[1])li.appendChild(document.createTextNode(", "+p[1]));
-      var extra=[p[2],p[3]].filter(Boolean).join("; ");
-      if(extra)li.appendChild(el("span","mm",extra));
-      gl.appendChild(li);
+      grid.appendChild(makeCard(k, tab[k]));
     });
-    app.appendChild(gl);
+    app.appendChild(grid);
   }
 }
 

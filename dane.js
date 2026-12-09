@@ -320,6 +320,7 @@ window.OSOBY = [
 ];
 
 // Miejsca na mapie rodzinnej (współrzędne w % względem pustej mapy bazowej)
+// strona: "lewo" | "prawo" — po której stronie kółka pojawia się etykieta
 window.MIEJSCA = [
   {
     id: 1,
@@ -327,6 +328,7 @@ window.MIEJSCA = [
     x: 44.6,
     y: 19.8,
     zlota: true,
+    strona: "lewo",
     okres: "od 1938 r.",
     opis: [
       "Swiniarscy osiedli w Gdyni w 1938 r. W 1939 r. Jan Medard został zmobilizowany, a w czasie wojny był jeńcem i pracował na robotach w Niemczech. Jego żonę Stanisławę z czworgiem dzieci wysiedlono 30 listopada 1939 r. do wsi Głuche na Podlasiu. Wrócili latem 1945 r. na gruzy własnego domu.",
@@ -339,6 +341,7 @@ window.MIEJSCA = [
     nazwa: "Ziemia Gnieźnieńska",
     x: 37.2,
     y: 41.0,
+    strona: "lewo",
     okres: "XVIII w. - ok. 1900",
     opis: [
       "Stelmaszewscy, w starszych zapisach Stelmaszakowie, żyli w parafiach Kłecko i Sławno. Karczmarz Jan mieszkał w Witakowicach (1785), potem jako rolnik w Głębokim, gdzie w 1804 r. urodził się jego syn Ignacy. Wnuk Jana, Antoni (1833-1879), był wyrobnikiem dniówkowym, a jego syn Jan przyszedł na świat w 1874 r. w Charbowie.",
@@ -351,6 +354,7 @@ window.MIEJSCA = [
     nazwa: "Poznań",
     x: 32.0,
     y: 46.2,
+    strona: "lewo",
     okres: "od ok. 1902 r.",
     opis: [
       "Jan i Ewa Stelmaszewscy zamieszkali w Żabikowie koło Lubonia, gdzie Jan pracował jako robotnik w fabryce. W 1915 r. urodził się tu ich syn Franciszek, ochrzczony w Wirach. Jan zmarł w Luboniu w 1942 r. i został pochowany w Wirach, Ewa zmarła w Luboniu w 1950 r.",
@@ -363,6 +367,7 @@ window.MIEJSCA = [
     nazwa: "Worczyn i Piatydnie",
     x: 94.5,
     y: 61.2,
+    strona: "lewo",
     okres: "XIX w. - 1938 r.",
     opis: [
       "Worczyn i sąsiednie Piatydnie leżą pod Włodzimierzem Wołyńskim. W Worczynie 19 listopada 1897 r. urodziła się Stanisława Kasprowicz, a jej przodkowie, Kasprowiczowie, Czadowscy i Stadniccy, żyli na Wołyniu co najmniej od początku XIX w. Chłop Piotr Stadnicki z Korytnicy zmarł w 1855 r. we Włodzimierzu Wołyńskim.",
@@ -375,6 +380,7 @@ window.MIEJSCA = [
     nazwa: "Klucz Lubawski",
     x: 59.3,
     y: 29.0,
+    strona: "prawo",
     okres: "XVIII w. - 1899 r.",
     opis: [
       "Swiniarscy, Laskowscy i Kochańscy mieszkali w Kopaniarzach, Grabaczu i Napierkach w parafii Rumian. Najstarsze ślady sięgają połowy XVIII w. (Stanisław Kochański, ok. 1745), a Franciszek Swiniarski (zm. 1884) w 1860 r. figuruje jako parobek.",
@@ -387,6 +393,7 @@ window.MIEJSCA = [
     nazwa: "Ziemia Gostynińska",
     x: 49.2,
     y: 45.6,
+    strona: "prawo",
     okres: "od XVII w.",
     opis: [
       "Leśniewice i Kędziory to gniazdo szlacheckich rodów: Czapiewskich, Klarzyńskich, Pomorskich i Podczaskich. Adam Czapiewski mieszkał w Leśniewicach od 1772 r., jego syn Franciszek Salezy w 1842 r. był właścicielem części Małych Leśniewic, a Dionizy Klarzyński w 1861 r. części wsi Kędziory.",
@@ -400,6 +407,7 @@ window.MIEJSCA = [
     nazwa: "Żychlin",
     x: 52.3,
     y: 50.4,
+    strona: "prawo",
     okres: "od ok. 1785 r.",
     opis: [
       "W parafii Żychlin, w Rakowcu i Woli Popowej, mieszkali Czajkowie, Nowaccy i Teledzińscy. Byli to chłopi i ludzie pracy najemnej: Ludwik Teledziński (1829-1909) figuruje jako składownik, parobek i fornal, a wdowa Marianna Piesiak jako wyrobnica.",
@@ -412,6 +420,7 @@ window.MIEJSCA = [
     nazwa: "Łąkoszyn koło Kutna",
     x: 45.2,
     y: 50.8,
+    strona: "lewo",
     okres: "XVIII w.",
     opis: [
       "Łąkoszyn, wieś tuż pod Kutnem, był parafią zapisywaną w księgach jako Kutno-Łąkoszyn. Stąd pochodzą zapisy o Żakowskich z Nagodowa: Marcin Żakowski żenił się tu trzykrotnie (1722, 1723 i 1750), a jego syn Tomasz (1724-1787) został pochowany w tamtejszym kościele.",
@@ -424,6 +433,7 @@ window.MIEJSCA = [
     nazwa: "Kielce",
     x: 69.2,
     y: 66.0,
+    strona: "prawo",
     okres: "XVIII-XX w.",
     opis: [
       "Jasińscy i Pakulscy z Samsonowa i Niewachlowa (parafia Tumlin) byli gospodarzami, wyrobnikami i służącymi. Stanisław Jan Jasiński, robotnik dniówkowy, zmarł w 1913 r. w Samsonowie.",
@@ -436,6 +446,7 @@ window.MIEJSCA = [
     nazwa: "Morawica",
     x: 66.6,
     y: 68.0,
+    strona: "lewo",
     okres: "XVIII w. - 1978 r.",
     opis: [
       "Z okolic Morawicy pochodzili Kiełbasowie z Gaworzyny oraz Piaskowie i Gutowie z Pakosławia. Najstarsze zapisy to Maciej Wiatr (ur. 1745 w Pakosławiu), Feliks Gut (ok. 1748-1836), który dożył 90 lat, i Jan Kiełbasa (1751-1823).",
@@ -448,6 +459,7 @@ window.MIEJSCA = [
     nazwa: "Sarny na Wołyniu",
     x: 98.5,
     y: 56.0,
+    strona: "lewo",
     okres: "lata wojny",
     opis: [
       "W czasie wojny mieszkali w Sarnach na Wołyniu Jan i Stanisława Kiełbasowie. Wcześniej, w 1927 r., urodziła się im na Wołyniu (w Turzysku) córka Halina.",

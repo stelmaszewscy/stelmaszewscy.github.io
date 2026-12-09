@@ -82,7 +82,7 @@ footer{margin-top:40px;text-align:center;font-family:"Courier New",monospace;fon
     var g=Math.floor(Math.log2(k))+1;
     var span=Math.pow(2,4-g);
     var row=(k-Math.pow(2,g-1))*span+1;
-var a=(k===1)?[o.imie,o.daty,o.miejsca,""]:((o.tablica&&o.tablica[k])||[]);
+var a=(k===1)?[o.imie,o.dp||o.daty,o.miejsca,o.zawod||""]:((o.tablica&&o.tablica[k])||[]);
 var d={n:a[0],d:a[1],m:a[2],z:a[3]};
    var c=el("div","p"+(d.n?"":" empty")+(d.h?" hip":""));
     c.style.gridColumn=String(g);

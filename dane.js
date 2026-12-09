@@ -332,7 +332,7 @@ window.MIEJSCA = [
     okres: "od 1938 r.",
     opis: [
       "Swiniarscy osiedli w Gdyni w 1938 r. W 1939 r. Jan Medard został zmobilizowany, a w czasie wojny był jeńcem i pracował na robotach w Niemczech. Jego żonę Stanisławę z czworgiem dzieci wysiedlono 30 listopada 1939 r. do wsi Głuche na Podlasiu. Wrócili latem 1945 r. na gruzy własnego domu.",
-      "Po wojnie Gdynia stała się miejscem rodziny na stałe: zamieszkał tu Franciszek Stelmaszewski (1915-1980), a Maria Teresa z Swiniarskich (1929-2018), lekarz dentysta, mieszkała tu do końca życia. W Gdyni zmarli też Jan Medard (1979) i Stanisława (1981)."
+      "Po wojnie Gdynia stała się miejscem rodziny na stałe: zamieszkał tu Franciszek Stelmaszewski (1915-1980), a Maria Teresa z Swiniarskich (1929-2018), lekarz dentysta, mieszkała tu do końca życia. W Gdyni zmarli też Jan Medard (1979) i Stanisława (1981).",
       "Do sąsiedniego Gdańska po wojnie przeprowadziła się z Wołynia Jana Kiełczyńskiego, która na pewien czas opuściła to miasto ze względu na represje komunistyczne. Podczas tego wysiedlenia Stanisława zmarła w Tucholi. Po ślubie wziętym w Miliczu zamieszkali tutaj Wiktor Czajka, syn Stanisława, wraz z żoną Haliną Kiełćzyńską-Czajka, córką Jana."
     ],
     osoby: ["jan-medard-swiniarski", "stanislawa-kasprowicz"]

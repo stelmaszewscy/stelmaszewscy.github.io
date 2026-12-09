@@ -40,6 +40,65 @@ footer{margin-top:40px;text-align:center;font-family:"Courier New",monospace;fon
 .gl li{padding:6px 0;border-bottom:1px dotted var(--line);font-size:.92rem}
 .gl .sn{font-family:"Courier New",monospace;color:var(--red);font-size:.8rem}
 .gl .mm{display:block;font-size:.8rem;opacity:.85}
+ /* Dalsze pokolenia — siatka kart */
+.anc-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  gap:12px;
+  margin-top:8px;
+}
+.anc-card{
+  background:var(--paper2);
+  border:1px solid var(--line);
+  border-left:4px solid var(--line);
+  box-shadow:3px 3px 0 var(--shadow);
+  padding:11px 13px;
+}
+.anc-card.unknown{
+  opacity:.78;
+  border-style:dashed;
+  border-left-style:solid;
+}
+.anc-top{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:8px;
+}
+.anc-name{
+  font-weight:bold;
+  font-size:1rem;
+  line-height:1.3;
+}
+.anc-sosa{
+  flex-shrink:0;
+  padding:1px 7px;
+  border-radius:999px;
+  background:var(--red);
+  color:#f7f1e3;
+  font-family:"Courier New",monospace;
+  font-size:.76rem;
+  font-weight:bold;
+}
+.anc-meta{
+  margin-top:6px;
+  font-family:"Courier New",monospace;
+  font-size:.8rem;
+  line-height:1.45;
+}
+.anc-meta div{margin-top:2px}
+.anc-note{
+  margin-top:6px;
+  padding-top:6px;
+  border-top:1px dashed var(--line);
+  font-size:.86rem;
+  font-style:italic;
+  opacity:.9;
+}
+
+@media (max-width:600px){
+  .anc-grid{grid-template-columns:1fr; gap:10px}
+}
 </style>
 </head>
 <body>
@@ -101,6 +160,31 @@ var d={n:a[0],d:a[1],m:a[2],z:a[3]};
   }
   scroll.appendChild(ped);
   app.appendChild(scroll);
+ function makeCard(sosaNum, p){
+    var imie = p[0] || "Osoba nieznana";
+    var daty = p[1] || "";
+    var miejsca = p[2] || "";
+    var zawod = p[3] || "";
+    var isUnknown = /nieznan/i.test(imie);
+
+    var card = el("div", "anc-card" + (isUnknown ? " unknown" : ""));
+    var top = el("div", "anc-top");
+    top.appendChild(el("span", "anc-name", imie));
+    top.appendChild(el("span", "anc-sosa", "#" + sosaNum));
+    card.appendChild(top);
+
+    if(daty || miejsca){
+      var meta = el("div", "anc-meta");
+      if(daty) meta.appendChild(el("div", "", daty));
+      if(miejsca) meta.appendChild(el("div", "", miejsca));
+      card.appendChild(meta);
+    }
+
+    if(zawod){
+      card.appendChild(el("div", "anc-note", zawod));
+    }
+    return card;
+  }
  var tab=o.tablica||{},maxk=0;
 Object.keys(tab).forEach(function(k){maxk=Math.max(maxk,+k);});
 var maxg=Math.floor(Math.log2(maxk||1))+1;

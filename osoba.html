@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Archiwum rodzinne Stelmaszewskich</title>
+<title>Księga rodzinna Stelmaszewskich</title>
 <style>
 :root{--paper:#e9dcc0;--paper2:#dccba5;--ink:#2b1d12;--red:#8b1e1e;--line:#6b4f2a;--shadow:rgba(40,25,10,.35)}
 *{box-sizing:border-box}
@@ -117,9 +117,9 @@ h3.gen{font-variant:small-caps;font-size:1.2rem;margin:22px 0 6px}
 </head>
 <body>
 <div class="wrap">
-  <a class="back" href="index.html">&larr; Wróć do archiwum</a>
+  <a class="back" href="index.html">&larr; Wróć do księgi</a>
   <div id="app"></div>
-  <footer>Archiwum rodzinne Stelmaszewskich &middot; Zapisy ze źródeł, bez gdybania</footer>
+  <footer>Księga rodzinna Stelmaszewskich &middot; Zapisy ze źródeł, bez gdybania</footer>
 </div>
 <script src="dane.js"></script>
 <script>
@@ -127,9 +127,9 @@ h3.gen{font-variant:small-caps;font-size:1.2rem;margin:22px 0 6px}
   var app=document.getElementById("app");
   var id=new URLSearchParams(location.search).get("id");
   var i=OSOBY.findIndex(function(x){return x.id===id;});
-  if(i<0){app.innerHTML='<p>Nie znaleziono takiej osoby. <a href="index.html">Wróć do archiwum</a>.</p>';return;}
+  if(i<0){app.innerHTML='<p>Nie znaleziono takiej osoby. <a href="index.html">Wróć do księgi</a>.</p>';return;}
   var o=OSOBY[i];
-  document.title=o.imie+" - Archiwum rodzinne Stelmaszewskich";
+  document.title=o.imie+" - Księga rodzinna Stelmaszewskich";
 
   function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined&&txt!=="")e.textContent=txt;return e;}
 

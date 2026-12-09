@@ -344,23 +344,37 @@ document.querySelectorAll("[data-n]").forEach(function(el){
   },25);
 });
 
-// filtr linii
-var q=document.getElementById("q"),
-    none=document.getElementById("none");
+// filtr linii — przeszukuje również pełne dane genealogiczne
+var q = document.getElementById("q");
+var none = document.getElementById("none");
 
-q.addEventListener("input", function(){
-  var cards = document.querySelectorAll(".card");
-  var v = q.value.trim().toLowerCase();
+function normalizeSearch(value) {
+  return String(value || "")
+    .toLocaleLowerCase("pl-PL")
+    .normalize("NFD")
+    .replace(/[\\u0300-\\u036f]/g, "")
+    .replace(/ł/g, "l")
+    .replace(/\\s+/g, " ")
+    .trim();
+}
+
+function filterLines() {
+  var grid = document.getElementById("grid");
+  var cards = grid ? grid.querySelectorAll(".card") : [];
+  var query = normalizeSearch(q.value);
   var shown = 0;
 
-  cards.forEach(function(c){
-    var ok = c.textContent.toLowerCase().includes(v);
-    c.classList.toggle("hide", !ok);
-    if(ok) shown++;
+  cards.forEach(function(card) {
+    var searchableText = card.getAttribute("data-search") || card.textContent;
+    var matches = normalizeSearch(searchableText).includes(query);
+    card.classList.toggle("hide", !matches);
+    if (matches) shown++;
   });
 
-  none.classList.toggle("hide", shown > 0);
-});
+  if (none) none.classList.toggle("hide", shown !== 0);
+}
+
+q.addEventListener("input", filterLines);
 
 // tryb lampy
 var lamp=document.getElementById("lamp");
@@ -397,9 +411,16 @@ document.getElementById("fact").textContent="\u201E"+facts[Math.floor(Math.rando
         '<h3>'+o.imie+'</h3>'+
         '<div class="dates">'+o.daty+'</div>'+
         '<p>'+o.krotko+'</p>';
+      a.setAttribute("data-search", [
+        o.imie, o.daty, o.dp, o.rola, o.region, o.miejsca, o.zawod,
+        o.krotko, (o.opis || []).join(" "), (o.zrodla || []).join(" "),
+        o.tablica ? Object.keys(o.tablica).map(function(key) {
+          return o.tablica[key].join(" ");
+        }).join(" ") : ""
+      ].join(" "));
       grid.appendChild(a);
     });
-    cards=document.querySelectorAll(".card");
+    filterLines();
   }
 })();
 

@@ -110,6 +110,8 @@ h2{
 .card .where{font-family:"Courier New",monospace; font-size:.8rem; color:var(--red); text-transform:uppercase; letter-spacing:.08em}
 .card p{margin:.5em 0 0; font-size:.95rem}
 .hide{display:none}
+/* Naprawa filtra: karty są linkami <a class="card">, więc ten selektor musi mieć większą specyficzność niż a.card{display:block}. */
+.grid > a.card.hide{display:none !important}
 
 /* statystyki */
 .stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; margin-top:16px}

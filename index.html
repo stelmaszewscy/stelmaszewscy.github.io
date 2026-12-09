@@ -223,6 +223,22 @@ body.night .map-box img{filter:brightness(.82) contrast(1.08) sepia(.2)}
   .pin-num{width:20px; height:20px; font-size:11px}
   .pin-lbl{font-size:9px; padding:1px 4px}
 }
+  /* --- DRZEWO RODÓW --- */
+.oak{position:relative;max-width:900px;margin:14px auto 0}
+.oak img{display:block;width:100%;height:auto}
+.oak-btn{position:absolute;transform:translate(-50%,-50%);padding:4px 9px;white-space:nowrap;text-decoration:none;
+ font:700 clamp(.62rem,1.55vw,.85rem) "Courier New",monospace;letter-spacing:.06em;text-transform:uppercase;
+ color:var(--paper,#e9dcc0);background:rgba(43,29,18,.92);border:1px solid var(--gold,#a97c20);
+ box-shadow:2px 2px 0 var(--shadow,rgba(40,25,10,.35));transition:background .15s,transform .15s}
+.oak-btn:hover,.oak-btn:focus{background:var(--red,#8b1e1e);transform:translate(-50%,-50%) scale(1.06);outline:none}
+.oak-list{display:none}
+@media (max-width:640px){
+ .oak-btn{display:none}
+ .oak-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+ .oak-list a{display:block;text-align:center;padding:12px 8px;text-decoration:none;font:700 .85rem "Courier New",monospace;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--paper,#e9dcc0);background:var(--ink,#2b1d12);
+  border:1px solid var(--gold,#a97c20);box-shadow:3px 3px 0 var(--shadow,rgba(40,25,10,.35))}
+}
 </style>
 </head>
 <body>
@@ -288,6 +304,12 @@ body.night .map-box img{filter:brightness(.82) contrast(1.08) sepia(.2)}
     <div class="place-body" id="place-body"></div>
     <div class="place-links hide" id="place-links"></div>
   </div>
+  <section id="rody">
+  <h2>Drzewo rodów</h2>
+  <p>Kliknij nazwisko na drzewie, aby zobaczyć uproszczone drzewo potomków protoplasty i krótki opis rodu.</p>
+  <div class="oak" id="oak"><img src="drzewo.png" alt="Dąb rodowy: nazwiska badanych rodów"></div>
+  <div class="oak-list" id="oakList"></div>
+</section>
   <h2>Pełne drzewo</h2>
   <p class="lead">Szczegółowe drzewo z wyszukiwarką znajdziesz na Geneanet. Osoby żyjące są tam ukryte.</p>
   <a class="btn" href="https://gw.geneanet.org/stelmach_w" target="_blank" rel="noopener">Otwórz drzewo</a>
@@ -445,6 +467,19 @@ MIEJSCA.forEach(function(m){
   });
 
   openPlace(MIEJSCA[0]);
+})();
+</script>
+  <script src="rodziny.js"></script>
+<script>
+(function(){
+  var oak=document.getElementById("oak"),list=document.getElementById("oakList");
+  RODZINY.forEach(function(f){
+    var url="rodzina.html?id="+encodeURIComponent(f.id);
+    var a=document.createElement("a");a.className="oak-btn";a.href=url;a.textContent=f.nazwisko;
+    a.style.left=f.poz[0]+"%";a.style.top=f.poz[1]+"%";a.title="Ród "+f.nazwisko;
+    oak.appendChild(a);
+    var b=document.createElement("a");b.href=url;b.textContent=f.nazwisko;list.appendChild(b);
+  });
 })();
 </script>
 </body>

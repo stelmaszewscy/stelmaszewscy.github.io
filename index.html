@@ -318,7 +318,480 @@ body.night .map-box img{filter:brightness(.82) contrast(1.08) sepia(.2)}
     Księga rodzinna Stelmaszewskich &middot; Księga w opracowaniu &middot; <span id="year"></span>
   </footer>
 </div>
-<script src="dane.js"></script>
+<script>
+/* Dane genealogiczne osadzone w pliku, aby uniknąć błędu ścieżki dane.js */
+// Tablica: numer Sosa : [imię i nazwisko, daty, miejsca, zawód/tytuł].
+// 1 = osoba, 2 = ojciec, 3 = matka, 4-5 = dziadkowie ze strony ojca, 6-7 ze strony matki itd.
+// Pola osoby: daty (same lata, nagłówek i kafelek), dp (pełne daty, tablica), miejsca, zawod.
+window.OSOBY = [
+ {id:"jan-stelmaszewski",imie:"Jan Stelmaszewski",daty:"1874-1942",dp:"10.06.1874 - 23.11.1942",rola:"Pradziadek",region:"Wielkopolska",
+  miejsca:"ur. Charbowo, zm. Luboń",zawod:"robotnik fabryczny",
+  krotko:"Biedni chłopi z okolic Kłecka i Sławna, od karczmarza Jana Stelmaszaka do Lubonia.",
+  opis:[
+   "Jan Stelmaszewski urodził się 10 czerwca 1874 r. w Charbowie (parafia Kłecko) w rodzinie wyrobnika dniówkowego Antoniego Stelmaszewskiego i Marianny z Koszutów. Po 1902 r. mieszkał w Żabikowie koło Lubonia i pracował jako robotnik w fabryce. Zmarł w Luboniu 23 listopada 1942 r. i został pochowany w Wirach.",
+   "Stelmaszewscy z okolic Kłecka i Sławna w powiecie gnieźnieńskim (Kreis Gnesen, Prowincja Poznańska) byli rodziną biednych, często migrujących między wsiami chłopów. Antoni (1833-1879), w akcie zgonu określony jako Tagelöhner, czyli robotnik dniówkowy, zmarł na tyfus w Charbowie. Dwie jego córki, Marcela i Katarzyna, zmarły, zanim zdążyły dorosnąć.",
+   "Najdalszym znanym przodkiem jest Jan Stelmaszak, później zapisywany jako Stelmaszewski. W latach 80. XVIII w. był karczmarzem w Witakowicach, potem mieszkał w rodzinnych Wilkowyjach w parafii Kłecko, a na przełomie wieków w Głębokim (parafia Sławno), gdzie w 1801 i 1804 r. występuje już jako rolnik. Zmarł najpewniej w 1825 r. Wiek 104 lat z aktu zgonu jest prawie na pewno przeszacowany, więc nie wyznacza daty urodzenia. Jego pierwsza żona, Jadwiga Grabarczanka, zmarła nagle po porodzie w 1781 r., a drugą była Marianna Kleczewska.",
+   "Na przełomie XIX i XX w. część rodziny przenosiła się w stronę większych miejscowości: Józef Stelmaszewski do Kłecka, Jan do Żabikowa koło Lubonia."],
+  zrodla:[
+   "Wykaz urodzonych, Kłecko, 1874, AP w Poznaniu, sygn. 3342/1.1/106",
+   "Akt chrztu Jana, Kłecko, s. 24 (FamilySearch, księgi parafialne prowincji Posen)",
+   "Akt zgonu Antoniego, USC Kłecko, 1879, AP w Poznaniu, sygn. 1870/4/18, skan 35",
+   "Księga chrztów parafii Dziekanowskiej i Waliszewskiej, 1833, AP w Poznaniu, sygn. 3288/1.1/22, skan 8",
+   "Akt chrztu Ignacego, Sławno, 1804, s. 204 (FamilySearch)"],
+  tablica:{
+    2:["Antoni Stelmaszewski","15.05.1833 - 01.03.1879","ur. Komorowo, zm. Charbowo","Tagelöhner - wyrobnik dniówkowy"],
+    3:["Marianna Koszuta","ur. 11.01.1843","ur. Żydówko",""],
+    4:["Ignacy Stelmaszewski","25.01.1804 - ok. 1879","ur. Głębokie",""],
+    5:["Józefa Koszuta","","",""],
+    6:["Wawrzyniec Koszuta","ur. 1819","ur. Żydowo",""],
+    7:["Agnieszka Springer","ur. ok. 1820","ur. Żydowo",""],
+    8:["Jan Stelmaszewski","zm. szac. 06.11.1825","ur. prawd. Wilkowyje, zm. Sławno","Karczmarz, rolnik"],
+    9:["Marianna Kleczewska","","",""],
+    12:["Jakub Koszuta","ur. 1791","",""],
+    18:["Stanisław Izydor Kleczewski","ur. 1728","","Kuśnierz"]}},
+ {id:"jan-medard-swiniarski",imie:"Jan Medard Swiniarski",daty:"1899-1979",dp:"09.06.1899 - 08.05.1979",rola:"Pradziadek",region:"Kopaniarze, Grabacz",
+  miejsca:"ur. Grabacz, zm. Gdynia",zawod:"szwoleżer, osadnik wojskowy",
+  krotko:"Szwoleżer i osadnik wojskowy, rodem z Grabacza i Kopaniarzy.",
+  opis:[
+   "Jan Medard Swiniarski urodził się 9 czerwca 1899 r. w Grabaczu, już po śmierci ojca Jana, który zmarł tam 21 maja 1899 r. Jako szwoleżer walczył w wojnie polsko-bolszewickiej, a potem jako osadnik wojskowy osiadł w dobrach hrabiny Ledóchowskiej w Piatydniach na Wołyniu. W 1939 r. został zmobilizowany, w czasie II wojny światowej był jeńcem wojennym i pracował na robotach w Niemczech. Zmarł w Gdyni 8 maja 1979 r.",
+   "Ojciec, Jan Swiniarski (1866-1899), urodził się w Kopaniarzach. Dziadek Franciszek (ur. między 1835 a 1838, zm. 1884 w Grabaczu) w 1860 r. figuruje jako Knecht, czyli parobek. Babka Katarzyna z Laskowskich (ur. 1841) pochodziła z Kopaniarzy, a jej rodzice, Marcin Laskowski (ok. 1817-1895) i Marianna Kochańska (ok. 1813-1892), zmarli tam obydwoje w wieku 78 lat.",
+   "Matka, Marianna Sikorska (1870-1951), urodziła się w Napierkach i zmarła w Grabaczu. Linia Kochańskich sięga do Stanisława (ok. 1745) i Marcina (ok. 1773-1844) z Kopaniarzy, a przez Karbowskich do Józefa Karbowskiego, zmarłego ok. 1794 r. w Rumianie. Wiele wpisów pochodzi z ksiąg Prus Zachodnich."],
+  zrodla:[
+   "AP w Warszawie, Oddział w Mławie, USC Kostkowo, 1899, akt 17 (urodzenie Jana Medarda)",
+   "Akt zgonu Jana Swiniarskiego, USC Kostkowo, 1899, nr 3",
+   "Akt zgonu Franciszka Swiniarskiego, USC Kostkowo, 1884, nr 1",
+   "Akt urodzenia Katarzyny Laskowskiej, Rumian, 1841, nr 70 (FamilySearch, księgi Prus Zachodnich)"],
+  tablica:{
+    2:["Jan Swiniarski","09.02.1866 - 21.05.1899","ur. Kopaniarze, zm. Grabacz",""],
+    3:["Marianna Sikorska","11.12.1870 - 22.12.1951","ur. Napierki, zm. Grabacz",""],
+    4:["Franciszek Swiniarski","między 1835 a 1838 - 04.01.1884","ur. Kopaniarze, zm. Grabacz","1860 Knecht"],
+    5:["Katarzyna Laskowska","ur. 01.12.1841","ur. Kopaniarze",""],
+    6:["Jan Siekierski","","",""],
+    7:["Marianna Mosakowska","","",""],
+    10:["Marcin Laskowski","ok. 1817 - 13.05.1895","ur. Rybno, zm. Kopaniarze",""],
+    11:["Marianna Kochańska","ok. 1813 - 02.03.1892","ur. Kopaniarze, zm. Kopaniarze",""],
+    22:["Marcin Kochański","ok. 1773 - szac. 19.03.1844","zm. Kopaniarze",""],
+    23:["Katarzyna Karbowska","ur. ok. 1780","",""],
+    44:["Stanisław Kochański","ur. ok. 1745","","Lab."],
+    45:["Marianna Kopańska","ur. ok. 1745","",""],
+    46:["Józef Karbowski","ok. 1734 - szac. 22.04.1794","zm. Rumian",""],
+    47:["Barbara Szulcówna","ur. ok. 1740","",""]}},
+ {id:"stanislaw-czajka",imie:"Stanisław Czajka",daty:"1887-1963",dp:"11.08.1887 - 1963",rola:"Pradziadek",region:"okolice Żychlina i Gostynina",
+  miejsca:"ur. Wola Popowa, pochowany Gostynin",zawod:"gorzelany",
+  krotko:"Gorzelany z Woli Popowej, z rodzin Czajków i Teledzińskich.",
+  opis:[
+   "Stanisław Czajka urodził się 11 sierpnia 1887 r. we Woli Popowej (parafia Żychlin) jako syn robotnika Walentego Czajki i Łucji z Teledzińskich. Z zawodu był gorzelanym i przed wojną często zmieniał miejsce pracy, dlatego jego synowie urodzili się w różnych miejscowościach, m.in. w Lubczy i Wójczy. Po wojnie na stałe pracował i mieszkał w gorzelni w Trębkach koło Gostynina. Zmarł w 1963 r. Spoczywa w grobie A14/A/3 na cmentarzu parafialnym w Gostyninie razem z żoną Teodozją z Czapiewskich (1892-1972). Na nagrobku jako rok jego urodzenia wpisano 1886, podczas gdy akt urodzenia pochodzi z 1887 r.",
+   "Czajkowie pochodzą z Rakowca: tam urodzili się dziadek Jan Ewangelista Czajka (1821) i pradziadek Stanisław (1785), którego żona Marianna Pietrzak występuje też jako Wojciechówna.",
+   "Łucja Teledzińska (1858) urodziła się we Woli Popowej. Jej ojciec Ludwik (1829-1909) w kolejnych aktach figuruje jako składownik, parobek i fornal, a dziadek Piotr (ok. 1796-1864) był gospodarzem w Ślęszynku. Matka Łucji, Anna z Nowackich (1827-1898), pochodziła z Rakowca. Jej matka Marianna Piesiak, wdowa i wyrobnica, mieszkała w 1845 r. w Pasiece."],
+  zrodla:[
+   "Akt urodzenia nr 242/1887, parafia Żychlin, Wola Popowa",
+   "Grób A14/A/3, cmentarz parafialny w Gostyninie",
+   "Akt urodzenia nr 222/1858 (Łucja Teledzińska), parafia Żychlin",
+   "Akt urodzenia nr 196/1821 (Jan Ewangelista Czajka), parafia Żychlin, Rakowiec",
+   "Akt zgonu nr 205/1909 (Ludwik Teledziński), parafia Żychlin"],
+  tablica:{
+    2:["Walenty Czajka","ur. 26.01.1854","ur. Rakowiec","Robotnik"],
+    3:["Łucja Teledzińska","ur. 14.12.1858","ur. Wola Popowa",""],
+    4:["Jan Ewangelista Czajka","ur. 25.12.1821","ur. Rakowiec",""],
+    5:["Katarzyna Bednarska","","",""],
+    6:["Ludwik Teledziński","08.10.1829 - 29.10.1909","ur. Szawarocin, zm. Wola Popowa","Składownik, parobek, fornal"],
+    7:["Anna Nowacka","18.06.1827 - 29.09.1898","ur. Rakowiec, zm. Wola Popowa",""],
+    8:["Stanisław Czajka","ur. 1785","ur. Rakowiec",""],
+    9:["Marianna Pietrzak v. Wojciechówna","ur. ok. 1787","",""],
+    10:["Kazimierz Bednarski","","",""],
+    11:["Marianna Lewandowska","","",""],
+    12:["Piotr Teledziński","ok. 1796 - 26.01.1864","zm. Ślęszyn","1840 gospodarz Ślęszynek"],
+    13:["Teodozja Łąpieś","1800 - 04.01.1868","ur. Wiskiennica, zm. Skrzeszewy",""],
+    14:["Franciszek Nowacki","ok. 1784 - 24.05.1828","zm. Rakowiec",""],
+    15:["Marianna Piesiak","ok. 1786 - 18.11.1855","zm. Pasieka",""],
+    16:["Andrzej Czajka","","",""],
+    17:["Magdalena (nazwisko nieznane)","","",""],
+    20:["Mateusz Bednarski","","",""],
+    21:["Franciszka (nazwisko nieznane)","","",""],
+    22:["Mateusz Lewandowski","ok. 1751 - 1831","zm. Jastrzębia",""],
+    23:["Kunegunda Guziak","","",""],
+    24:["Benedykt Czeladziński","","",""],
+    25:["Franciszka (nazwisko nieznane)","","",""],
+    26:["Piotr Łąpieś","","",""],
+    27:["Marianna Cieślak","ur. ok. 1779","",""],
+    28:["Franciszek Nowacki","","",""],
+    29:["Cecylia MacIak","","",""],
+    30:["Bartłomiej Piesiak","ok. 1760 - 23.11.1812","ur. Skrzeszewy, zm. Skrzeszewy Duże",""],
+    31:["Helena Agnieszka Olejnik","ok. 1764 - 08.06.1813","ur. Skrzeszewy",""],
+    32:["Paweł Czajka","","",""],
+    33:["Ewa (nazwisko nieznane)","","",""]}},
+ {id:"jan-kielczynski",imie:"Jan Kiełczyński",daty:"1898-1978",dp:"08.06.1898 - 02.11.1978",rola:"Pradziadek",region:"okolice Morawicy",
+  miejsca:"ur. Gaworzyna, zm. Morawica",zawod:"",
+  krotko:"Rodzina z Gaworzyny i Pakosławia, nazwisko Kiełbasa zmienione na Kiełczyński.",
+  opis:[
+   "Jan Kiełczyński, urodzony jako Kiełbasa 8 czerwca 1898 r. w Gaworzynie, zmarł 2 listopada 1978 r. w Morawicy. Z żoną Stanisławą z Jasińskich pobrał się 7 czerwca 1925 r. W czasie II wojny światowej mieszkali w Sarnach na Wołyniu, a po wojnie przyjechali do Gdańska. Jeszcze jako Kiełbasowie zostali stamtąd wysiedleni do Tucholi i dopiero później pozwolono im wrócić.",
+   "W drzewie jego rodzicami są Franciszek Kiełbasa (ok. 1861, Gaworzyna) i Marianna Piasek (1872, Pakosław). Nazwisko Kiełbasa zmieniono później na Kiełczyński, co potwierdzają dokumenty.",
+   "W linii ojcowskiej występują Kiełbasowie z Gaworzyny (Stanisław, ur. 1822; Bartłomiej, ur. ok. 1790 w Radostowie, zm. 1840; Jan, 1751-1823) oraz Wiatrowie (Maciej Wiatr, 1745-1820). W linii macierzystej Piaskowie i Gutowie z Pakosławia, wśród nich Feliks Gut (ok. 1748-1836), który zmarł w wieku 90 lat."],
+  zrodla:[
+   "Odpis zupełny aktu zgonu, USC Morawica, 1978"],
+  tablica:{
+    2:["Franciszek Kiełbasa","ur. ok. 1861","ur. Gaworzyna",""],
+    3:["Marianna Piasek","ur. 1872","ur. Pakosław",""],
+    4:["Stanisław Kiełbasa","ur. 1822","ur. Gaworzyna",""],
+    5:["Anastazja Kozel","ur. 1841","",""],
+    6:["Antoni Piasek","","",""],
+    7:["Józefa Gut","","",""],
+    8:["Bartłomiej Kiełbasa","ok. 1790 - 1840","ur. Radostów, zm. Gaworzyna",""],
+    9:["Helena Wiatr","między 1793 a 05.03.1797 - 05.02.1847","ur. Gaworzyna, zm. Gaworzyna",""],
+    12:["Jan Piasek","","",""],
+    13:["Marianna Cholewa","","",""],
+    14:["Jan Gut","ok. 1804 - 25.08.1849","zm. Pakosław",""],
+    15:["Katarzyna Łabęcka","","",""],
+    16:["Jan Kiełbasa","08.03.1751 - 26.01.1823","",""],
+    17:["Franciszka Czerwiec","ok. 1765 - 04.06.1815","zm. Płudnica",""],
+    18:["Stanisław Wiatr","ur. 1774","",""],
+    19:["(imię nieznane) Gut","","",""],
+    28:["Feliks Gut","ok. 1748 - 13.04.1836","zm. Pakosław",""],
+    29:["Agnieszka Janiszewska","","",""],
+    30:["Wojciech Łabęcki","","",""],
+    31:["Marianna Gutt","","",""],
+    32:["Kazimierz Kiełbasa","","",""],
+    33:["Małgorzata Bednarczyk","","",""],
+    36:["Maciej Wiatr","17.02.1745 - 03.09.1820","ur. Pakosław, zm. Gaworzyna",""],
+    37:["Małgorzata (nazwisko nieznane)","zm. 16.01.1827","zm. Gaworzyna",""],
+    72:["Wojciech Wiatr","","",""],
+    73:["(osoba nieznana)","","",""]}},
+ {id:"ewa-biernacka",imie:"Ewa Biernacka",daty:"1881-1950",dp:"18.12.1881 - 22.04.1950",rola:"Prababcia",region:"Wielkopolska",
+  miejsca:"ur. Drogoszewo, zm. Luboń",zawod:"",
+  krotko:"Biernaccy z Dąbrówki i Sasekowie z Drogoszewa, potem Luboń pod Poznaniem.",
+  opis:[
+   "Ewa Biernacka urodziła się 18 grudnia 1881 r. (USC Piaski) jako córka Michała Biernackiego i Michaliny z Sasków. Po 1902 r. mieszkała w Żabikowie, zmarła 22 kwietnia 1950 r. w Luboniu.",
+   "Michał Biernacki (1849-1925) pochodził z Dąbrówki. W 1877 r. ożenił się w Piaskach z Michaliną Sasek (ur. 1853 w Drogoszewie). Zamieszkali w Drogoszewie, gdzie urodziły się ich dzieci, a między 1887 a 1891 r. przeprowadzili się do Siemowa (USC Gostyń). Później z synem Andrzejem przenieśli się do Lubonia pod Poznaniem. Jako zawód wpisano mu „robotnik”, więc najpewniej pracował w jednej z tamtejszych fabryk. Prawdopodobnie byli niepiśmienni: w aktach urodzenia dzieci podpisy złożono w postaci trzech krzyżyków.",
+   "Przodkowie to Biernaccy i Sobikowie z Dąbrówki i Zalesia (Bartłomiej Biernacki, 1811-1883, i Franciszka Sobik, 1816-1878) oraz Sasekowie, Wojtkowiakowie i Płonkowie z Drogoszewa i Godurowa. Najdalsi udokumentowani przodkowie urodzili się w latach 90. XVII w.: Stefan Wojtkowiak (1697), Zofia (1695) i Bartłomiej Marciniak (1696)."],
+  zrodla:[
+   "Akt urodzenia, USC Piaski, 1881, AP w Lesznie, sygn. 432/1.1/22, skan 181 (Geneteka)",
+   "Akt urodzenia/chrztu 157/1849 (Michał Biernacki), parafia Strzelce Wielkie, Archiwum Archidiecezjalne w Poznaniu, sygn. PM 289/14",
+   "Akt chrztu 33/1816 (Franciszka Sobik), parafia Strzelce Wielkie"],
+  tablica:{
+    2:["Michał Biernacki","14.09.1849 - 19.09.1925","ur. Dąbrówka, zm. Poznań",""],
+    3:["Michalina Sasek","ur. 13.09.1853","ur. Drogoszewo",""],
+    4:["Bartłomiej Biernacki","1811 - 21.07.1883","zm. Dąbrówka",""],
+    5:["Franciszka Sobik","12.03.1816 - 14.03.1878","ur. Zalesie, zm. Dąbrówka",""],
+    6:["Józef Sasek","1825 - 1882","ur. Drogoszewo, zm. Grodnica",""],
+    7:["Agnieszka Wojtkowiak","1822 - 1883","ur. Drogoszewo, zm. Drogoszewo",""],
+    10:["Franciszek Sobik","1774 - 1820","zm. Dąbrówka",""],
+    11:["Marianna Wasik","1777 - 1847","zm. Zalesie",""],
+    12:["Andrzej Sasek","1791 - 1841","ur. Zalesie, zm. Drogoszewo","Chałupnik"],
+    13:["Franciszka Płonka","1785 - 1862","ur. Drogoszewo, zm. Drogoszewo",""],
+    14:["Adam Wojtkowiak","17.10.1797 - 09.03.1840","ur. Drogoszewo, zm. Drogoszewo",""],
+    15:["Zofia Marciniak","1792 - 1832","ur. Godurowo, zm. Drogoszewo",""],
+    24:["Łukasz Sasek","zm. 1828","",""],
+    25:["Helena (nazwisko nieznane)","","",""],
+    26:["Bartłomej Płonka","1744 - 1824","ur. Godurowo, zm. Godurowo",""],
+    27:["Gertuda (nazwisko nieznane)","zm. 1828","zm. Drogoszewo",""],
+    28:["Mateusz Wojtkowiak","1761 - 1831","ur. Godurowo, zm. Ługi",""],
+    29:["Rozalia (nazwisko nieznane)","1762 - 1824","",""],
+    30:["Jan Marciniak","ok. 1770 - 1858","",""],
+    31:["Magdalena Płonka","1772 - 1850","",""],
+    56:["Wojciech Wojtkowiak","ur. 1729","",""],
+    57:["Katarzyna (nazwisko nieznane)","","",""],
+    60:["Marcin Marciniak","ok. 1721 - 1780","",""],
+    61:["Barbara (nazwisko nieznane)","","",""],
+    112:["Stefan Wojtkowiak","ur. 1697","",""],
+    113:["Zofia (nazwisko nieznane)","ur. 1695","",""],
+    120:["Bartłomiej Marciniak","ur. 1696","",""],
+    121:["Łucja (nazwisko nieznane)","","",""]}},
+ {id:"stanislawa-kasprowicz",imie:"Stanisława Kasprowicz",daty:"1897-1981",dp:"19.11.1897 - 21.12.1981",rola:"Prababcia",region:"Wołyń",
+  miejsca:"ur. Worczyn, zm. Gdynia",zawod:"",
+  krotko:"Rodzina z Worczyna na Wołyniu: Kasprowiczowie, Czadowscy i Stadniccy.",
+  opis:[
+   "Stanisława Kasprowicz urodziła się 19 listopada 1897 r. w Worczynie na Wołyniu i zmarła 21 grudnia 1981 r. w Gdyni. W bazie przy 1939 r. figuruje przesiedlenie.",
+   "Jej rodzicami byli Stanisław Kasprowicz (1857-1956) i Marianna Czadowska (1862-ok. 1927). Dziadkowie: Wincenty Kasprowicz (1805-1900) z Teodorą Szymańską (zm. 1860) oraz Stanisław Czadowski (ur. 1831 w Chrypaliczach) z Marianną Stadnicką (ur. 1833 w Oraniu).",
+   "Piotr Stadnicki (Stadnikiewicz, ok. 1795-1855), chłop z Korytnicy, zmarł 12 stycznia 1855 r. na tyfus w szpitalu miejskim we Włodzimierzu Wołyńskim i został pochowany 15 stycznia na miejskim cmentarzu.",
+   "Ta linia ma w bazie najmniej przypisów źródłowych i wymaga dalszych poszukiwań."],
+  zrodla:[
+   "Akt zgonu Piotra Stadnickiego (Stadnikiewicza), Włodzimierz Wołyński, 1855"],
+  tablica:{
+    2:["Stanisław Kasprowicz","24.05.1857 - 1956","",""],
+    3:["Marianna Czadowska","19.10.1862 - szac. 1927","",""],
+    4:["Wincenty Kasprowicz","1805 - 1900","",""],
+    5:["Teodora Szymańska","zm. 1860","",""],
+    6:["Stanisław Czadowski","ur. 1831","ur. Chrypalicze","rz. rezerwy"],
+    7:["Marianna Stadnicka","ur. 1833","ur. Oranie",""],
+    8:["Jan Kasprowicz","","",""],
+    9:["Julianna Kubowska","","",""],
+    10:["Andrzej Szymański","1795 - 1831","",""],
+    11:["Małgorzata Kasztelańska","ok. 1779 - 02.02.1854","zm. Wydranica",""],
+    12:["Józef Czadowski","","",""],
+    13:["Maria Potocka","","",""],
+    14:["Piotr Stadnicki","szac. 1795 - szac. 12.01.1855","zm. Włodzimierz Wołyński","Kmieć z Korytnicy"],
+    15:["Marianna Długiewicz","","",""]}},
+ {id:"teodozja-czapiewska",imie:"Teodozja Czapiewska",daty:"1892-1972",dp:"1892 - 1972",rola:"Prababcia",region:"Mazowsze / ziemia łódzka",
+  miejsca:"pochowana Gostynin",zawod:"",
+  krotko:"Rodzina szlachecka z Mazowsza i ziemi łódzkiej, Czapiewscy z Leśniewic koło Gostynina.",
+  opis:[
+   "Teodozja Czapiewska (1892-1972) pochodziła z rodziny szlacheckiej z Mazowsza i ziemi łódzkiej. Razem z mężem Stanisławem Czajką spoczywa w Gostyninie (grób A14/A/3).",
+   "Jej ojciec Roman Czapiewski (1850-1920) był jako przymusowy żołnierz armii carskiej uczestnikiem wyzwalania Bułgarii spod władzy tureckiej w latach 70. XIX w. Według rodzinnego opracowania „Czapiewscy z Leśniewic” został powołany prawdopodobnie w odwecie za udział starszego brata Stanisława w powstaniu styczniowym. Po tysiącach kilometrów marszu wrócił z uszkodzonymi stopami, został zwolniony z wojska i po kilku miesiącach rekonwalescencji w Warszawie wrócił do Leśniewic.",
+   "Czapiewscy z Leśniewic (powiat gostyniński) pojawiają się w źródłach od drugiej połowy XVIII w. Adam Czapiewski (ok. 1739-1814) po raz pierwszy występuje w księgach parafii Gostynin jako mieszkaniec Wyrobkowa Szlacheckiego (1767-1770), od 1772 r. mieszkał w Leśniewicach. Być może urodził się w Wysokiej Zaborskiej, ale to tylko hipoteza: w parafii Leśno zapisano chrzest Adama Pruszaka Czapiewskiego z 1739 r., syna Jana z Czapiewic. W 1842 r. obwieszczenie hipoteczne wymienia Franciszka Salezego Czapiewskiego (1807-1880) jako właściciela części dóbr Małe Leśniewice, dawniej należących do Adama.",
+   "Matka Romana, Klementyna Klarzyńska (ur. 1858 w Kędziorach), też pochodziła ze szlachty: jej ojciec Dionizy Klarzyński (1819-1882) był w 1861 r. właścicielem części wsi Kędziory. W tej gałęzi występują dalej Szczytowscy z Kędziór, Pomorscy i Podczascy z Leśniewic (Walenty Podczaski, zm. 1831, dziedzic części wsi), Żakowscy z Nagodowa oraz Galiccy herbu Poraj."],
+  zrodla:[
+   "Grób A14/A/3, cmentarz parafialny w Gostyninie",
+   "Akt urodzenia (Roman Czapiewski), Gostynin, 1850, nr 139",
+   "Akt urodzenia 6/1807 (Franciszek Salezy Czapiewski), parafia Gostynin, Leśniewice, AP w Płocku",
+   "Gazeta Rządowa Królestwa Polskiego, 1842, nr 170, s. 1273 (obwieszczenie hipoteczne)",
+   "Akt zgonu (Dionizy Klarzyński), Żychlin, 1882, nr 192",
+   "Opracowanie rodzinne „Czapiewscy z Leśniewic”"],
+  tablica:{
+    2:["Roman Czapiewski","1850 - 1920","",""],
+    3:["Klementyna Klarzyńska","ur. 14.03.1858","ur. Kędziory",""],
+    4:["Franciszek Salezy Czapiewski","23.01.1807 - 1880","ur. Leśniewice, zm. Leśniewice",""],
+    5:["Józefa Pomorska","","",""],
+    6:["Dionizy Klarzyński","09.10.1819 - 03.12.1882","ur. Kiernozia, zm. Kędziory","1861 właściciel części wsi Kędziory"],
+    7:["Marianna Joanna Szczytowska","ur. 24.01.1818","ur. Kędziory",""],
+    8:["Adam Czapiewski","ok. 1739 - 24.07.1814","zm. Leśniewice",""],
+    9:["Antonina Oryńska","ok. 1774 - 1831","",""],
+    10:["Jan Jakub Pomorski","1774 - 1843","ur. Leśniewice",""],
+    11:["Teodozja Podczaska","ur. 1783","",""],
+    12:["Teodor Klarzyński","06.12.1789 - 03.11.1833","ur. Tykadłów, zm. Kamienna",""],
+    13:["Jadwiga Dobrzańska","ur. 15.10.1782","ur. Nagodów",""],
+    14:["Bartłomiej Szczytowski","ok. 1759 - 08.03.1819","zm. Kędziory",""],
+    15:["Agnieszka Śmiechowska","ur. ok. 1797","",""],
+    20:["Bartłomiej Pomorski","ur. 1736","ur. Leśniewice",""],
+    21:["Marianna Moraczewska","","",""],
+    22:["Walenty Podczaski","między 1745 a 1753 - 1831","ur. Retka, zm. Leśniewice","szlachcic, dziedzic części w Leśniewicach"],
+    23:["Franciszka Teresa Krzęciewska","1754 - 12.12.1828","ur. Leśniewice, zm. Leśniewice",""],
+    24:["Mikołaj Klarzyński","","",""],
+    25:["Magdalena Kuczkowska","","",""],
+    26:["Jan Dobrzański","zm. 1812","",""],
+    27:["Franciszka Żakowska","ok. 1754 - 23.09.1811","zm. Kamienna",""],
+    40:["Michał Pomorski","ur. ok. 1710","",""],
+    41:["Marianna Grabska","ur. ok. 1710","",""],
+    44:["Marcin Podczaski","ok. 1710 - 07.09.1761","zm. Remki",""],
+    45:["Barbara Brzozowska","ur. ok. 1725","",""],
+    46:["Augustyn Krzęciewski","ok. 1730 - po 1770","",""],
+    47:["Ewa Gumińska","1729 - po 1771","",""],
+    52:["Franciszek Dobrzański","","",""],
+    54:["Tomasz Żakowski","22.12.1724 - 21.08.1787","zm. Nagodów",""],
+    92:["Antoni Krzęciewski","ok. 1700 - 16.02.1749","zm. Leśniewice",""],
+    93:["Marianna (nazwisko nieznane)","","",""],
+    94:["Krzysztof Gumiński","1698 - 1768","zm. Leśniewice",""],
+    95:["Łucja Reszkowska","1714 - 1744","",""],
+    108:["Marcin Żakowski","zm. 04.04.1758","zm. Nagodów",""],
+    109:["Konstancja Krzęciewska","13.02.1701 - 20.04.1750","ur. Żakowice, zm. Nagodów",""],
+    184:["(osoba nieznana)","","",""],
+    185:["Teresa? (nazwisko nieznane)","ok. 1670 - 13.05.1737","zm. Leśniewice",""],
+    188:["Jan Gumiński","ur. 1665","ur. Leśniewice",""],
+    189:["Agnieszka (nazwisko nieznane)","","",""],
+    190:["Andrzej Reszkowski","ok. 1685 - po 1714","",""],
+    191:["Marianna Śmiechowska","ok. 1685 - po 1714","",""],
+    216:["Jan Żakowski","zm. 17.09.1701","",""],
+    217:["Zofia Galicka","ur. ok. 1660","","h. Poraj"],
+    218:["Maciej Krzęciewski","ok. 1670 - 29.03.1728","zm. Żakowice",""],
+    219:["Konstancja Grabska","ok. 1670 - 28.12.1733","zm. Żakowice",""],
+    376:["Jakub Gumiński","","",""],
+    377:["Katarzyna (nazwisko nieznane)","","",""],
+    380:["(imię nieznane) Reszkowski","","",""],
+    381:["(osoba nieznana)","","",""],
+    432:["Andrzej Żakowski","","",""],
+    433:["Katarzyna Gumińska","","",""],
+    434:["Marcjan Galicki","","","h. Poraj"],
+    435:["Zofia Wojciechowska","","",""]}},
+ {id:"stanislawa-jasinska",imie:"Stanisława Jasińska",daty:"1904-1954",dp:"02.05.1904 - 04.12.1954",rola:"Prababcia",region:"okolice Kielc",
+  miejsca:"ur. Kielce, zm. Tuchola",zawod:"",
+  krotko:"Jasińscy z Samsonowa i Pakulscy z Niewachlowa, okolice Kielc.",
+  opis:[
+   "Stanisława Jasińska urodziła się 2 maja 1904 r. w Kielcach. W 1925 r. wyszła za Jana Kiełbasę (późniejszego Kiełczyńskiego). W czasie wojny mieszkali w Sarnach na Wołyniu, a po wojnie przyjechali do Gdańska, skąd jeszcze jako Kiełbasowie zostali wysiedleni do Tucholi. Tam zmarła 4 grudnia 1954 r.",
+   "Jej rodzicami byli Stanisław Jan Jasiński (1866-1913), robotnik dniówkowy z Samsonowa, i Zofia z Pakulskich (ok. 1877-1918), służąca urodzona w Niewachlowie, która zmarła jako wdowa w szpitalu w Kielcach.",
+   "Jasińscy mieszkali w Samsonowie od co najmniej końca XVIII w.: Marcin Jasiński (ok. 1767-1834) był gospodarzem, tak samo jego syn Adam (1811-1863) i wnuk Wincenty (1843-1902). Z linii Czernichowskich Antoni Teodor Władysław Czernichowski (1818-1882) był majstrem fornierni przy Zakładach Górniczych, a jego ojciec Franciszek lokajem dworskim. Pakulscy z Niewachlowa i Barwinkowie z Kowali to rolnicy, wyrobnicy i pasterze."],
+  zrodla:[
+   "Akt zgonu, Tuchola, 1954",
+   "Akt urodzenia (Stanisław Jan Jasiński), Tumlin, 1866, nr 48",
+   "Akt zgonu (Stanisław Jan Jasiński), Tumlin, 1913, nr 29",
+   "Akt urodzenia (Zofia Pakulska), Kielce katedra, 1877, nr 215",
+   "Akt zgonu (Zofia Pakulska), Kielce św. Wojciech, 1918, nr 134"],
+  tablica:{
+    2:["Stanisław Jan Jasiński","05.05.1866 - 25.06.1913","ur. Samsonów, zm. Samsonów","poddenszczyk - robotnik dniówkowy"],
+    3:["Zofia Pakulska","ok. 17.04.1877 - 10.05.1918","ur. Niewachlów, zm. Kielce - szpital","Służąca"],
+    4:["Wincenty Jasiński","31.03.1843 - 12.05.1902","ur. Samsonów, zm. Samsonów","Gospodarz"],
+    5:["Józefa Antonina Czernichowska","10.03.1845 - 09.12.1916","ur. Samsonów, zm. Samsonów",""],
+    6:["Franciszek Pakulski","ur. 03.10.1835","ur. Niewachlów","Wyrobnik"],
+    7:["Julianna Barwinek","ur. 1840","",""],
+    8:["Adam Jasiński","24.03.1811 - 08.02.1863","ur. Samsonów, zm. Samsonów",""],
+    9:["Apolonia Wierzchowska","ur. 03.02.1819","ur. Ćmińsk",""],
+    10:["Antoni Teodor Władysław Czernichowski","08.06.1818 - 07.01.1882","ur. Wólka Kłócka, zm. Samsonów","majster fornierni przy Zakładach Górniczych"],
+    11:["Józefa Domicella Januchta","","",""],
+    12:["Wojciech Pakuła","","ur. Niewachlów","Rolnik"],
+    13:["Katarzyna Przepiórka","","",""],
+    14:["Paweł Barwinek","ur. ok. 1811","ur. Kowala","Pasterz"],
+    15:["Wiktoria Puchała","ur. 10.05.1817","ur. Kostomłoty",""],
+    16:["Marcin Jasiński","ok. 1767 - 26.03.1834","zm. Samsonów","gospodarz"],
+    17:["Katarzyna Głuszek","ok. 1783 - 22.11.1845","zm. Samsonów",""],
+    18:["Tadeusz Wierzchowski","","",""],
+    19:["Marianna Krzeszowska","","",""],
+    20:["Franciszek Czernichowski","","","lokaj dworski"],
+    21:["Gertruda Wojcikowska","ur. szac. 1784","",""],
+    22:["Tomasz Januchta","","",""],
+    23:["Marianna (nazwisko nieznane)","","",""],
+    28:["Piotr Barwinek","ur. 1788","ur. Kowala",""],
+    29:["Apolonia Pędzik","ur. 07.02.1787","ur. Brzeziny",""],
+    30:["Walenty Puchała","ur. ok. 1783","",""],
+    31:["Urszula Sucharek","","zm. Kostomłoty",""],
+    36:["Maciej Wierzchowski","","",""],
+    37:["Katarzyna (nazwisko nieznane)","","",""],
+    38:["Ignacy Krzeszowski","ok. 1768 - 13.02.1829","zm. Ćmińsk",""],
+    39:["Ewa Reczyńska","ur. ok. 1769","",""],
+    56:["Maciej Barwinek","ur. ok. 1760","",""],
+    57:["Apolonia Brzoza","ur. ok. 1760","",""],
+    58:["Wojciech Pędzik","ur. ok. 1750","",""],
+    59:["Helena Salamon","ur. szac. 1749","",""]}}
+];
+
+// Miejsca na mapie rodzinnej (współrzędne w % względem pustej mapy bazowej)
+// strona: "lewo" | "prawo" — po której stronie kółka pojawia się etykieta
+window.MIEJSCA = [
+  {
+    id: 1,
+    nazwa: "Gdynia",
+    x: 44.6,
+    y: 19.8,
+    zlota: true,
+    strona: "lewo",
+    okres: "od 1938 r.",
+    opis: [
+      "Swiniarscy osiedli w Gdyni w 1938 r. W 1939 r. Jan Medard został zmobilizowany, a w czasie wojny był jeńcem i pracował na robotach w Niemczech. Jego żonę Stanisławę z czworgiem dzieci wysiedlono 30 listopada 1939 r. do wsi Głuche na Podlasiu. Wrócili latem 1945 r. na gruzy własnego domu.",
+      "Po wojnie Gdynia stała się miejscem rodziny na stałe: zamieszkał tu Franciszek Stelmaszewski (1915-1980), a Maria Teresa z Swiniarskich (1929-2018), lekarz dentysta, mieszkała tu do końca życia. W Gdyni zmarli też Jan Medard (1979) i Stanisława (1981)."
+    ],
+    osoby: ["jan-medard-swiniarski", "stanislawa-kasprowicz"]
+  },
+  {
+    id: 2,
+    nazwa: "Ziemia Gnieźnieńska",
+    x: 37.2,
+    y: 41.0,
+    strona: "lewo",
+    okres: "XVIII w. - ok. 1900",
+    opis: [
+      "Stelmaszewscy, w starszych zapisach Stelmaszakowie, żyli w parafiach Kłecko i Sławno. Karczmarz Jan mieszkał w Witakowicach (1785), potem jako rolnik w Głębokim, gdzie w 1804 r. urodził się jego syn Ignacy. Wnuk Jana, Antoni (1833-1879), był wyrobnikiem dniówkowym, a jego syn Jan przyszedł na świat w 1874 r. w Charbowie.",
+      "Była to rodzina biednych, często migrujących chłopów. Jan ożenił się z Ewą Biernacką 4 listopada 1900 r. w gnieźnieńskiej farze, a po 1902 r. młodzi przenieśli się pod Poznań."
+    ],
+    osoby: ["jan-stelmaszewski"]
+  },
+  {
+    id: 3,
+    nazwa: "Poznań",
+    x: 32.0,
+    y: 46.2,
+    strona: "lewo",
+    okres: "od ok. 1902 r.",
+    opis: [
+      "Jan i Ewa Stelmaszewscy zamieszkali w Żabikowie koło Lubonia, gdzie Jan pracował jako robotnik w fabryce. W 1915 r. urodził się tu ich syn Franciszek, ochrzczony w Wirach. Jan zmarł w Luboniu w 1942 r. i został pochowany w Wirach, Ewa zmarła w Luboniu w 1950 r.",
+      "W okolice Poznania przeniósł się też Michał Biernacki (1849-1925), ojciec Ewy, który zmarł w Poznaniu. Po wojnie Franciszek wyjechał do Gdyni."
+    ],
+    osoby: ["jan-stelmaszewski", "ewa-biernacka"]
+  },
+  {
+    id: 4,
+    nazwa: "Worczyn i Piatydnie",
+    x: 94.5,
+    y: 61.2,
+    strona: "lewo",
+    okres: "XIX w. - 1938 r.",
+    opis: [
+      "Worczyn i sąsiednie Piatydnie leżą pod Włodzimierzem Wołyńskim. W Worczynie 19 listopada 1897 r. urodziła się Stanisława Kasprowicz, a jej przodkowie, Kasprowiczowie, Czadowscy i Stadniccy, żyli na Wołyniu co najmniej od początku XIX w. Chłop Piotr Stadnicki z Korytnicy zmarł w 1855 r. we Włodzimierzu Wołyńskim.",
+      "Jan Medard Swiniarski walczył jako szwoleżer w wojnie polsko-bolszewickiej, a potem jako osadnik wojskowy osiadł w dobrach hrabiny Ledóchowskiej w Piatydniach. Tu w 1929 r. urodziła się jego córka Maria Teresa. W 1938 r. rodzina wyjechała do Gdyni."
+    ],
+    osoby: ["stanislawa-kasprowicz", "jan-medard-swiniarski"]
+  },
+  {
+    id: 5,
+    nazwa: "Klucz Lubawski",
+    x: 59.3,
+    y: 29.0,
+    strona: "prawo",
+    okres: "XVIII w. - 1899 r.",
+    opis: [
+      "Swiniarscy, Laskowscy i Kochańscy mieszkali w Kopaniarzach, Grabaczu i Napierkach w parafii Rumian. Najstarsze ślady sięgają połowy XVIII w. (Stanisław Kochański, ok. 1745), a Franciszek Swiniarski (zm. 1884) w 1860 r. figuruje jako parobek.",
+      "Jan Medard Swiniarski urodził się w Grabaczu 9 czerwca 1899 r., już po śmierci ojca. Wpisy pochodzą z ksiąg parafii Rumian i USC Kostkowo z czasów zaboru pruskiego."
+    ],
+    osoby: ["jan-medard-swiniarski"]
+  },
+  {
+    id: 6,
+    nazwa: "Ziemia Gostynińska",
+    x: 49.2,
+    y: 45.6,
+    strona: "prawo",
+    okres: "od XVII w.",
+    opis: [
+      "Leśniewice i Kędziory to gniazdo szlacheckich rodów: Czapiewskich, Klarzyńskich, Pomorskich i Podczaskich. Adam Czapiewski mieszkał w Leśniewicach od 1772 r., jego syn Franciszek Salezy w 1842 r. był właścicielem części Małych Leśniewic, a Dionizy Klarzyński w 1861 r. części wsi Kędziory.",
+      "Roman Czapiewski (1850-1920) jako żołnierz armii carskiej brał udział w wyzwalaniu Bułgarii.",
+      "Jego córka Teodozja wyszła za Stanisława Czajkę 20 listopada 1926 r. w Gostyninie. Stanisław był gorzelanym i przed wojną często zmieniał miejsce pracy, stąd ich synowie urodzili się w Lubczy i Wójczy. Po wojnie na stałe pracował i mieszkał w gorzelni w Trębkach koło Gostynina. Oboje spoczywają na cmentarzu w Gostyninie."
+    ],
+    osoby: ["teodozja-czapiewska", "stanislaw-czajka"]
+  },
+  {
+    id: 7,
+    nazwa: "Żychlin",
+    x: 52.3,
+    y: 50.4,
+    strona: "prawo",
+    okres: "od ok. 1785 r.",
+    opis: [
+      "W parafii Żychlin, w Rakowcu i Woli Popowej, mieszkali Czajkowie, Nowaccy i Teledzińscy. Byli to chłopi i ludzie pracy najemnej: Ludwik Teledziński (1829-1909) figuruje jako składownik, parobek i fornal, a wdowa Marianna Piesiak jako wyrobnica.",
+      "We Woli Popowej urodził się w 1887 r. Stanisław Czajka, syn robotnika Walentego i Łucji z Teledzińskich."
+    ],
+    osoby: ["stanislaw-czajka"]
+  },
+  {
+    id: 8,
+    nazwa: "Łąkoszyn koło Kutna",
+    x: 45.2,
+    y: 50.8,
+    strona: "lewo",
+    okres: "XVIII w.",
+    opis: [
+      "Łąkoszyn, wieś tuż pod Kutnem, był parafią zapisywaną w księgach jako Kutno-Łąkoszyn. Stąd pochodzą zapisy o Żakowskich z Nagodowa: Marcin Żakowski żenił się tu trzykrotnie (1722, 1723 i 1750), a jego syn Tomasz (1724-1787) został pochowany w tamtejszym kościele.",
+      "21 lutego 1773 r. ślub wzięli tu Jan Dobrzański i Franciszka Żakowska, wnuczka Marcina. Ich córka Jadwiga wyszła za Teodora Klarzyńskiego, a ich syn Dionizy był dziadkiem Teodozji Czapiewskiej. W samym Kutnie w 1784 r. pobrali się Bartłomiej Piesiak i Helena Agnieszka Olejnik, przodkowie Stanisława Czajki."
+    ],
+    osoby: ["teodozja-czapiewska", "stanislaw-czajka"]
+  },
+  {
+    id: 9,
+    nazwa: "Kielce",
+    x: 69.2,
+    y: 66.0,
+    strona: "prawo",
+    okres: "XVIII-XX w.",
+    opis: [
+      "Jasińscy i Pakulscy z Samsonowa i Niewachlowa (parafia Tumlin) byli gospodarzami, wyrobnikami i służącymi. Stanisław Jan Jasiński, robotnik dniówkowy, zmarł w 1913 r. w Samsonowie.",
+      "Ich córka Stanisława urodziła się 2 maja 1904 r. w Kielcach. Jej matka Zofia z Pakulskich zmarła w 1918 r. jako wdowa w kieleckim szpitalu."
+    ],
+    osoby: ["stanislawa-jasinska"]
+  },
+  {
+    id: 10,
+    nazwa: "Morawica",
+    x: 66.6,
+    y: 68.0,
+    strona: "lewo",
+    okres: "XVIII w. - 1978 r.",
+    opis: [
+      "Z okolic Morawicy pochodzili Kiełbasowie z Gaworzyny oraz Piaskowie i Gutowie z Pakosławia. Najstarsze zapisy to Maciej Wiatr (ur. 1745 w Pakosławiu), Feliks Gut (ok. 1748-1836), który dożył 90 lat, i Jan Kiełbasa (1751-1823).",
+      "Jan urodził się w Gaworzynie w 1898 r. jako Kiełbasa, a w Morawicy zmarł w 1978 r. Zmianę nazwiska na Kiełczyński potwierdzają dokumenty."
+    ],
+    osoby: ["jan-kielczynski"]
+  },
+  {
+    id: 11,
+    nazwa: "Sarny na Wołyniu",
+    x: 98.5,
+    y: 56.0,
+    strona: "lewo",
+    okres: "lata wojny",
+    opis: [
+      "W czasie wojny mieszkali w Sarnach na Wołyniu Jan i Stanisława Kiełbasowie. Wcześniej, w 1927 r., urodziła się im na Wołyniu (w Turzysku) córka Halina.",
+      "Po wojnie przyjechali z Wołynia do Gdańska, skąd jeszcze jako Kiełbasowie zostali wysiedleni do Tucholi. Tam w 1954 r. zmarła Stanisława. Dopiero później rodzinie pozwolono wrócić."
+    ],
+    osoby: ["jan-kielczynski", "stanislawa-jasinska"]
+  }
+];
+
+</script>
 <script>
 // maszyna do pisania
 (function(){
@@ -344,37 +817,38 @@ document.querySelectorAll("[data-n]").forEach(function(el){
   },25);
 });
 
-// filtr linii — przeszukuje również pełne dane genealogiczne
+// filtr linii — wyszukiwanie w kartach i pełnych danych osób
 var q = document.getElementById("q");
 var none = document.getElementById("none");
 
 function normalizeSearch(value) {
-  return String(value || "")
+  return String(value == null ? "" : value)
     .toLocaleLowerCase("pl-PL")
     .normalize("NFD")
-    .replace(/[\\u0300-\\u036f]/g, "")
+    .replace(/[\u0300-\u036f]/g, "")
     .replace(/ł/g, "l")
-    .replace(/\\s+/g, " ")
+    .replace(/\s+/g, " ")
     .trim();
 }
 
 function filterLines() {
   var grid = document.getElementById("grid");
-  var cards = grid ? grid.querySelectorAll(".card") : [];
+  if (!grid || !q) return;
+  var cards = grid.querySelectorAll(".card");
   var query = normalizeSearch(q.value);
   var shown = 0;
 
   cards.forEach(function(card) {
-    var searchableText = card.getAttribute("data-search") || card.textContent;
-    var matches = normalizeSearch(searchableText).includes(query);
+    var haystack = normalizeSearch(card.getAttribute("data-search") || card.textContent);
+    var matches = !query || haystack.indexOf(query) !== -1;
     card.classList.toggle("hide", !matches);
     if (matches) shown++;
   });
 
-  if (none) none.classList.toggle("hide", shown !== 0);
+  if (none) none.classList.toggle("hide", shown > 0 || cards.length === 0);
 }
 
-q.addEventListener("input", filterLines);
+if (q) q.addEventListener("input", filterLines);
 
 // tryb lampy
 var lamp=document.getElementById("lamp");

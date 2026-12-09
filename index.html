@@ -347,14 +347,23 @@ document.querySelectorAll("[data-n]").forEach(function(el){
 });
 
 // filtr linii
-var q=document.getElementById("q"),cards=document.querySelectorAll(".card"),none=document.getElementById("none");
-q.addEventListener("input",function(){
-  var v=q.value.trim().toLowerCase(),shown=0;
+var q=document.getElementById("q"),
+    none=document.getElementById("none");
+
+q.addEventListener("input", function(){
+
+  var cards = document.querySelectorAll(".card");
+
+  var v = q.value.trim().toLowerCase();
+  var shown = 0;
+
   cards.forEach(function(c){
-    var ok=c.textContent.toLowerCase().indexOf(v)>-1;
-    c.classList.toggle("hide",!ok); if(ok)shown++;
+    var ok = c.textContent.toLowerCase().includes(v);
+    c.classList.toggle("hide", !ok);
+    if(ok) shown++;
   });
-  none.classList.toggle("hide",shown>0);
+
+  none.classList.toggle("hide", shown > 0);
 });
 
 // tryb lampy

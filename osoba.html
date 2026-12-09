@@ -35,12 +35,13 @@ h2{font-variant:small-caps;font-size:1.6rem;margin:34px 0 8px;border-bottom:1px 
  font-family:"Courier New",monospace;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}
 footer{margin-top:40px;text-align:center;font-family:"Courier New",monospace;font-size:.8rem;
  border-top:3px double var(--line);padding-top:14px}
- h3.gen{font-variant:small-caps;font-size:1.2rem;margin:22px 0 6px}
+h3.gen{font-variant:small-caps;font-size:1.2rem;margin:22px 0 6px}
 .gl{list-style:none;margin:0;padding:0}
 .gl li{padding:6px 0;border-bottom:1px dotted var(--line);font-size:.92rem}
 .gl .sn{font-family:"Courier New",monospace;color:var(--red);font-size:.8rem}
 .gl .mm{display:block;font-size:.8rem;opacity:.85}
- /* Dalsze pokolenia — siatka kart */
+
+/* Dalsze pokolenia — siatka kart */
 .anc-grid{
   display:grid;
   grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
@@ -99,7 +100,8 @@ footer{margin-top:40px;text-align:center;font-family:"Courier New",monospace;fon
 @media (max-width:600px){
   .anc-grid{grid-template-columns:1fr; gap:10px}
 }
- .p-foto{
+
+.p-foto{
   display:block;
   width:100%;
   max-width:170px;
@@ -149,7 +151,7 @@ footer{margin-top:40px;text-align:center;font-family:"Courier New",monospace;fon
   scroll.appendChild(heads);
 
   var ped=el("div","ped");
- var FOTOS = {
+  var FOTOS={
     "jan-stelmaszewski": "foto/jan-stelmaszewski.png",
     "ewa-biernacka": "foto/ewa-biernacka.png",
     "stanislaw-czajka": "foto/stanislaw-czajka.png",
@@ -159,32 +161,31 @@ footer{margin-top:40px;text-align:center;font-family:"Courier New",monospace;fon
     "jan-kielczynski": "foto/jan-kielczynski.png",
     "stanislawa-jasinska": "foto/stanislawa-jasinska.png"
   };
+
   for(var k=1;k<=15;k++){
-   if(d.n){
-      if(k === 1 && FOTOS[o.id]){
-        var img = document.createElement("img");
-        img.className = "p-foto";
-        img.src = FOTOS[o.id];
-        img.alt = d.n;
-        img.loading = "lazy";
-        img.onerror = function(){ this.remove(); };
-        c.appendChild(img);
-      }
-      c.appendChild(el("b","",d.n)); 
-   var g=Math.floor(Math.log2(k))+1;
+    var g=Math.floor(Math.log2(k))+1;
     var span=Math.pow(2,4-g);
     var row=(k-Math.pow(2,g-1))*span+1;
-var a=(k===1)?[o.imie,o.dp||o.daty,o.miejsca,o.zawod||""]:((o.tablica&&o.tablica[k])||[]);
-var d={n:a[0],d:a[1],m:a[2],z:a[3]};
-   var c=el("div","p"+(d.n?"":" empty")+(d.h?" hip":""));
+    var a=(k===1)?[o.imie,o.dp||o.daty,o.miejsca,o.zawod||""]:((o.tablica&&o.tablica[k])||[]);
+    var d={n:a[0],d:a[1],m:a[2],z:a[3]};
+    var c=el("div","p"+(d.n?"":" empty")+(d.h?" hip":""));
     c.style.gridColumn=String(g);
     c.style.gridRow=row+" / span "+span;
     c.appendChild(el("span","n",String(k)));
     if(d.n){
+      if(k===1 && FOTOS[o.id]){
+        var img=document.createElement("img");
+        img.className="p-foto";
+        img.src=FOTOS[o.id];
+        img.alt=d.n;
+        img.loading="lazy";
+        img.onerror=function(){this.remove();};
+        c.appendChild(img);
+      }
       c.appendChild(el("b","",d.n));
       if(d.d)c.appendChild(el("span","d",d.d));
       if(d.m)c.appendChild(el("span","m",d.m));
-     if(d.z)c.appendChild(el("span","m",d.z));
+      if(d.z)c.appendChild(el("span","m",d.z));
       if(d.h)c.appendChild(el("span","m","hipoteza"));
     }else{
       c.appendChild(el("span","","brak danych"));
@@ -193,7 +194,8 @@ var d={n:a[0],d:a[1],m:a[2],z:a[3]};
   }
   scroll.appendChild(ped);
   app.appendChild(scroll);
- function makeCard(sosaNum, p){
+
+  function makeCard(sosaNum, p){
     var imie = p[0] || "Osoba nieznana";
     var daty = p[1] || "";
     var miejsca = p[2] || "";
@@ -218,23 +220,24 @@ var d={n:a[0],d:a[1],m:a[2],z:a[3]};
     }
     return card;
   }
- var tab=o.tablica||{},maxk=0;
-Object.keys(tab).forEach(function(k){maxk=Math.max(maxk,+k);});
-var maxg=Math.floor(Math.log2(maxk||1))+1;
-if(maxg>4){
-  app.appendChild(el("h2","","Dalsze pokolenia przodków"));
-  app.appendChild(el("p","note","Lista według numerów Sosa. Rodzice osoby o numerze N mają numery 2N (ojciec) i 2N+1 (matka)."));
-  for(var gg=5;gg<=maxg;gg++){
-    var ks=Object.keys(tab).map(Number).filter(function(k){return Math.floor(Math.log2(k))+1===gg;}).sort(function(x,y){return x-y;});
-    if(!ks.length)continue;
-app.appendChild(el("h3","gen","Pokolenie "+gg+" ("+ks.length+" os.)"));
-    var grid=el("div","anc-grid");
-    ks.forEach(function(k){
-      grid.appendChild(makeCard(k, tab[k]));
-    });
-    app.appendChild(grid);
+
+  var tab=o.tablica||{},maxk=0;
+  Object.keys(tab).forEach(function(k){maxk=Math.max(maxk,+k);});
+  var maxg=Math.floor(Math.log2(maxk||1))+1;
+  if(maxg>4){
+    app.appendChild(el("h2","","Dalsze pokolenia przodków"));
+    app.appendChild(el("p","note","Lista według numerów Sosa. Rodzice osoby o numerze N mają numery 2N (ojciec) i 2N+1 (matka)."));
+    for(var gg=5;gg<=maxg;gg++){
+      var ks=Object.keys(tab).map(Number).filter(function(k){return Math.floor(Math.log2(k))+1===gg;}).sort(function(x,y){return x-y;});
+      if(!ks.length)continue;
+      app.appendChild(el("h3","gen","Pokolenie "+gg+" ("+ks.length+" os.)"));
+      var grid=el("div","anc-grid");
+      ks.forEach(function(k){
+        grid.appendChild(makeCard(k, tab[k]));
+      });
+      app.appendChild(grid);
+    }
   }
-}
 
   if(o.zrodla&&o.zrodla.length){
     app.appendChild(el("h2","","Źródła"));
@@ -253,3 +256,4 @@ app.appendChild(el("h3","gen","Pokolenie "+gg+" ("+ks.length+" os.)"));
 </script>
 </body>
 </html>
+Po wgraniu i odświeżeniu (`Ctrl + F5`) powinno już działać zarówno renderowanie strony osoby, jak i portret w pierwszym kafelku tablicy przodków oraz karty w dalszych pokoleniach[cite: 10]. Daj znać, czy wszystko wyświetla się jak trzeba!

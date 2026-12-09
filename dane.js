@@ -245,6 +245,7 @@ window.OSOBY = [
     47:["Ewa Gumińska","1729 - po 1771","",""],
     52:["Franciszek Dobrzański","","",""],
     54:["Tomasz Żakowski","22.12.1724 - 21.08.1787","zm. Nagodów",""],
+    55:["Eleonora Żarnicka","","","h. Dryja"],
     92:["Antoni Krzęciewski","ok. 1700 - 16.02.1749","zm. Leśniewice",""],
     93:["Marianna (nazwisko nieznane)","","",""],
     94:["Krzysztof Gumiński","1698 - 1768","zm. Leśniewice",""],

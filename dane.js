@@ -391,7 +391,7 @@ window.MIEJSCA = [
     opis: [
       "Leśniewice i Kędziory to gniazdo szlacheckich rodów: Czapiewskich, Klarzyńskich, Pomorskich i Podczaskich. Adam Czapiewski mieszkał w Leśniewicach od 1772 r., jego syn Franciszek Salezy w 1842 r. był właścicielem części Małych Leśniewic, a Dionizy Klarzyński w 1861 r. części wsi Kędziory.",
       "Roman Czapiewski (1850-1920) jako żołnierz armii carskiej brał udział w wyzwalaniu Bułgarii.",
-      "Jego córka Teodozja wyszła za Stanisława Czajkę 20 listopada 1926 r. w Gostyninie. Stanisław był gorzelanym i przed wojną często zmieniał miejsce pracy, stąd ich synowie urodzili się w Lubczy i Wójczy. Oboje spoczywają na cmentarzu w Gostyninie."
+      "Jego córka Teodozja wyszła za Stanisława Czajkę 20 listopada 1926 r. w Gostyninie. Stanisław był gorzelanym i przed wojną często zmieniał miejsce pracy, stąd ich synowie urodzili się w Lubczy i Wójczy. Po wojnie na stałe pracował i mieszkał w gorzelni w Trębkach koło Gostynina. Oboje spoczywają na cmentarzu w Gostyninie."
     ],
     osoby: ["teodozja-czapiewska", "stanislaw-czajka"]
   },

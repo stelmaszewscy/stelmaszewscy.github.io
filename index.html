@@ -344,28 +344,20 @@ document.querySelectorAll("[data-n]").forEach(function(el){
   },25);
 });
 
-// filtr pradziadków
-document.getElementById("q").addEventListener("keyup", function () {
+// filtr linii
+var q=document.getElementById("q"),
+    none=document.getElementById("none");
 
-  var v = this.value.toLowerCase();
-  var cards = document.querySelectorAll("#grid .card");
+q.addEventListener("input", function(){
+  var cards = document.querySelectorAll(".card");
+  var v = q.value.trim().toLowerCase();
   var shown = 0;
 
-  cards.forEach(function(card){
-
-    if(card.textContent.toLowerCase().includes(v)){
-      card.style.display = "";
-      shown++;
-    } else {
-      card.style.display = "none";
-    }
-
+  cards.forEach(function(c){
+    var ok = c.textContent.toLowerCase().includes(v);
+    c.classList.toggle("hide", !ok);
+    if(ok) shown++;
   });
-
-  document.getElementById("none").style.display =
-    shown ? "none" : "block";
-
-});
 
   none.classList.toggle("hide", shown > 0);
 });

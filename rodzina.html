@@ -36,6 +36,7 @@ summary{cursor:pointer;font-family:"Courier New",monospace;font-size:.8rem;text-
 .sib{list-style:none;margin:6px 0 0;padding:0}
 .sib li{padding:3px 0;border-bottom:1px dotted var(--line);font-size:.88rem}
 .sib .c{font-family:"Courier New",monospace;font-size:.75rem;color:var(--red);margin-left:4px}
+.sib .sp{display:block;font-size:.8rem;margin:1px 0 0 14px;opacity:.9}
 .go{display:inline-block;margin-top:8px;font-family:"Courier New",monospace;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}
 .nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:40px;
  font-family:"Courier New",monospace;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}
@@ -58,6 +59,7 @@ footer{margin-top:40px;text-align:center;font-family:"Courier New",monospace;fon
   if(i<0){app.innerHTML='<p>Nie znaleziono takiego rodu. <a href="index.html#rody">Wróć do księgi</a>.</p>';return;}
   var f=RODZINY[i];
   document.title="Ród "+f.nazwisko+" - Księga rodzinna Stelmaszewskich";
+  function sp(name,year,years){return "\u221E "+(year?year+" ":"")+name+(years?" ("+years+")":"");}
   function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined&&txt!=="")e.textContent=txt;return e;}
 
   app.appendChild(el("div","role","Ród \u00B7 protoplasta: "+f.zalozyciel));
@@ -75,13 +77,13 @@ footer{margin-top:40px;text-align:center;font-family:"Courier New",monospace;fon
   var ol=el("ol","chain");
   f.linia.forEach(function(n,k){
     var last=k===f.linia.length-1;
-var proto=n.n===f.zalozyciel;
+    var proto=n.n===f.zalozyciel;
     var li=el("li",(proto?"first ":"")+(last?"last":""));
-   li.appendChild(el("div","gen",proto?"Protoplasta":(last?"Pokolenie "+(k+1)+" \u00B7 linia rodzinna":"Pokolenie "+(k+1))));
+    li.appendChild(el("div","gen",proto?"Protoplasta":(last?"Pokolenie "+(k+1)+" \u00B7 linia rodzinna":"Pokolenie "+(k+1))));
     li.appendChild(el("span","nm",n.n));
     if(n.d)li.appendChild(el("span","d",n.d));
     if(n.m)li.appendChild(el("span","m",n.m));
-    if(n.z)li.appendChild(el("span","z","w małżeństwie z: "+n.z));
+    if(n.z)li.appendChild(el("span","z",sp(n.z,n.w,n.zd)));
     if(n.r&&n.r.length){
       var det=el("details"),sum=el("summary","","Rodzeństwo ("+n.r.length+")");
       det.appendChild(sum);
@@ -89,6 +91,7 @@ var proto=n.n===f.zalozyciel;
       n.r.forEach(function(s){
         var sli=el("li","",s[0]+(s[1]?" ("+s[1]+")":""));
         if(s[2]>0)sli.appendChild(el("span","c","+"+s[2]+" potomków"));
+        (s[3]||[]).forEach(function(m){sli.appendChild(el("span","sp",sp(m[0],m[1],m[2])));});
         ul.appendChild(sli);
       });
       det.appendChild(ul);li.appendChild(det);

@@ -43,10 +43,14 @@ summary{cursor:pointer;font-family:"Courier New",monospace;font-size:.8rem;text-
  font-family:"Courier New",monospace;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}
 footer{margin-top:40px;text-align:center;font-family:"Courier New",monospace;font-size:.8rem;border-top:3px double var(--line);padding-top:14px}
 </style>
+
+ <link rel="stylesheet" href="druk.css">
+ 
 </head>
 <body>
 <div class="wrap">
   <a class="back" href="index.html#rody">&larr; Wróć do księgi</a>
+  <a href="#" class="prn" onclick="window.print();return false">Drukuj / zapisz PDF</a>
   <div id="app"></div>
   <footer>Księga rodzinna Stelmaszewskich &middot; Zapisy ze źródeł, bez gdybania</footer>
 </div>
@@ -114,5 +118,6 @@ footer{margin-top:40px;text-align:center;font-family:"Courier New",monospace;fon
   nav.appendChild(a1);nav.appendChild(a2);app.appendChild(nav);
 })();
 </script>
+ <script>window.addEventListener("beforeprint",function(){document.querySelectorAll("details").forEach(function(d){d.open=true;});});</script>
 </body>
 </html>

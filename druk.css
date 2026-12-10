@@ -5,30 +5,11 @@
 }
 /* Widok do druku i zapisu do PDF */
 @media print{
-  @page{
-    size:A4;
-    margin:14mm 14mm 20mm;
-    @bottom-center{
-      content:"Autor: Adam W. Stelmaszewski";
-      font:9pt "Arial",sans-serif;
-      color:#555;
-    }
-  }
+  @page{size:A4;margin:14mm}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-shadow:none!important;text-shadow:none!important;animation:none!important}
   html,body{background:#fff!important}
   body{color:#000;font-size:11pt;line-height:1.45}
-  /* Zapasowy wariant stopki dla przeglądarek bez obsługi pól @page */
-  body::after{
-    content:"Autor: Adam W. Stelmaszewski";
-    display:block!important;
-    position:fixed;
-    bottom:-14mm;
-    left:0;
-    right:0;
-    text-align:center;
-    font:9pt "Arial",sans-serif;
-    color:#555;
-  }
+  body::after{display:none!important}
   .topbar button,.ticker,.type,.search,.oak,.oak-list,.back,.prn,.nav,.btn,.map-box,#map-pins,.schemat-note{display:none!important}
   a{color:#000;text-decoration:none}
   h1,h2,h3{break-after:avoid}
@@ -58,5 +39,5 @@
   .sbox.adam{color:#000!important;font-size:12pt}
   a.sbox::after{display:none!important}
   footer{margin-top:18px;font-size:9pt}
-  footer::after{content:" \00B7  stelmaszewscy.github.io"}
+  footer::after{content:" \00B7  Adam Stelmaszewski: stelmaszewscy.github.io"}
 }

@@ -38,6 +38,37 @@ footer{margin-top:48px;text-align:center;font-family:"Courier New",monospace;fon
   text-transform:uppercase; letter-spacing:.1em; border:2px solid var(--ink);
   box-shadow:4px 4px 0 var(--red); transition:transform .15s, box-shadow .15s;
 }
+ .sepia-links {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .sepia-btn {
+    display: inline-block;
+    padding: 7px 16px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-decoration: none;
+    color: #f6efe2;
+    background-color: #704214;
+    border: 1px solid #4e2d0d;
+    border-radius: 5px;
+    box-shadow: 0 1px 3px rgba(59, 35, 14, 0.25);
+    transition: background-color 0.2s ease, transform 0.15s ease;
+  }
+
+  .sepia-btn:hover {
+    background-color: #56320f;
+    color: #fffaf0;
+    transform: translateY(-1px);
+  }
+
+  .sepia-btn:active {
+    transform: translateY(0);
+  }
 </style>
 </head>
 <body>
@@ -77,8 +108,15 @@ footer{margin-top:48px;text-align:center;font-family:"Courier New",monospace;fon
 
   <div class="box">
     <b>Drzewo na Geneanet i kontakt</b>
-    Szersze drzewo genealogiczne wraz z powiązaniami między poszczególnymi gałęziami jest dostępne w serwisie Geneanet. Jeśli jesteś krewnym, posiadasz stare fotografie lub dokumenty z opisanych miejscowości i chciałbyś uzupełnić zapisy — możesz napisać wiadomość bezpośrednio przez profil drzewa na Geneanet.
-    <br><a class="btn" href="https://gw.geneanet.org/stelmach_w" target="_blank" rel="noopener">Otwórz drzewo</a>
+    Szersze drzewo genealogiczne wraz z powiązaniami między poszczególnymi gałęziami jest dostępne w serwisie Geneanet. Jeśli jesteś krewnym, posiadasz stare fotografie lub dokumenty z opisanych miejscowości i chciałbyś uzupełnić zapisy — możesz napisać wiadomość bezpośrednio przez profil drzewa na Geneanet. Skontaktować można się ze mną również na Ancestry.
+      <div class="sepia-links">
+        <a href="https://en.geneanet.org/profil/stelmach" target="_blank" rel="noopener noreferrer" class="sepia-btn">
+        Geneanet
+        </a>
+        <a href="https://www.ancestry.com/profile/0760daa8-0006-0000-0000-000000000000" target="_blank" rel="noopener noreferrer" class="sepia-btn">
+        Ancestry
+        </a>
+      </div>
   </div>
 
   <footer>Księga rodzinna Stelmaszewskich &middot; Zapisy ze źródeł, bez gdybania</footer>

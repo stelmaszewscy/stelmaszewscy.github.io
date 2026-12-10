@@ -244,6 +244,44 @@ body.night .map-box img{filter:brightness(.82) contrast(1.08) sepia(.2)}
   letter-spacing:.06em;text-transform:uppercase;color:var(--paper,#e9dcc0);background:var(--ink,#2b1d12);
   border:1px solid var(--gold,#a97c20);box-shadow:3px 3px 0 var(--shadow,rgba(40,25,10,.35))}
 }
+
+/* --- SCHEMAT RODZINNY --- */
+.schemat{margin:14px 0 26px}
+.schemat ul{list-style:none;margin:0;padding:0}
+.schemat li{position:relative}
+.sbox{display:block;background:var(--paper2);color:var(--ink);border:2px solid var(--line);border-radius:10px;
+ box-shadow:3px 3px 0 var(--shadow);padding:8px 10px;font-weight:700;font-size:.9rem;line-height:1.25;text-decoration:none;text-align:center}
+.sbox small{display:block;margin-top:2px;font:400 .72rem "Courier New",monospace;color:var(--red)}
+.sbox.adam{background:var(--ink);color:var(--paper);font-size:1.05rem}
+.sbox.anon{font-style:italic;font-weight:400}
+a.sbox{transition:background .15s,color .15s,transform .15s}
+a.sbox:hover,a.sbox:focus-visible{background:var(--ink);color:var(--paper);transform:translateY(-2px);outline:none}
+a.sbox:hover small,a.sbox:focus-visible small{color:var(--gold)}
+@media (min-width:700px){
+ .schemat ul{display:flex;justify-content:center;position:relative;padding-top:22px}
+ .schemat>ul{padding-top:0}
+ .schemat ul ul::before{content:"";position:absolute;top:0;left:50%;border-left:2px solid var(--line);height:22px}
+ .schemat li{display:flex;flex-direction:column;align-items:center;flex:1 1 0;min-width:0;padding:22px 5px 0}
+ .schemat>ul>li{padding-top:0}
+ .schemat li::before,.schemat li::after{content:"";position:absolute;top:0;right:50%;width:50%;height:22px;border-top:2px solid var(--line)}
+ .schemat li::after{right:auto;left:50%;border-left:2px solid var(--line)}
+ .schemat>ul>li::before,.schemat>ul>li::after{display:none}
+ .schemat li:first-child::before,.schemat li:last-child::after{border:0}
+ .schemat li:last-child::before{border-right:2px solid var(--line);border-radius:0 6px 0 0}
+ .schemat li:first-child::after{border-radius:6px 0 0 0}
+ .schemat li li li .sbox{font-size:.8rem;padding:7px 6px}
+ .schemat .sbox{width:100%;max-width:230px}
+ .schemat li li li .sbox{max-width:140px}
+}
+@media (max-width:699px){
+ .schemat ul ul{margin:8px 0 0 12px;padding-left:14px;border-left:2px solid var(--line)}
+ .schemat li{margin:8px 0}
+ .schemat li li::before{content:"";position:absolute;left:-14px;top:20px;width:12px;border-top:2px solid var(--line)}
+ .sbox{text-align:left}
+ a.sbox{position:relative;padding-right:30px}
+ a.sbox::after{content:"\2192";position:absolute;right:11px;top:50%;transform:translateY(-50%);color:var(--red)}
+}
+  
 </style>
 </head>
 <body>
@@ -284,7 +322,8 @@ body.night .map-box img{filter:brightness(.82) contrast(1.08) sepia(.2)}
 
  <h2>Pradziadkowie i prababcie</h2>
 <p>Wybierz osobę, aby zobaczyć tablicę przodków i opis rodziny. Możesz też filtrować po nazwisku lub regionie.</p>
-<p><img src="schemat.png" alt="Drzewo genealogiczne" style="max-width:100%;height:auto;"></p>
+<p class="schemat-note">Kliknij pradziadka lub prababcię na schemacie, aby otworzyć jego stronę.</p>
+<nav class="schemat" id="schemat" aria-label="Schemat pokrewieństwa"></nav>
   <input class="search" id="q" type="search" placeholder="np. Czapiewska, Warmia, Wołyń...">
 <div class="grid" id="grid"></div>
 <p id="none" class="hide"><i>Brak wyników. W księdze nie ma takiej pozycji.</i></p>
@@ -512,5 +551,38 @@ MIEJSCA.forEach(function(m){
   });
 })();
 </script>
+
+<script>
+(function(){
+  var root=document.getElementById("schemat");
+  if(!root||!window.OSOBY)return;
+  var DRZEWO={n:"Adam Stelmaszewski",adam:true,k:[
+    {n:"Tata",anon:true,k:[
+      {n:"Franciszek Stelmaszewski",d:"1915-1980",k:[{o:"jan-stelmaszewski"},{o:"ewa-biernacka"}]},
+      {n:"Maria Teresa Swiniarska",d:"1929-2018",k:[{o:"jan-medard-swiniarski"},{o:"stanislawa-kasprowicz"}]}]},
+    {n:"Mama",anon:true,k:[
+      {n:"Wiktor Czajka",d:"1928-2020",k:[{o:"stanislaw-czajka"},{o:"teodozja-czapiewska"}]},
+      {n:"Halina Kiełczyńska-Czajka",d:"1927-2020",k:[{o:"jan-kielczynski"},{o:"stanislawa-jasinska"}]}]}]};
+  function txt(n,d){var f=document.createDocumentFragment(),s=document.createElement("span");
+    s.textContent=n;f.appendChild(s);
+    if(d){var sm=document.createElement("small");sm.textContent=d;f.appendChild(sm);}return f;}
+  function node(x){
+    var li=document.createElement("li"),box;
+    if(x.o){
+      var p=OSOBY.find(function(y){return y.id===x.o;});
+      box=document.createElement("a");box.href="osoba.html?id="+encodeURIComponent(x.o);
+      box.className="sbox link";box.title=p.rola+": "+p.imie;box.appendChild(txt(p.imie,p.daty));
+    }else{
+      box=document.createElement("span");
+      box.className="sbox"+(x.anon?" anon":"")+(x.adam?" adam":"");box.appendChild(txt(x.n,x.d));
+    }
+    li.appendChild(box);
+    if(x.k){var ul=document.createElement("ul");x.k.forEach(function(c){ul.appendChild(node(c));});li.appendChild(ul);}
+    return li;
+  }
+  var ul=document.createElement("ul");ul.appendChild(node(DRZEWO));root.appendChild(ul);
+})();
+</script>
+  
 </body>
 </html>

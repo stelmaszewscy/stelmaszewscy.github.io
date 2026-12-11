@@ -13,10 +13,6 @@
   --paper:#e9dcc0; --paper2:#dccba5; --ink:#2b1d12; --red:#8b1e1e;
   --gold:#a97c20; --line:#6b4f2a; --shadow:rgba(40,25,10,.35);
 }
-body.night{
-  --paper:#2a2118; --paper2:#352a1d; --ink:#eadfc5; --red:#d9694f;
-  --gold:#e0b04a; --line:#b8975a; --shadow:rgba(0,0,0,.6);
-} 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
@@ -43,15 +39,9 @@ body::after{ /* delikatny efekt CRT/skanów */
   border-top:3px double var(--line); border-bottom:3px double var(--line);
   padding:8px 4px; text-transform:uppercase;
 }
-.topbar button{
-  font:inherit; color:var(--ink); background:transparent; cursor:pointer;
-  border:1px solid var(--line); padding:3px 10px; text-transform:uppercase;
-}
-.topbar button:hover{background:var(--ink); color:var(--paper)}
 
 /* nagłówek */
 header{text-align:center; padding:46px 10px 30px; position:relative}
-.crest{font-size:3rem; filter:sepia(1) saturate(2); animation:float 5s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-6px)}}
 h1{
   font-size:clamp(2rem,6vw,3.8rem); margin:.2em 0 .1em; letter-spacing:.04em;
@@ -134,7 +124,6 @@ footer{
   margin-top:50px; text-align:center; font-family:"Courier New",monospace; font-size:.8rem;
   border-top:3px double var(--line); padding-top:14px; opacity:.85;
 }
-@media (max-width:600px){ .stamp{position:static; display:inline-block; margin-top:10px} }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
   a.card{display:block;color:inherit;text-decoration:none}
 .card .dates{font-family:"Courier New",monospace;font-size:.85rem;color:var(--red)}
@@ -149,7 +138,6 @@ footer{
   filter:sepia(.12) contrast(1.02);
   transition:filter .6s;
 }
-body.night .map-box img{filter:brightness(.82) contrast(1.08) sepia(.2)}
 
 .pin{
   position:absolute; transform:translate(-50%,-50%);
@@ -275,7 +263,24 @@ a.sbox:hover small,a.sbox:focus-visible small{color:var(--gold)}
  a.sbox{position:relative;padding-right:30px}
  a.sbox::after{content:"\2192";position:absolute;right:11px;top:50%;transform:translateY(-50%);color:var(--red)}
 }
-  
+
+/* --- WYSZUKIWANIE PO RODACH I MIEJSCACH --- */
+.q-extra{margin:10px 0 4px;padding:10px 14px;background:var(--paper2);border:1px solid var(--line);font-size:.92rem}
+.q-extra h4{margin:8px 0 4px;font:700 .75rem "Courier New",monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--red)}
+.q-extra h4:first-child{margin-top:0}
+.q-extra ul{list-style:none;margin:0;padding:0}
+.q-extra li{padding:4px 0;border-bottom:1px dotted var(--line)}
+.q-extra li span{opacity:.75;font-size:.82rem}
+/* --- ROZWIJANY SCHEMAT --- */
+.schemat-box{margin:14px 0 18px;border:2px solid var(--line);box-shadow:3px 3px 0 var(--shadow)}
+.schemat-box>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;
+ padding:12px 14px;background:var(--paper2);font:700 .85rem "Courier New",monospace;letter-spacing:.06em;text-transform:uppercase}
+.schemat-box>summary::-webkit-details-marker{display:none}
+.schemat-box>summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--red)}
+.schemat-box[open]>summary::after{content:"\2212"}
+.schemat-box>summary:focus-visible{outline:3px solid var(--gold);outline-offset:-4px}
+.schemat-inner{padding:4px 14px 16px;border-top:1px dashed var(--line)}
+.schemat-inner .schemat{margin:10px 0 0}
 </style>
 
   <link rel="stylesheet" href="druk.css">
@@ -287,7 +292,6 @@ a.sbox:hover small,a.sbox:focus-visible small{color:var(--gold)}
   <div class="topbar">
     <span id="date">Rejestr rodzinny</span>
     <span>Księga nr I</span>
-    <button id="lamp" type="button">Zapal lampę</button>
   </div>
 
   <header>
@@ -319,9 +323,15 @@ a.sbox:hover small,a.sbox:focus-visible small{color:var(--gold)}
 
  <h2>Pradziadkowie i prababcie</h2>
 <p>Wybierz osobę, aby zobaczyć tablicę przodków i opis rodziny. Możesz też filtrować po nazwisku lub regionie.</p>
-<p class="schemat-note">Kliknij pradziadka lub prababcię na schemacie, aby otworzyć jego stronę.</p>
-<nav class="schemat" id="schemat" aria-label="Schemat pokrewieństwa"></nav>
-  <input class="search" id="q" type="search" placeholder="np. Czapiewska, Warmia, Wołyń...">
+<details class="schemat-box" id="schematBox">
+  <summary>Schemat pokrewieństwa</summary>
+  <div class="schemat-inner">
+    <p class="schemat-note">Kliknij pradziadka lub prababcię na schemacie, aby otworzyć jego stronę.</p>
+    <nav class="schemat" id="schemat" aria-label="Schemat pokrewieństwa"></nav>
+  </div>
+</details>
+  <input class="search" id="q" type="search" placeholder="np. Czapiewska, Samsonów, Wołyń...">
+  <div class="q-extra hide" id="qExtra" aria-live="polite"></div>
 <div class="grid" id="grid"></div>
 <p id="none" class="hide"><i>Brak wyników. W księdze nie ma takiej pozycji.</i></p>
   <div class="rule"></div>
@@ -355,7 +365,7 @@ a.sbox:hover small,a.sbox:focus-visible small{color:var(--gold)}
   <div class="quote" id="fact"></div>
 
   <footer>
-    Księga rodzinna Stelmaszewskich &middot; Księga w opracowaniu &middot; <span id="year"></span>
+    Księga rodzinna Stelmaszewskich &middot; Księga w opracowaniu &middot; <a href="zrodla.html">Źródła i archiwa</a> &middot; <span id="year"></span>
   </footer>
 </div>
 <script src="dane.js"></script>
@@ -417,12 +427,45 @@ function filterLines() {
 
 if (q) q.addEventListener("input", filterLines);
 
-// tryb lampy
-var lamp=document.getElementById("lamp");
-lamp.addEventListener("click",function(){
-  var n=document.body.classList.toggle("night");
-  lamp.textContent=n?"Zgaś lampę":"Zapal lampę";
-});
+// wyszukiwanie po rodach i miejscach
+var qExtra = document.getElementById("qExtra");
+function searchExtra() {
+  if (!qExtra || !window.RODZINY || !window.MIEJSCA || !q) return;
+  var query = normalizeSearch(q.value);
+  if (query.length < 3) { qExtra.classList.add("hide"); qExtra.innerHTML = ""; return; }
+  var rody = RODZINY.filter(function(f) {
+    var t = [f.nazwisko, f.zalozyciel].concat(f.opis || []);
+    (f.linia || []).forEach(function(n) {
+      t.push(n.n, n.m || "", n.z || "");
+      (n.r || []).forEach(function(s) { t.push(s[0]); });
+    });
+    return normalizeSearch(t.join(" ")).indexOf(query) !== -1;
+  });
+  var miejsca = MIEJSCA.filter(function(m) {
+    return normalizeSearch([m.nazwa, m.okres].concat(m.opis || []).join(" ")).indexOf(query) !== -1;
+  });
+  qExtra.innerHTML = "";
+  function block(title, items) {
+    if (!items.length) return;
+    var h = document.createElement("h4"); h.textContent = title; qExtra.appendChild(h);
+    var ul = document.createElement("ul");
+    items.forEach(function(it) {
+      var li = document.createElement("li"), a = document.createElement("a");
+      a.href = it.href; a.textContent = it.label; li.appendChild(a);
+      if (it.note) { var sp = document.createElement("span"); sp.textContent = " \u00B7 " + it.note; li.appendChild(sp); }
+      ul.appendChild(li);
+    });
+    qExtra.appendChild(ul);
+  }
+  block("Rody (" + rody.length + ")", rody.map(function(f) {
+    return { href: "rodzina.html?id=" + encodeURIComponent(f.id), label: f.nazwisko, note: "protoplasta: " + f.zalozyciel };
+  }));
+  block("Miejsca na mapie (" + miejsca.length + ")", miejsca.map(function(m) {
+    return { href: "#miejsce-" + m.id, label: m.nazwa, note: m.okres };
+  }));
+  qExtra.classList.toggle("hide", !rody.length && !miejsca.length);
+}
+if (q) q.addEventListener("input", searchExtra);
 
 // data w starym stylu
 var m=["stycznia","lutego","marca","kwietnia","maja","czerwca","lipca","sierpnia","września","października","listopada","grudnia"];
@@ -528,11 +571,26 @@ MIEJSCA.forEach(function(m){
     btn.style.left=m.x+"%";
     btn.style.top=m.y+"%";
     btn.innerHTML='<span class="pin-num">'+m.id+'</span><span class="pin-lbl">'+m.nazwa+'</span>';
-    btn.addEventListener("click",function(){openPlace(m);});
+    btn.addEventListener("click",function(){
+      openPlace(m);
+      if(history.replaceState) history.replaceState(null,"","#miejsce-"+m.id);
+    });
     layer.appendChild(btn);
   });
 
-  openPlace(MIEJSCA[0]);
+  function fromHash(isFirst){
+    var h=/^#miejsce-(\d+)$/.exec(location.hash);
+    var pl=h&&MIEJSCA.find(function(x){return x.id===Number(h[1]);});
+    if(pl){
+      openPlace(pl);
+      var box=document.querySelector(".map-box");
+      if(box) box.scrollIntoView({behavior:isFirst?"auto":"smooth",block:"start"});
+    }else if(isFirst){
+      openPlace(MIEJSCA[0]);
+    }
+  }
+  window.addEventListener("hashchange",function(){fromHash(false);});
+  fromHash(true);
 })();
 </script>
   <script src="rodziny.js"></script>
@@ -581,5 +639,13 @@ MIEJSCA.forEach(function(m){
 })();
 </script>
   
+<script>
+(function(){
+  var box=document.getElementById("schematBox");
+  if(!box)return;
+  if(window.matchMedia("(min-width:700px)").matches)box.open=true;
+  window.addEventListener("beforeprint",function(){box.open=true;});
+})();
+</script>
 </body>
 </html>

@@ -124,9 +124,10 @@ h3.gen{font-variant:small-caps;font-size:1.2rem;margin:22px 0 6px}
   <a class="back" href="index.html">&larr; Wróć do księgi</a>
   <a href="#" class="prn" onclick="window.print();return false">Drukuj / zapisz PDF</a>
   <div id="app"></div>
-  <footer>Księga rodzinna Stelmaszewskich &middot; Zapisy ze źródeł, bez gdybania</footer>
+  <footer>Księga rodzinna Stelmaszewskich &middot; Zapisy ze źródeł, bez gdybania &middot; <a href="zrodla.html">Źródła i archiwa</a></footer>
 </div>
 <script src="dane.js"></script>
+<script src="rodziny.js"></script>
 <script>
 (function(){
   var app=document.getElementById("app");
@@ -242,6 +243,23 @@ h3.gen{font-variant:small-caps;font-size:1.2rem;margin:22px 0 6px}
       });
       app.appendChild(grid);
     }
+  }
+
+  var rody=(window.RODZINY||[]).filter(function(f){return f.osoba===o.id;});
+  var miejsca=(window.MIEJSCA||[]).filter(function(m){return (m.osoby||[]).indexOf(o.id)>-1;});
+  if(rody.length||miejsca.length){
+    app.appendChild(el("h2","","Powiązane rody i miejsca"));
+    function lista(label,items){
+      var p=el("p","",label+" ");
+      items.forEach(function(x,k){
+        var a=el("a","",x.t);a.href=x.h;
+        if(k)p.appendChild(document.createTextNode(", "));
+        p.appendChild(a);
+      });
+      app.appendChild(p);
+    }
+    if(rody.length)lista("Rody w tej linii:",rody.map(function(f){return {t:f.nazwisko,h:"rodzina.html?id="+encodeURIComponent(f.id)};}));
+    if(miejsca.length)lista("Miejsca na mapie:",miejsca.map(function(m){return {t:m.nazwa,h:"index.html#miejsce-"+m.id};}));
   }
 
   if(o.zrodla&&o.zrodla.length){

@@ -52,7 +52,7 @@ footer{margin-top:40px;text-align:center;font-family:"Courier New",monospace;fon
   <a class="back" href="index.html#rody">&larr; Wróć do księgi</a>
   <a href="#" class="prn" onclick="window.print();return false">Drukuj / zapisz PDF</a>
   <div id="app"></div>
-  <footer>Księga rodzinna Stelmaszewskich &middot; Zapisy ze źródeł, bez gdybania</footer>
+  <footer>Księga rodzinna Stelmaszewskich &middot; Zapisy ze źródeł, bez gdybania &middot; <a href="zrodla.html">Źródła i archiwa</a></footer>
 </div>
 <script src="dane.js"></script>
 <script src="rodziny.js"></script>
@@ -110,6 +110,24 @@ footer{margin-top:40px;text-align:center;font-family:"Courier New",monospace;fon
     ol.appendChild(li);
   });
   app.appendChild(ol);
+
+  var inne=RODZINY.filter(function(x){return x.osoba===f.osoba&&x.id!==f.id;});
+  var mp=(window.MIEJSCA||[]).filter(function(m){return (m.osoby||[]).indexOf(f.osoba)>-1;});
+  if(inne.length||mp.length){
+    app.appendChild(el("h2","","Powiązania"));
+    var os=(window.OSOBY||[]).find(function(x){return x.id===f.osoba;});
+    function lista(label,items){
+      var p=el("p","",label+" ");
+      items.forEach(function(x,k){
+        var a=el("a","",x.t);a.href=x.h;
+        if(k)p.appendChild(document.createTextNode(", "));
+        p.appendChild(a);
+      });
+      app.appendChild(p);
+    }
+    if(inne.length)lista("Inne rody prowadzące do tej samej osoby"+(os?" ("+os.imie+")":"")+":",inne.map(function(x){return {t:x.nazwisko,h:"rodzina.html?id="+encodeURIComponent(x.id)};}));
+    if(mp.length)lista("Miejsca na mapie:",mp.map(function(m){return {t:m.nazwa,h:"index.html#miejsce-"+m.id};}));
+  }
 
   var n2=RODZINY.length,prev=RODZINY[(i+n2-1)%n2],next=RODZINY[(i+1)%n2];
   var nav=el("div","nav");

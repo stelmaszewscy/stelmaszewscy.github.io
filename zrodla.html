@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Źródła i archiwa - Księga rodzinna Stelmaszewskich</title>
+<style>
+:root{--paper:#e9dcc0;--paper2:#dccba5;--ink:#2b1d12;--red:#8b1e1e;--gold:#a97c20;--line:#6b4f2a;--shadow:rgba(40,25,10,.35)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.6;
+ background:repeating-linear-gradient(0deg,rgba(0,0,0,.025) 0 2px,transparent 2px 4px),var(--paper)}
+.wrap{max-width:980px;margin:0 auto;padding:24px 18px 60px}
+a{color:var(--red)}
+.back{font-family:"Courier New",monospace;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;
+ border-top:3px double var(--line);border-bottom:3px double var(--line);padding:8px 4px;display:block}
+.role{font-family:"Courier New",monospace;color:var(--red);text-transform:uppercase;letter-spacing:.1em;font-size:.85rem;margin-top:28px}
+h1{font-variant:small-caps;font-size:clamp(2rem,6vw,3.2rem);margin:.1em 0;text-shadow:2px 2px 0 var(--shadow)}
+.stat{font-family:"Courier New",monospace;font-size:1rem}
+h2{font-variant:small-caps;font-size:1.4rem;margin:30px 0 6px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.lead{max-width:70ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{font:700 .75rem "Courier New",monospace;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;
+ color:var(--ink);background:var(--paper2);border:1px solid var(--line);padding:6px 10px;border-radius:999px}
+.chip b{color:var(--red);margin-left:4px}
+.chip.on{background:var(--ink);color:var(--paper)}
+.chip.on b{color:var(--gold)}
+.chip:focus-visible,.search:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.search{width:100%;padding:12px 14px;margin:6px 0 4px;font:inherit;background:var(--paper2);color:var(--ink);
+ border:2px solid var(--line);font-family:"Courier New",monospace}
+ul.src{margin:8px 0 0;padding-left:20px}
+ul.src li{padding:3px 0}
+.hide{display:none}
+.empty{font-style:italic}
+footer{margin-top:40px;text-align:center;font-family:"Courier New",monospace;font-size:.8rem;border-top:3px double var(--line);padding-top:14px}
+@media print{.chips{display:none!important}}
+</style>
+<link rel="stylesheet" href="druk.css">
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">&larr; Wróć do księgi</a>
+  <div class="role">Księga rodzinna</div>
+  <h1>Źródła i archiwa</h1>
+  <div class="stat" id="stat"></div>
+  <p class="lead">Zestawienie przypisów źródłowych z kart pradziadków i prababć. Każdy nagłówek prowadzi do karty osoby. Pełna dokumentacja pozostałych osób, razem ze skanami, jest w bazie na Geneanet.</p>
+
+  <h2>Archiwa i bazy</h2>
+  <div class="chips" id="chips" role="group" aria-label="Filtr według archiwum"></div>
+  <input class="search" id="q" type="search" placeholder="Szukaj w źródłach, np. Tumlin, 1866, FamilySearch...">
+  <div id="list"></div>
+  <p class="empty hide" id="none">Brak źródeł pasujących do wyszukiwania.</p>
+
+  <footer>Księga rodzinna Stelmaszewskich &middot; Zapisy ze źródeł, bez gdybania</footer>
+</div>
+<script src="dane.js"></script>
+<script>
+(function(){
+  var CATS=[
+    ["AP w Poznaniu",/AP w Poznaniu/],
+    ["AP w Lesznie",/AP w Lesznie/],
+    ["AP w Płocku",/AP w P[łl]ocku/],
+    ["AP w Warszawie (Mława)",/AP w Warszawie/],
+    ["Archiwum Archidiecezjalne",/Archiwum Archidiecezjalne/],
+    ["FamilySearch",/FamilySearch/],
+    ["Geneteka",/Geneteka/],
+    ["Akta stanu cywilnego",/USC/],
+    ["Księgi parafialne",/parafi|Akt chrztu|Księga chrztów/i],
+    ["Cmentarze i nagrobki",/Grób|cmentarz/i],
+    ["Prasa i obwieszczenia",/Gazeta Rządowa/],
+    ["Opracowania rodzinne",/Opracowanie rodzinne/]
+  ];
+  function norm(v){return String(v==null?"":v).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\u0142/g,"l").replace(/\s+/g," ").trim();}
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined&&txt!=="")e.textContent=txt;return e;}
+
+  var items=[],counts={},total=0,persons=0;
+  OSOBY.forEach(function(o){
+    if(!o.zrodla||!o.zrodla.length)return;
+    persons++;
+    o.zrodla.forEach(function(s){
+      var cats=[];
+      CATS.forEach(function(c){if(c[1].test(s))cats.push(c[0]);});
+      if(!cats.length)cats.push("Pozostałe akty");
+      cats.forEach(function(c){counts[c]=(counts[c]||0)+1;});
+      items.push({o:o,s:s,cats:cats,h:norm(s+" "+o.imie)});
+      total++;
+    });
+  });
+  document.getElementById("stat").textContent=total+" przypisów w "+persons+" kartach";
+
+  var names=CATS.map(function(c){return c[0];}).concat(["Pozostałe akty"]).filter(function(n){return counts[n];});
+  var active=null,chips=document.getElementById("chips");
+  function chip(label,key,n){
+    var b=el("button","chip");b.type="button";b.dataset.cat=key||"";
+    b.appendChild(document.createTextNode(label));
+    b.appendChild(el("b","",String(n)));
+    b.addEventListener("click",function(){active=key;render();});
+    chips.appendChild(b);
+  }
+  chip("Wszystkie",null,total);
+  names.forEach(function(n){chip(n,n,counts[n]);});
+
+  var list=document.getElementById("list"),none=document.getElementById("none"),q=document.getElementById("q");
+  function render(){
+    var query=norm(q.value);
+    chips.querySelectorAll(".chip").forEach(function(b){b.classList.toggle("on",(b.dataset.cat||null)===active);});
+    list.innerHTML="";var shown=0;
+    OSOBY.forEach(function(o){
+      var mine=items.filter(function(it){
+        return it.o===o&&(!active||it.cats.indexOf(active)>-1)&&(!query||it.h.indexOf(query)!==-1);
+      });
+      if(!mine.length)return;
+      shown+=mine.length;
+      var h=el("h2"),a=el("a","",o.imie+" ("+o.daty+")");a.href="osoba.html?id="+encodeURIComponent(o.id);h.appendChild(a);
+      list.appendChild(h);
+      var ul=el("ul","src");mine.forEach(function(it){ul.appendChild(el("li","",it.s));});
+      list.appendChild(ul);
+    });
+    none.classList.toggle("hide",shown>0);
+  }
+  q.addEventListener("input",render);
+  render();
+})();
+</script>
+</body>
+</html>

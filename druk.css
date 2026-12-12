@@ -51,7 +51,7 @@
   .tree-card-num{background:#fff!important;color:#000!important;border:1px solid #000!important;font-size:7pt}
   .tree-card-meta{font-size:7.5pt}
   .ancestor-scroll{overflow:visible!important;padding:0!important}
-  .ancestor-heads,.ancestor-ped{min-width:0!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:3px 6px!important}
+  .ancestor-heads,.ancestor-ped{width:100%!important;min-width:0!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:3px 4px!important}.ancestor-node{min-width:0!important;overflow-wrap:anywhere;word-break:normal}
   .ancestor-ped{grid-template-rows:repeat(8,minmax(42px,auto))!important}
   .ancestor-node{background:#fff!important;border:1px solid #777!important;box-shadow:none!important;font-size:7.5pt;padding:3px 14px 3px 5px!important}
   .ancestor-node.empty{background:#fff!important}

@@ -40,7 +40,16 @@
   a.sbox::after{display:none!important}
 
   /* Karty Stelmaszewskich (osoba-2.html) */
-  .hero,.panel,.tree-generation,.tree-card,.ancestor-scroll,.ancestor-node{break-inside:avoid}
+  .hero,.panel,.tree-generation,.tree-card,.ancestor-node{break-inside:avoid}
+  /* Stabilizacja wydruku także w mobilnym Safari/Chrome */
+  html,body{width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important}
+  .wrap{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+  .ancestor-scroll{display:block!important;width:100%!important;max-width:100%!important;overflow:visible!important;break-inside:auto!important;page-break-inside:auto!important}
+  .ancestor-heads,.ancestor-ped{display:grid!important;width:100%!important;max-width:100%!important;min-width:0!important;grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  .ancestor-ped{grid-template-rows:repeat(8,minmax(34px,auto))!important}
+  .ancestor-node{min-width:0!important;max-width:100%!important;overflow-wrap:anywhere!important;word-break:normal!important}
+  .tree-generation{break-inside:auto!important;page-break-inside:auto!important}
+  img{max-width:100%!important;height:auto}
   .hero{border-bottom:1px solid #888!important}
   .couple{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
   .panel{background:#fff!important;border:1px solid #888!important;padding:10px!important;margin:10px 0!important}

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
+<meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Źródła i archiwa - Księga rodzinna Stelmaszewskich</title>
@@ -17,7 +18,16 @@ a{color:var(--red)}
 h1{font-variant:small-caps;font-size:clamp(2rem,6vw,3.2rem);margin:.1em 0;text-shadow:2px 2px 0 var(--shadow)}
 .stat{font-family:"Courier New",monospace;font-size:1rem}
 h2{font-variant:small-caps;font-size:1.4rem;margin:30px 0 6px;border-bottom:1px solid var(--line);padding-bottom:4px}
+h3{font-family:"Courier New",monospace;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--red);margin:16px 0 4px}
 .lead{max-width:70ch}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:14px 0}
+.lg{background:var(--paper2);border:1px solid var(--line);padding:10px 12px;font-size:.9rem;box-shadow:3px 3px 0 var(--shadow)}
+.lg b{display:block;font-family:"Courier New",monospace;font-size:1.05rem}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;border:2px solid var(--ink);margin-right:8px;vertical-align:middle}
+.dot[data-lv="2"]{background:var(--ink)}
+.dot[data-lv="1"]{border-color:var(--gold);background:linear-gradient(90deg,var(--gold) 50%,transparent 50%)}
+.dot[data-lv="0"]{border-color:var(--line);opacity:.65}
+.lg small{display:block;margin-top:2px;opacity:.85}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 .chip{font:700 .75rem "Courier New",monospace;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;
  color:var(--ink);background:var(--paper2);border:1px solid var(--line);padding:6px 10px;border-radius:999px}
@@ -27,12 +37,22 @@ h2{font-variant:small-caps;font-size:1.4rem;margin:30px 0 6px;border-bottom:1px 
 .chip:focus-visible,.search:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .search{width:100%;padding:12px 14px;margin:6px 0 4px;font:inherit;background:var(--paper2);color:var(--ink);
  border:2px solid var(--line);font-family:"Courier New",monospace}
-ul.src{margin:8px 0 0;padding-left:20px}
-ul.src li{padding:3px 0}
+ul.src{list-style:none;margin:8px 0 0;padding:0}
+ul.src li{padding:8px 0;border-bottom:1px dotted var(--line)}
+.s-who{font-size:.92rem}
+.s-sosa{font-family:"Courier New",monospace;color:var(--red);font-size:.8rem;margin-right:4px}
+.s-ev{font-family:"Courier New",monospace;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;opacity:.75;margin-left:4px}
+.s-t{font-weight:700}
+.s-meta{font-size:.85rem;opacity:.9}
+.s-n{font-size:.82rem;font-style:italic;opacity:.85}
+.sec ul.src li{opacity:.9}
 .hide{display:none}
 .empty{font-style:italic}
+details.todo{margin-top:30px;border:1px dashed var(--line);padding:8px 14px;background:rgba(220,203,165,.45)}
+details.todo summary{cursor:pointer;font-family:"Courier New",monospace;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}
+details.todo p{font-size:.88rem;margin:6px 0}
 footer{margin-top:40px;text-align:center;font-family:"Courier New",monospace;font-size:.8rem;border-top:3px double var(--line);padding-top:14px}
-@media print{.chips{display:none!important}}
+@media print{.chips{display:none!important}details.todo{display:none}}
 </style>
 <link rel="stylesheet" href="druk.css">
 </head>
@@ -42,83 +62,121 @@ footer{margin-top:40px;text-align:center;font-family:"Courier New",monospace;fon
   <div class="role">Księga rodzinna</div>
   <h1>Źródła i archiwa</h1>
   <div class="stat" id="stat"></div>
-  <p class="lead">Zestawienie przypisów źródłowych z kart pradziadków i prababć. Każdy nagłówek prowadzi do karty osoby. Pełna dokumentacja pozostałych osób, razem ze skanami, jest w bazie na Geneanet.</p>
+  <p class="lead">Zestawienie przypisów źródłowych dla wszystkich osób z tablic przodków. Przy każdej osobie jest znacznik wiarygodności, a opracowania wtórne są wydzielone, bo nie są aktami. Pełna dokumentacja, razem ze skanami, jest w bazie na Geneanet.</p>
 
-  <h2>Archiwa i bazy</h2>
-  <div class="chips" id="chips" role="group" aria-label="Filtr według archiwum"></div>
-  <input class="search" id="q" type="search" placeholder="Szukaj w źródłach, np. Tumlin, 1866, FamilySearch...">
+  <h2>Jak czytać wiarygodność</h2>
+  <div class="legend" id="legend"></div>
+
+  <h2>Przypisy</h2>
+  <div class="chips" id="chips" role="group" aria-label="Filtr według rodzaju źródła"></div>
+  <input class="search" id="q" type="search" placeholder="Szukaj, np. Tumlin, 1866, FamilySearch, Iłża...">
   <div id="list"></div>
   <p class="empty hide" id="none">Brak źródeł pasujących do wyszukiwania.</p>
+
+  <details class="todo" id="todo">
+    <summary id="todoSum">Do zbadania: osoby bez przypisu</summary>
+    <div id="todoBody"></div>
+  </details>
 
   <footer>Księga rodzinna Stelmaszewskich &middot; Zapisy ze źródeł, bez gdybania</footer>
 </div>
 <script src="dane.js"></script>
+<script src="zrodla.js"></script>
 <script>
 (function(){
-  var CATS=[
-    ["AP w Poznaniu",/AP w Poznaniu/],
-    ["AP w Lesznie",/AP w Lesznie/],
-    ["AP w Płocku",/AP w P[łl]ocku/],
-    ["AP w Warszawie (Mława)",/AP w Warszawie/],
-    ["Archiwum Archidiecezjalne",/Archiwum Archidiecezjalne/],
-    ["FamilySearch",/FamilySearch/],
-    ["Geneteka",/Geneteka/],
-    ["Akta stanu cywilnego",/USC/],
-    ["Księgi parafialne",/parafi|Akt chrztu|Księga chrztów/i],
-    ["Cmentarze i nagrobki",/Grób|cmentarz/i],
-    ["Prasa i obwieszczenia",/Gazeta Rządowa/],
-    ["Opracowania rodzinne",/Opracowanie rodzinne/]
-  ];
+  var TYP={akt:"Akty i księgi metrykalne",ksiega:"Księgi ludności i dokumenty urzędowe",nagrobek:"Nagrobki",prasa:"Prasa i obwieszczenia",wtorne:"Opracowania wtórne"};
+  var ORDER=["akt","ksiega","nagrobek","prasa","wtorne"];
   function norm(v){return String(v==null?"":v).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\u0142/g,"l").replace(/\s+/g," ").trim();}
   function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined&&txt!=="")e.textContent=txt;return e;}
 
-  var items=[],counts={},total=0,persons=0;
+  var Z=window.ZRODLA||[];
+  Z.forEach(function(z){z.h=norm([z.os,z.ev,z.t,z.a,z.b,z.n,TYP[z.typ]].join(" "));});
+
+  // poziomy wiarygodności osób
+  var lev=[0,0,0],none=[];
   OSOBY.forEach(function(o){
-    if(!o.zrodla||!o.zrodla.length)return;
-    persons++;
-    o.zrodla.forEach(function(s){
-      var cats=[];
-      CATS.forEach(function(c){if(c[1].test(s))cats.push(c[0]);});
-      if(!cats.length)cats.push("Pozostałe akty");
-      cats.forEach(function(c){counts[c]=(counts[c]||0)+1;});
-      items.push({o:o,s:s,cats:cats,h:norm(s+" "+o.imie)});
-      total++;
+    var keys=[1].concat(Object.keys(o.tablica||{}).map(Number));
+    keys.forEach(function(k){
+      var nm0=k===1?o.imie:((o.tablica[k]||[])[0]||"");
+      if(/nieznan/i.test(nm0))return;
+      var es=Z.filter(function(z){return z.l===o.id&&z.s.indexOf(k)>-1;});
+      var l=!es.length?0:(es.some(function(z){return z.typ!=="wtorne";})?2:1);
+      lev[l]++;
+      if(!l){var nm=k===1?o.imie:(o.tablica[k]||[])[0];if(nm&&!/nieznan/i.test(nm))none.push({o:o,k:k,n:nm});}
     });
   });
-  document.getElementById("stat").textContent=total+" przypisów w "+persons+" kartach";
+  var tot=lev[0]+lev[1]+lev[2];
+  document.getElementById("stat").textContent=Z.length+" przypisów \u00B7 "+tot+" osób w tablicach";
 
-  var names=CATS.map(function(c){return c[0];}).concat(["Pozostałe akty"]).filter(function(n){return counts[n];});
-  var active=null,chips=document.getElementById("chips");
+  var legend=document.getElementById("legend");
+  [[2,"Źródło pierwotne","akt, księga, nagrobek, prasa"],[1,"Tylko opracowanie wtórne","np. Wielcy.pl, cudze drzewa: do potwierdzenia w akcie"],[0,"Brak przypisu w bazie","dane są, ale źródło nie zostało jeszcze wpisane"]].forEach(function(x){
+    var d=el("div","lg");
+    var b=el("b");var dt=el("span","dot");dt.dataset.lv=String(x[0]);b.appendChild(dt);b.appendChild(document.createTextNode(lev[x[0]]+" os. ("+Math.round(100*lev[x[0]]/tot)+"%)"));
+    d.appendChild(b);d.appendChild(document.createTextNode(x[1]));d.appendChild(el("small","",x[2]));legend.appendChild(d);
+  });
+
+  // filtry
+  var counts={},active=null;
+  Z.forEach(function(z){counts[z.typ]=(counts[z.typ]||0)+1;});
+  var chips=document.getElementById("chips");
   function chip(label,key,n){
-    var b=el("button","chip");b.type="button";b.dataset.cat=key||"";
-    b.appendChild(document.createTextNode(label));
-    b.appendChild(el("b","",String(n)));
-    b.addEventListener("click",function(){active=key;render();});
-    chips.appendChild(b);
+    var b=el("button","chip");b.type="button";b.dataset.k=key||"";
+    b.appendChild(document.createTextNode(label));b.appendChild(el("b","",String(n)));
+    b.addEventListener("click",function(){active=key;render();});chips.appendChild(b);
   }
-  chip("Wszystkie",null,total);
-  names.forEach(function(n){chip(n,n,counts[n]);});
+  chip("Wszystkie",null,Z.length);
+  ORDER.forEach(function(t){if(counts[t])chip(TYP[t],t,counts[t]);});
 
-  var list=document.getElementById("list"),none=document.getElementById("none"),q=document.getElementById("q");
+  function entry(z){
+    var li=el("li");
+    var w=el("div","s-who");
+    w.appendChild(el("span","s-sosa","#"+z.s.join(",")));
+    w.appendChild(document.createTextNode(z.os));
+    w.appendChild(el("span","s-ev",z.ev));
+    li.appendChild(w);
+    li.appendChild(el("div","s-t",z.t));
+    var meta=[];if(z.a)meta.push(z.a);if(z.b)meta.push(z.b);
+    if(meta.length||z.u){
+      var m=el("div","s-meta",meta.join(" \u00B7 "));
+      if(z.u){if(meta.length)m.appendChild(document.createTextNode(" \u00B7 "));var a=el("a","","skan / indeks \u2192");a.href=z.u;a.target="_blank";a.rel="noopener";m.appendChild(a);}
+      li.appendChild(m);
+    }
+    if(z.n)li.appendChild(el("div","s-n",z.n));
+    return li;
+  }
+  var list=document.getElementById("list"),noneEl=document.getElementById("none"),q=document.getElementById("q");
   function render(){
     var query=norm(q.value);
-    chips.querySelectorAll(".chip").forEach(function(b){b.classList.toggle("on",(b.dataset.cat||null)===active);});
+    chips.querySelectorAll(".chip").forEach(function(b){b.classList.toggle("on",(b.dataset.k||null)===active);});
     list.innerHTML="";var shown=0;
     OSOBY.forEach(function(o){
-      var mine=items.filter(function(it){
-        return it.o===o&&(!active||it.cats.indexOf(active)>-1)&&(!query||it.h.indexOf(query)!==-1);
-      });
+      var mine=Z.filter(function(z){return z.l===o.id&&(!active||z.typ===active)&&(!query||z.h.indexOf(query)!==-1);});
       if(!mine.length)return;
       shown+=mine.length;
       var h=el("h2"),a=el("a","",o.imie+" ("+o.daty+")");a.href="osoba.html?id="+encodeURIComponent(o.id);h.appendChild(a);
       list.appendChild(h);
-      var ul=el("ul","src");mine.forEach(function(it){ul.appendChild(el("li","",it.s));});
-      list.appendChild(ul);
+      var prim=mine.filter(function(z){return z.typ!=="wtorne";}),sec=mine.filter(function(z){return z.typ==="wtorne";});
+      if(prim.length){var ul=el("ul","src");prim.forEach(function(z){ul.appendChild(entry(z));});list.appendChild(ul);}
+      if(sec.length){
+        var box=el("div","sec");box.appendChild(el("h3","","Opracowania wtórne (nie są aktami)"));
+        var ul2=el("ul","src");sec.forEach(function(z){ul2.appendChild(entry(z));});box.appendChild(ul2);list.appendChild(box);
+      }
     });
-    none.classList.toggle("hide",shown>0);
+    noneEl.classList.toggle("hide",shown>0);
   }
   q.addEventListener("input",render);
   render();
+
+  // do zbadania
+  document.getElementById("todoSum").textContent="Do zbadania: osoby bez przypisu ("+none.length+")";
+  var body=document.getElementById("todoBody");
+  body.appendChild(el("p","","Osoby z tablic przodków, przy których w bazie nie ma jeszcze żadnego przypisu. To lista kolejnych kwerend archiwalnych."));
+  OSOBY.forEach(function(o){
+    var mine=none.filter(function(x){return x.o===o;});
+    if(!mine.length)return;
+    body.appendChild(el("h3","",o.imie+" ("+mine.length+")"));
+    body.appendChild(el("p","",mine.map(function(x){return x.n+" (#"+x.k+")";}).join(", ")));
+  });
 })();
 </script>
 </body>

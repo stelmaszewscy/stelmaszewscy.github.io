@@ -25,6 +25,17 @@ h2{font-variant:small-caps;font-size:1.65rem;margin:0 0 10px;border-bottom:1px s
 .tree-card-num{flex-shrink:0;padding:1px 7px;border-radius:999px;background:var(--red);color:#f7f1e3;font:700 .76rem "Courier New",monospace}
 .tree-card-meta{margin-top:6px;font:.8rem "Courier New",monospace;line-height:1.45}
 .tree-card-meta div{margin-top:2px}.tree-pair{display:grid;gap:6px}
+.ancestor-scroll{overflow-x:auto;padding:4px 4px 14px;touch-action:pan-x pan-y}
+.ancestor-heads,.ancestor-ped{display:grid;grid-template-columns:repeat(4,minmax(180px,1fr));gap:8px 22px;min-width:800px}
+.ancestor-heads div{font: .75rem "Courier New",monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--red)}
+.ancestor-ped{grid-template-rows:repeat(8,minmax(64px,auto))}
+.ancestor-node{display:flex;flex-direction:column;justify-content:center;min-width:0;background:var(--paper2);border:1px solid var(--line);padding:7px 22px 7px 10px;position:relative;box-shadow:3px 3px 0 var(--shadow);font-size:.88rem}
+.ancestor-node b{display:block;line-height:1.25}
+.ancestor-node .node-dates{font:.76rem "Courier New",monospace;color:var(--red)}
+.ancestor-node .node-place{font-size:.76rem;opacity:.85}
+.ancestor-node .node-num{position:absolute;top:2px;right:6px;font:.65rem "Courier New",monospace;opacity:.6}
+.ancestor-node.empty{background:transparent;border-style:dashed;box-shadow:none;opacity:.65;font-style:italic}
+
 @media(max-width:600px){.tree-grid{grid-template-columns:1fr;gap:10px}}
 .nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:30px;font: .8rem "Courier New",monospace;text-transform:uppercase;letter-spacing:.06em}.nav a{padding:8px 10px;border:1px solid var(--line);text-decoration:none;background:var(--paper2)}
 footer{margin-top:38px;text-align:center;font: .78rem "Courier New",monospace;border-top:3px double var(--line);padding-top:14px}.error{text-align:center;padding:55px 15px}
@@ -42,7 +53,19 @@ function portrait(path,alt){if(!path)return el("div","portrait-fallback","Brak f
 function personBlock(p,label){var b=el("section","person");b.appendChild(el("div","role",label));var head=el("div","person-head");head.appendChild(portrait(p.zdjecie,p.imie));var info=el("div","");info.appendChild(el("div","person-name",p.imie));if(p.daty)info.appendChild(el("div","person-dates",p.daty));if(p.miejsce)info.appendChild(el("div","mono",p.miejsce));head.appendChild(info);b.appendChild(head);(p.historia||[]).forEach(function(s){b.appendChild(el("p","story",s))});return b}
 function treeCard(p,num){var unknown=!p||!p.imie||/nieustalon|nieznan/i.test(p.imie),card=el("div","tree-card"+(unknown?" unknown":"")),top=el("div","tree-card-top");top.appendChild(el("span","tree-card-name",p&&p.imie||"Osoba nieustalona"));top.appendChild(el("span","tree-card-num","#"+num));card.appendChild(top);if(p&&(p.daty||p.miejsce)){var meta=el("div","tree-card-meta");if(p.daty)meta.appendChild(el("div","",p.daty));if(p.miejsce)meta.appendChild(el("div","",p.miejsce));card.appendChild(meta)}return card}
 function treePairCards(pair,num){var wrap=el("div","tree-pair");wrap.appendChild(treeCard(pair.osoba||{},num));if(pair.malzonek)wrap.appendChild(treeCard(pair.malzonek,num+1));return wrap}
-function renderAncestors(data,root){var generation=2,pairs=data.rodzice||[],numbers=[2];while(pairs.length){var section=el("section","tree-generation");section.appendChild(el("h3","","Pokolenie "+generation));var grid=el("div","tree-grid");pairs.forEach(function(pair,i){var base=numbers[i]||Math.pow(2,generation-1)+i*2;grid.appendChild(treePairCards(pair,base));});section.appendChild(grid);root.appendChild(section);var next=[],nextNums=[];pairs.forEach(function(pair,i){(pair.rodzice||[]).forEach(function(parentPair,j){next.push(parentPair);nextNums.push((numbers[i]||Math.pow(2,generation-1)+i*2)*2+j*2);});});pairs=next;numbers=nextNums;generation++;}}
+function renderAncestors(data,root){
+var nodes={1:data.osoba||{}},pairs=data.rodzice||[],generation=2;
+while(pairs.length){var next=[];pairs.forEach(function(pair,i){var base=Math.pow(2,generation-1)+i*2;nodes[base]=pair.osoba||{};nodes[base+1]=pair.malzonek||{};(pair.rodzice||[]).forEach(function(parentPair){next.push(parentPair);});});pairs=next;generation++;}
+var scroll=el("div","ancestor-scroll"),heads=el("div","ancestor-heads");
+["Osoba","Rodzice","Dziadkowie","Pradziadkowie"].forEach(function(label){heads.appendChild(el("div","",label));});scroll.appendChild(heads);
+var ped=el("div","ancestor-ped");
+for(var k=1;k<=15;k++){var g=Math.floor(Math.log2(k))+1,span=Math.pow(2,4-g),row=(k-Math.pow(2,g-1))*span+1,p=nodes[k]||{},name=p.imie||"Osoba nieustalona",unknown=!p.imie||/nieustalon|nieznan/i.test(name),card=el("div","ancestor-node"+(unknown?" empty":""));
+card.style.gridColumn=String(g);card.style.gridRow=row+" / span "+span;card.appendChild(el("span","node-num",String(k)));card.appendChild(el("b","",name));
+if(p.daty)card.appendChild(el("span","node-dates",p.daty));if(p.miejsce)card.appendChild(el("span","node-place",p.miejsce));ped.appendChild(card);}
+scroll.appendChild(ped);root.appendChild(scroll);
+var remaining=Object.keys(nodes).map(Number).filter(function(k){return k>15;}).sort(function(a,b){return a-b;});
+if(remaining.length){var maxg=Math.floor(Math.log2(remaining[remaining.length-1]))+1;for(var gg=5;gg<=maxg;gg++){var ks=remaining.filter(function(k){return Math.floor(Math.log2(k))+1===gg;});if(!ks.length)continue;var section=el("section","tree-generation");section.appendChild(el("h3","","Pokolenie "+gg));var grid=el("div","tree-grid");ks.forEach(function(k){grid.appendChild(treeCard(nodes[k],k));});section.appendChild(grid);root.appendChild(section);}}
+}
 var hero=el("header","hero");hero.appendChild(el("div","eyebrow","Rodzeństwo Franciszka Stelmaszewskiego"));hero.appendChild(el("h1","",item.imie));if(item.daty)hero.appendChild(el("div","dates",item.daty));if(item.krotko)hero.appendChild(el("p","",item.krotko));app.appendChild(hero);
 var panel=el("section","panel"),grid=el("div","couple");grid.appendChild(personBlock(item,"Dzieje osoby"));if(item.malzonek)grid.appendChild(personBlock(item.malzonek,"Małżonek / małżonka"));panel.appendChild(grid);
 if(item.dzieci&&item.dzieci.length){panel.appendChild(el("div","divider"));var k=el("div","kids");k.appendChild(el("strong","","Dzieci"));var ul=el("ul","");item.dzieci.forEach(function(n){ul.appendChild(el("li","",n))});k.appendChild(ul);panel.appendChild(k)}app.appendChild(panel);

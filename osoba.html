@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Księga rodzinna Stelmaszewskich</title>
 <style>
-:root{--paper:#e9dcc0;--paper2:#dccba5;--ink:#2b1d12;--red:#8b1e1e;--line:#6b4f2a;--shadow:rgba(40,25,10,.35)}
+:root{--paper:#e9dcc0;--paper2:#dccba5;--ink:#2b1d12;--red:#8b1e1e;--gold:#a97c20;--line:#6b4f2a;--shadow:rgba(40,25,10,.35)}
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.6;
  background:repeating-linear-gradient(0deg,rgba(0,0,0,.025) 0 2px,transparent 2px 4px),var(--paper)}
@@ -114,6 +114,25 @@ h3.gen{font-variant:small-caps;font-size:1.2rem;margin:22px 0 6px}
   border:1px solid var(--line);
   box-shadow:2px 2px 0 var(--shadow);
 }
+
+/* --- WIARYGODNOŚĆ I ŹRÓDŁA --- */
+.dot,.lv,.anc-lv{display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid var(--ink);vertical-align:middle;flex-shrink:0}
+.dot[data-lv="2"],.lv[data-lv="2"],.anc-lv[data-lv="2"]{background:var(--ink)}
+.dot[data-lv="1"],.lv[data-lv="1"],.anc-lv[data-lv="1"]{border-color:var(--gold);background:linear-gradient(90deg,var(--gold) 50%,transparent 50%)}
+.dot[data-lv="0"],.lv[data-lv="0"],.anc-lv[data-lv="0"]{border-color:var(--line);opacity:.65;background:transparent}
+.lv{position:absolute;right:7px;bottom:6px}
+.anc-right{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.lv-legend{font-size:.85rem;margin:0 0 8px;padding:8px 12px;border:1px dashed var(--line);background:rgba(220,203,165,.45)}
+.lv-legend .dot{margin:0 5px 0 0}
+.src{list-style:none;margin:8px 0 0;padding:0}
+.src li{padding:8px 0;border-bottom:1px dotted var(--line)}
+.src .s-who{font-size:.92rem}
+.src .s-sosa{font-family:"Courier New",monospace;color:var(--red);font-size:.8rem;margin-right:4px}
+.src .s-ev{font-family:"Courier New",monospace;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;opacity:.75;margin-left:4px}
+.src .s-t{font-weight:700}
+.src .s-meta{font-size:.85rem;opacity:.9}
+.src .s-n{font-size:.82rem;font-style:italic;opacity:.85}
+h3.sec-h{font-family:"Courier New",monospace;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--red);margin:18px 0 4px}
 </style>
 
 <link rel="stylesheet" href="druk.css">
@@ -128,6 +147,7 @@ h3.gen{font-variant:small-caps;font-size:1.2rem;margin:22px 0 6px}
 </div>
 <script src="dane.js"></script>
 <script src="rodziny.js"></script>
+<script src="zrodla.js"></script>
 <script>
 (function(){
   var app=document.getElementById("app");
@@ -150,6 +170,33 @@ h3.gen{font-variant:small-caps;font-size:1.2rem;margin:22px 0 6px}
 
   app.appendChild(el("h2","","Tablica przodków"));
   app.appendChild(el("p","note","Numeracja jak w Sosa-Stradonitz (taka sama jak na Geneanet): 1 to ta osoba, 2 ojciec, 3 matka, 4-5 dziadkowie ze strony ojca, 6-7 ze strony matki. Kursywa z adnotacją oznacza hipotezę."));
+
+  var ZR=(window.ZRODLA||[]).filter(function(z){return z.l===o.id;});
+  var LV=[{c:"\u25CB",t:"brak przypisu w bazie"},{c:"\u25D0",t:"tylko opracowanie wtórne"},{c:"\u25CF",t:"źródło pierwotne"}];
+  function level(k){
+    var has=ZR.filter(function(z){return z.s.indexOf(k)>-1;});
+    if(!has.length)return 0;
+    return has.some(function(z){return z.typ!=="wtorne";})?2:1;
+  }
+  function badge(k,cls){
+    var l=level(k),b=el("span",cls);
+    b.title=LV[l].t;b.setAttribute("aria-label",LV[l].t);b.dataset.lv=String(l);return b;
+  }
+  if(window.ZRODLA){
+    var cnt=[0,0,0];
+    [1].concat(Object.keys(o.tablica||{}).map(Number)).forEach(function(k){
+      var nm=k===1?o.imie:((o.tablica[k]||[])[0]||"");
+      if(/nieznan/i.test(nm))return;
+      cnt[level(k)]++;
+    });
+    var lg=el("p","lv-legend");
+    [[2,"\u25CF","źródło pierwotne"],[1,"\u25D0","tylko opracowanie wtórne"],[0,"\u25CB","brak przypisu w bazie"]].forEach(function(x,n){
+      if(n)lg.appendChild(document.createTextNode("  \u00B7  "));
+      var dt=el("span","dot");dt.dataset.lv=String(x[0]);lg.appendChild(dt);
+      lg.appendChild(document.createTextNode(x[2]+": "+cnt[x[0]]));
+    });
+    app.appendChild(lg);
+  }
 
   var scroll=el("div","scroll");
   var heads=el("div","heads");
@@ -178,6 +225,7 @@ h3.gen{font-variant:small-caps;font-size:1.2rem;margin:22px 0 6px}
     c.style.gridColumn=String(g);
     c.style.gridRow=row+" / span "+span;
     c.appendChild(el("span","n",String(k)));
+    if(window.ZRODLA&&d.n)c.appendChild(badge(k,"lv"));
     if(d.n){
       if(k===1 && FOTOS[o.id]){
         var img=document.createElement("img");
@@ -211,7 +259,10 @@ h3.gen{font-variant:small-caps;font-size:1.2rem;margin:22px 0 6px}
     var card = el("div", "anc-card" + (isUnknown ? " unknown" : ""));
     var top = el("div", "anc-top");
     top.appendChild(el("span", "anc-name", imie));
-    top.appendChild(el("span", "anc-sosa", "#" + sosaNum));
+    var right = el("span", "anc-right");
+    if (window.ZRODLA && !isUnknown) right.appendChild(badge(sosaNum, "anc-lv"));
+    right.appendChild(el("span", "anc-sosa", "#" + sosaNum));
+    top.appendChild(right);
     card.appendChild(top);
 
     if(daty || miejsca){
@@ -262,7 +313,33 @@ h3.gen{font-variant:small-caps;font-size:1.2rem;margin:22px 0 6px}
     if(miejsca.length)lista("Miejsca na mapie:",miejsca.map(function(m){return {t:m.nazwa,h:"index.html#miejsce-"+m.id};}));
   }
 
-  if(o.zrodla&&o.zrodla.length){
+  function srcItem(z){
+    var li=el("li");
+    var w=el("div","s-who");
+    w.appendChild(el("span","s-sosa","#"+z.s.join(",")));
+    w.appendChild(document.createTextNode(z.os));
+    w.appendChild(el("span","s-ev",z.ev));
+    li.appendChild(w);
+    li.appendChild(el("div","s-t",z.t));
+    var meta=[];if(z.a)meta.push(z.a);if(z.b)meta.push(z.b);
+    if(meta.length||z.u){
+      var m=el("div","s-meta",meta.join(" \u00B7 "));
+      if(z.u){if(meta.length)m.appendChild(document.createTextNode(" \u00B7 "));var a=el("a","","skan / indeks \u2192");a.href=z.u;a.target="_blank";a.rel="noopener";m.appendChild(a);}
+      li.appendChild(m);
+    }
+    if(z.n)li.appendChild(el("div","s-n",z.n));
+    return li;
+  }
+  if(ZR.length){
+    app.appendChild(el("h2","","Źródła"));
+    var prim=ZR.filter(function(z){return z.typ!=="wtorne";}),sec=ZR.filter(function(z){return z.typ==="wtorne";});
+    if(prim.length){var ulp=el("ul","src");prim.forEach(function(z){ulp.appendChild(srcItem(z));});app.appendChild(ulp);}
+    if(sec.length){
+      app.appendChild(el("h3","sec-h","Opracowania wtórne (nie są aktami)"));
+      var uls=el("ul","src");sec.forEach(function(z){uls.appendChild(srcItem(z));});app.appendChild(uls);
+    }
+    var all=el("p","note","");var al=el("a","","Wszystkie źródła i archiwa \u2192");al.href="zrodla.html";all.appendChild(al);app.appendChild(all);
+  }else if(o.zrodla&&o.zrodla.length){
     app.appendChild(el("h2","","Źródła"));
     var ul=el("ul");
     o.zrodla.forEach(function(s){ul.appendChild(el("li","",s));});

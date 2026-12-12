@@ -38,6 +38,25 @@
   .sbox{background:#fff!important;border:1px solid #555!important}
   .sbox.adam{color:#000!important;font-size:12pt}
   a.sbox::after{display:none!important}
+
+  /* Karty Stelmaszewskich (osoba-2.html) */
+  .hero,.panel,.tree-generation,.tree-card,.ancestor-scroll,.ancestor-node{break-inside:avoid}
+  .hero{border-bottom:1px solid #888!important}
+  .couple{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  .panel{background:#fff!important;border:1px solid #888!important;padding:10px!important;margin:10px 0!important}
+  .panel:before{display:none!important}
+  .tree-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important}
+  .tree-card{background:#fff!important;border:1px solid #888!important;border-left:3px solid #555!important;box-shadow:none!important;padding:5px 7px!important;opacity:1!important}
+  .tree-card-name{font-size:9pt}
+  .tree-card-num{background:#fff!important;color:#000!important;border:1px solid #000!important;font-size:7pt}
+  .tree-card-meta{font-size:7.5pt}
+  .ancestor-scroll{overflow:visible!important;padding:0!important}
+  .ancestor-heads,.ancestor-ped{min-width:0!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:3px 6px!important}
+  .ancestor-ped{grid-template-rows:repeat(8,minmax(42px,auto))!important}
+  .ancestor-node{background:#fff!important;border:1px solid #777!important;box-shadow:none!important;font-size:7.5pt;padding:3px 14px 3px 5px!important}
+  .ancestor-node.empty{background:#fff!important}
+  .ancestor-node .node-dates,.ancestor-node .node-place{font-size:6.5pt}
+  .portrait,.portrait-fallback{box-shadow:none!important}
   footer{margin-top:18px;font-size:9pt}
   footer::after{content:" \00B7  Adam Stelmaszewski: stelmaszewscy.github.io"}
 }

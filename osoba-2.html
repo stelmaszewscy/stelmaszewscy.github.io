@@ -59,7 +59,7 @@ function treeCard(p,num){var unknown=!p||!p.imie||/nieustalon|nieznan/i.test(p.i
 function treePairCards(pair,num){var wrap=el("div","tree-pair");wrap.appendChild(treeCard(pair.osoba||{},num));if(pair.malzonek)wrap.appendChild(treeCard(pair.malzonek,num+1));return wrap}
 function renderAncestors(data,root){
 var nodes={1:data.osoba||{}},pairs=data.rodzice||[],generation=2;
-while(pairs.length){var next=[];pairs.forEach(function(pair,i){var base=Math.pow(2,generation-1)+i*2;nodes[base]=pair.osoba||{};nodes[base+1]=pair.malzonek||{};var parentPairs=pair.rodzice||[];next.push(parentPairs[0]||{},parentPairs[1]||{});});pairs=next;generation++;}
+while(pairs.length&&pairs.some(function(pair){return (pair.rodzice||[]).length>0;})){var next=[];pairs.forEach(function(pair,i){var base=Math.pow(2,generation-1)+i*2;nodes[base]=pair.osoba||{};nodes[base+1]=pair.malzonek||{};var parentPairs=pair.rodzice||[];next.push(parentPairs[0]||{},parentPairs[1]||{});});pairs=next;generation++;}
 var scroll=el("div","ancestor-scroll"),heads=el("div","ancestor-heads");
 ["Osoba","Rodzice","Dziadkowie","Pradziadkowie"].forEach(function(label){heads.appendChild(el("div","",label));});scroll.appendChild(heads);
 var ped=el("div","ancestor-ped");

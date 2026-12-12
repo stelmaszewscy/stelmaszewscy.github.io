@@ -19,7 +19,7 @@ window.STELMASZEWSCY=[
 {osoba:{imie:"Piotr Łukaszewski"},malzonek:{imie:"Katarzyna Kapalska"},rodzice:[]}
 ]}
 ]}
-]},
+]}},
 {id:"maria-stelmaszewska",imie:"Maria Stelmaszewska",daty:"16 I 1912 – 1971",miejsce:"Wiry",krotko:"Żona Bogdana Sipińskiego; dołączono pierwszą linię przodków małżonka.",historia:["Urodziła się 16 stycznia 1912 roku. Została ochrzczona 19 stycznia 1912 roku w Wirach.","Była córką Jana Stelmaszewskiego i Ewy z domu Biernackiej. Zmarła w 1971 roku."],zdjecie:"foto-2/maria-stelmaszewska.webp",malzonek:{imie:"Bogdan Sipiński",daty:"12 X 1913 – 1958",historia:["Urodził się 12 października 1913 roku w Poznaniu. Zmarł w 1958 roku.","Był synem Stanisława Sipińskiego i Heleny z domu Olszewskiej. Drzewo poniżej przedstawia udostępnioną linię jego przodków."],zdjecie:"foto-2/bogdan-sipinski.webp",przodkowie:{osoba:{imie:"Bogdan Sipiński",daty:"1913–1958"},rodzice:[
 {osoba:{imie:"Stanisław Sipiński",daty:"12 XI 1878 – 3 X 1932",miejsce:"Poznań"},malzonek:{imie:"Helena Olszewska",daty:"24 VIII 1881 – 18 XII 1928",miejsce:"Poznań"},rodzice:[
 {osoba:{imie:"Tomasz Sipiński",daty:"ok. 1845"},malzonek:{imie:"Providentia Poprawska",daty:"ok. 1854 – zm. przed 1913"},rodzice:[{osoba:{imie:"Stanisław Poprawski",daty:"ok. 1818 – 1886",miejsce:"Poznań"},malzonek:{imie:"Antonina Skibińska",daty:"ok. 1816 – data zgonu nieustalona"},rodzice:[]}]},

@@ -25,6 +25,8 @@ h2{font-variant:small-caps;font-size:1.65rem;margin:0 0 10px;border-bottom:1px s
 .tree-card-num{flex-shrink:0;padding:1px 7px;border-radius:999px;background:var(--red);color:#f7f1e3;font:700 .76rem "Courier New",monospace}
 .tree-card-meta{margin-top:6px;font:.8rem "Courier New",monospace;line-height:1.45}
 .tree-card-meta div{margin-top:2px}.tree-pair{display:grid;gap:6px}
+.tree-card-name-link,.ancestor-node a{color:inherit;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+.tree-card-name-link:hover,.ancestor-node a:hover{color:var(--red)}
 .ancestor-scroll{overflow-x:auto;padding:4px 4px 14px;touch-action:pan-x pan-y}
 .ancestor-heads,.ancestor-ped{display:grid;grid-template-columns:repeat(4,minmax(180px,1fr));gap:8px 22px;min-width:800px}
 .ancestor-heads div{font: .75rem "Courier New",monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--red)}
@@ -51,7 +53,9 @@ if(index<0){var e=el("section","error");e.appendChild(el("h1","","Nie znaleziono
 var item=list[index];
 function portrait(path,alt){if(!path)return el("div","portrait-fallback","Brak fotografii");var img=el("img","portrait");img.alt=alt;img.loading="lazy";img.src=path;img.addEventListener("error",function(){img.replaceWith(el("div","portrait-fallback","Fotografia niedostępna"))});return img}
 function personBlock(p,label){var b=el("section","person");b.appendChild(el("div","role",label));var head=el("div","person-head");head.appendChild(portrait(p.zdjecie,p.imie));var info=el("div","");info.appendChild(el("div","person-name",p.imie));if(p.daty)info.appendChild(el("div","person-dates",p.daty));if(p.miejsce)info.appendChild(el("div","mono",p.miejsce));head.appendChild(info);b.appendChild(head);(p.historia||[]).forEach(function(s){b.appendChild(el("p","story",s))});return b}
-function treeCard(p,num){var unknown=!p||!p.imie||/nieustalon|nieznan/i.test(p.imie),card=el("div","tree-card"+(unknown?" unknown":"")),top=el("div","tree-card-top");top.appendChild(el("span","tree-card-name",p&&p.imie||"Osoba nieustalona"));top.appendChild(el("span","tree-card-num","#"+num));card.appendChild(top);if(p&&(p.daty||p.miejsce)){var meta=el("div","tree-card-meta");if(p.daty)meta.appendChild(el("div","",p.daty));if(p.miejsce)meta.appendChild(el("div","",p.miejsce));card.appendChild(meta)}return card}
+function personHref(name){var links={"Jan Medart Świniarski":"osoba.html?id=jan-medard-swiniarski","Jan Medard Świniarski":"osoba.html?id=jan-medard-swiniarski","Stanisława Kasprowicz":"osoba.html?id=stanislawa-kasprowicz"};return links[name]||""}
+function linkedName(name,cls){var href=personHref(name);if(!href)return el("span",cls,name);var a=el("a",cls,name);a.href=href;return a}
+function treeCard(p,num){var unknown=!p||!p.imie||/nieustalon|nieznan/i.test(p.imie),card=el("div","tree-card"+(unknown?" unknown":"")),top=el("div","tree-card-top");top.appendChild(linkedName(p&&p.imie||"Osoba nieustalona","tree-card-name"));top.appendChild(el("span","tree-card-num","#"+num));card.appendChild(top);if(p&&(p.daty||p.miejsce)){var meta=el("div","tree-card-meta");if(p.daty)meta.appendChild(el("div","",p.daty));if(p.miejsce)meta.appendChild(el("div","",p.miejsce));card.appendChild(meta)}return card}
 function treePairCards(pair,num){var wrap=el("div","tree-pair");wrap.appendChild(treeCard(pair.osoba||{},num));if(pair.malzonek)wrap.appendChild(treeCard(pair.malzonek,num+1));return wrap}
 function renderAncestors(data,root){
 var nodes={1:data.osoba||{}},pairs=data.rodzice||[],generation=2;
@@ -60,7 +64,7 @@ var scroll=el("div","ancestor-scroll"),heads=el("div","ancestor-heads");
 ["Osoba","Rodzice","Dziadkowie","Pradziadkowie"].forEach(function(label){heads.appendChild(el("div","",label));});scroll.appendChild(heads);
 var ped=el("div","ancestor-ped");
 for(var k=1;k<=15;k++){var g=Math.floor(Math.log2(k))+1,span=Math.pow(2,4-g),row=(k-Math.pow(2,g-1))*span+1,p=nodes[k]||{},name=p.imie||"Osoba nieustalona",unknown=!p.imie||/nieustalon|nieznan/i.test(name),card=el("div","ancestor-node"+(unknown?" empty":""));
-card.style.gridColumn=String(g);card.style.gridRow=row+" / span "+span;card.appendChild(el("span","node-num",String(k)));card.appendChild(el("b","",name));
+card.style.gridColumn=String(g);card.style.gridRow=row+" / span "+span;card.appendChild(el("span","node-num",String(k)));card.appendChild(linkedName(name,""));
 if(p.daty)card.appendChild(el("span","node-dates",p.daty));if(p.miejsce)card.appendChild(el("span","node-place",p.miejsce));ped.appendChild(card);}
 scroll.appendChild(ped);root.appendChild(scroll);
 var remaining=Object.keys(nodes).map(Number).filter(function(k){return k>15;}).sort(function(a,b){return a-b;});

@@ -35,7 +35,7 @@ window.OSOBY = [
    "Ojciec, Jan Swiniarski (1866-1899), urodził się w Kopaniarzach. Dziadek Franciszek (ur. między 1835 a 1838, zm. 1884 w Grabaczu) w 1860 r. figuruje jako Knecht, czyli parobek. Babka Katarzyna z Laskowskich (ur. 1841) pochodziła z Kopaniarzy, a jej rodzice, Marcin Laskowski (ok. 1817-1895) i Marianna Kochańska (ok. 1813-1892), zmarli tam obydwoje w wieku 78 lat.",
    "Matka, Marianna Sikorska (1870-1951), urodziła się w Napierkach i zmarła w Grabaczu. Linia Kochańskich sięga do Stanisława (ok. 1745) i Marcina (ok. 1773-1844) z Kopaniarzy, a przez Karbowskich do Józefa Karbowskiego, zmarłego ok. 1794 r. w Rumianie. Wiele wpisów pochodzi z ksiąg Prus Zachodnich."],
   zrodla:[
-   "AP w Warszawie, Oddział w Mławie, USC Kostkowo, 1899, akt 17 (urodzenie Jana Medarda)",
+   "AP w Warszawie, Oddział w Mławie, USC Kostkowo, 1899, akt 17 (urodzenie Jana Medarta)",
    "Akt zgonu Jana Swiniarskiego, USC Kostkowo, 1899, nr 3",
    "Akt zgonu Franciszka Swiniarskiego, USC Kostkowo, 1884, nr 1",
    "Akt urodzenia Katarzyny Laskowskiej, Rumian, 1841, nr 70 (FamilySearch, księgi Prus Zachodnich)"],

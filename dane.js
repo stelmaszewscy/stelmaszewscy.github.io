@@ -27,11 +27,11 @@ window.OSOBY = [
     9:["Marianna Kleczewska","","",""],
     12:["Jakub Koszuta","ur. 1791","",""],
     18:["Stanisław Izydor Kleczewski","ur. 1728","","Kuśnierz"]}},
- {id:"jan-medard-swiniarski",imie:"Jan Medard Swiniarski",daty:"1899-1979",dp:"09.06.1899 - 08.05.1979",rola:"Pradziadek",region:"Kopaniarze, Grabacz",
+ {id:"jan-medard-swiniarski",imie:"Jan Medart Swiniarski",daty:"1899-1979",dp:"09.06.1899 - 08.05.1979",rola:"Pradziadek",region:"Kopaniarze, Grabacz",
   miejsca:"ur. Grabacz, zm. Gdynia",zawod:"szwoleżer, osadnik wojskowy",
   krotko:"Szwoleżer i osadnik wojskowy, rodem z Grabacza i Kopaniarzy.",
   opis:[
-   "Jan Medard Swiniarski urodził się 9 czerwca 1899 r. w Grabaczu, już po śmierci ojca Jana, który zmarł tam 21 maja 1899 r. Jako szwoleżer walczył w wojnie polsko-bolszewickiej, a potem jako osadnik wojskowy osiadł w dobrach hrabiny Ledóchowskiej w Piatydniach na Wołyniu. W 1939 r. został zmobilizowany, w czasie II wojny światowej był jeńcem wojennym i pracował na robotach w Niemczech. Zmarł w Gdyni 8 maja 1979 r.",
+   "Jan Medart Swiniarski urodził się 9 czerwca 1899 r. w Grabaczu, już po śmierci ojca Jana, który zmarł tam 21 maja 1899 r. Jako szwoleżer walczył w wojnie polsko-bolszewickiej, a potem jako osadnik wojskowy osiadł w dobrach hrabiny Ledóchowskiej w Piatydniach na Wołyniu. W 1939 r. został zmobilizowany, w czasie II wojny światowej był jeńcem wojennym i pracował na robotach w Niemczech. Zmarł w Gdyni 8 maja 1979 r.",
    "Ojciec, Jan Swiniarski (1866-1899), urodził się w Kopaniarzach. Dziadek Franciszek (ur. między 1835 a 1838, zm. 1884 w Grabaczu) w 1860 r. figuruje jako Knecht, czyli parobek. Babka Katarzyna z Laskowskich (ur. 1841) pochodziła z Kopaniarzy, a jej rodzice, Marcin Laskowski (ok. 1817-1895) i Marianna Kochańska (ok. 1813-1892), zmarli tam obydwoje w wieku 78 lat.",
    "Matka, Marianna Sikorska (1870-1951), urodziła się w Napierkach i zmarła w Grabaczu. Linia Kochańskich sięga do Stanisława (ok. 1745) i Marcina (ok. 1773-1844) z Kopaniarzy, a przez Karbowskich do Józefa Karbowskiego, zmarłego ok. 1794 r. w Rumianie. Wiele wpisów pochodzi z ksiąg Prus Zachodnich."],
   zrodla:[
@@ -332,8 +332,8 @@ window.MIEJSCA = [
     strona: "lewo",
     okres: "od 1938 r.",
     opis: [
-      "Swiniarscy osiedli w Gdyni w 1938 r. W 1939 r. Jan Medard został zmobilizowany, a w czasie wojny był jeńcem i pracował na robotach w Niemczech. Jego żonę Stanisławę z czworgiem dzieci wysiedlono 30 listopada 1939 r. do wsi Głuche na Podlasiu. Wrócili latem 1945 r. na gruzy własnego domu.",
-      "Po wojnie Gdynia stała się miejscem rodziny na stałe: zamieszkał tu Franciszek Stelmaszewski (1915-1980), a Maria Teresa z Swiniarskich (1929-2018), lekarz dentysta, mieszkała tu do końca życia. W Gdyni zmarli też Jan Medard (1979) i Stanisława (1981).",
+      "Swiniarscy osiedli w Gdyni w 1938 r. W 1939 r. Jan Medart został zmobilizowany, a w czasie wojny był jeńcem i pracował na robotach w Niemczech. Jego żonę Stanisławę z czworgiem dzieci wysiedlono 30 listopada 1939 r. do wsi Głuche na Podlasiu. Wrócili latem 1945 r. na gruzy własnego domu.",
+      "Po wojnie Gdynia stała się miejscem rodziny na stałe: zamieszkał tu Franciszek Stelmaszewski (1915-1980), a Maria Teresa z Swiniarskich (1929-2018), lekarz dentysta, mieszkała tu do końca życia. W Gdyni zmarli też Jan Medart (1979) i Stanisława (1981).",
       "Do sąsiedniego Gdańska po wojnie przeprowadziła się z Wołynia Jana Kiełczyńskiego, która na pewien czas opuściła to miasto ze względu na represje komunistyczne. Podczas tego wysiedlenia Stanisława zmarła w Tucholi. Po ślubie wziętym w Miliczu zamieszkali tutaj Wiktor Czajka, syn Stanisława, wraz z żoną Haliną Kiełćzyńską-Czajka, córką Jana."
     ],
     osoby: ["jan-medard-swiniarski", "stanislawa-kasprowicz"]
@@ -373,7 +373,7 @@ window.MIEJSCA = [
     okres: "XIX w. - 1938 r.",
     opis: [
       "Worczyn i sąsiednie Piatydnie leżą pod Włodzimierzem Wołyńskim. W Worczynie 19 listopada 1897 r. urodziła się Stanisława Kasprowicz, a jej przodkowie, Kasprowiczowie, Czadowscy i Stadniccy, żyli na Wołyniu co najmniej od początku XIX w. Chłop Piotr Stadnicki z Korytnicy zmarł w 1855 r. we Włodzimierzu Wołyńskim.",
-      "Jan Medard Swiniarski walczył jako szwoleżer w wojnie polsko-bolszewickiej, a potem jako osadnik wojskowy osiadł w dobrach hrabiny Ledóchowskiej w Piatydniach. Tu w 1929 r. urodziła się jego córka Maria Teresa. W 1938 r. rodzina wyjechała do Gdyni."
+      "Jan Medart Swiniarski walczył jako szwoleżer w wojnie polsko-bolszewickiej, a potem jako osadnik wojskowy osiadł w dobrach hrabiny Ledóchowskiej w Piatydniach. Tu w 1929 r. urodziła się jego córka Maria Teresa. W 1938 r. rodzina wyjechała do Gdyni."
     ],
     osoby: ["stanislawa-kasprowicz", "jan-medard-swiniarski"]
   },
@@ -386,7 +386,7 @@ window.MIEJSCA = [
     okres: "XVIII w. - 1899 r.",
     opis: [
       "Swiniarscy, Laskowscy i Kochańscy mieszkali w Kopaniarzach, Grabaczu i Napierkach w parafii Rumian. Najstarsze ślady sięgają połowy XVIII w. (Stanisław Kochański, ok. 1745), a Franciszek Swiniarski (zm. 1884) w 1860 r. figuruje jako parobek.",
-      "Jan Medard Swiniarski urodził się w Grabaczu 9 czerwca 1899 r., już po śmierci ojca. Wpisy pochodzą z ksiąg parafii Rumian i USC Kostkowo z czasów zaboru pruskiego."
+      "Jan Medart Swiniarski urodził się w Grabaczu 9 czerwca 1899 r., już po śmierci ojca. Wpisy pochodzą z ksiąg parafii Rumian i USC Kostkowo z czasów zaboru pruskiego."
     ],
     osoby: ["jan-medard-swiniarski"]
   },

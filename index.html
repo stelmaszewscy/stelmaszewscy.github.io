@@ -439,6 +439,7 @@ function searchExtra() {
   var query = normalizeSearch(q.value);
   if (query.length < 3) { qExtra.classList.add("hide"); qExtra.innerHTML = ""; return; }
   var rody = RODZINY.filter(function(f) {
+    if (f.id === "stelmaszewski") return false;
     var t = [f.nazwisko, f.zalozyciel].concat(f.opis || []);
     (f.linia || []).forEach(function(n) {
       t.push(n.n, n.m || "", n.z || "");

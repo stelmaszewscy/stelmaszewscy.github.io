@@ -89,7 +89,7 @@ footer{margin-top:40px;text-align:center;font-family:"Courier New",monospace;fon
 
   if(f.id==="stelmaszewski"){var back=document.getElementById("backLink");if(back)back.href="index.html#stelmaszewscy";}
   app.appendChild(el("h2","","Drzewo potomków (uproszczone)"));
-  app.appendChild(el("p","note","Pokazana jest tylko linia od protoplasty do pradziadka lub prababci. Rodzeństwo jest zwinięte, a liczba przy nim to potomkowie w bazie."));
+  app.appendChild(el("p","note",f.id==="stelmaszewski"?"Przedstawiono obie żony protoplasty, dzieci z każdego małżeństwa, rodzeństwo kolejnych pokoleń oraz znane małżeństwa rodzeństwa.":"Pokazana jest tylko linia od protoplasty do pradziadka lub prababci. Rodzeństwo jest zwinięte, a liczba przy nim to potomkowie w bazie."));
 
   var ol=el("ol","chain");
   f.linia.forEach(function(n,k){
@@ -147,11 +147,17 @@ footer{margin-top:40px;text-align:center;font-family:"Courier New",monospace;fon
     if(mp.length)lista("Miejsca na mapie:",mp.map(function(m){return {t:m.nazwa,h:"index.html#miejsce-"+m.id};}));
   }
 
-  var n2=RODZINY.length,prev=RODZINY[(i+n2-1)%n2],next=RODZINY[(i+1)%n2];
-  var nav=el("div","nav");
-  var a1=el("a","","\u2190 "+prev.nazwisko);a1.href="rodzina.html?id="+encodeURIComponent(prev.id);
-  var a2=el("a","",next.nazwisko+" \u2192");a2.href="rodzina.html?id="+encodeURIComponent(next.id);
-  nav.appendChild(a1);nav.appendChild(a2);app.appendChild(nav);
+  if(f.id!=="stelmaszewski"){
+    var navRody=RODZINY.filter(function(x){return x.id!=="stelmaszewski";});
+    var ni=navRody.findIndex(function(x){return x.id===f.id;});
+    if(ni>=0&&navRody.length>1){
+      var prev=navRody[(ni+navRody.length-1)%navRody.length],next=navRody[(ni+1)%navRody.length];
+      var nav=el("div","nav");
+      var a1=el("a","","\u2190 "+prev.nazwisko);a1.href="rodzina.html?id="+encodeURIComponent(prev.id);
+      var a2=el("a","",next.nazwisko+" \u2192");a2.href="rodzina.html?id="+encodeURIComponent(next.id);
+      nav.appendChild(a1);nav.appendChild(a2);app.appendChild(nav);
+    }
+  }
 })();
 </script>
  <script>window.addEventListener("beforeprint",function(){document.querySelectorAll("details").forEach(function(d){d.open=true;});});</script>

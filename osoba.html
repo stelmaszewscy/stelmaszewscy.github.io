@@ -135,7 +135,7 @@ h3.gen{font-variant:small-caps;font-size:1.2rem;margin:22px 0 6px}
 h3.sec-h{font-family:"Courier New",monospace;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--red);margin:18px 0 4px}
 </style>
 
-<link rel="stylesheet" href="druk.css">
+<link rel="stylesheet" href="druk.css?v=20261215-1">
  
 </head>
 <body>
@@ -145,9 +145,9 @@ h3.sec-h{font-family:"Courier New",monospace;font-size:.8rem;text-transform:uppe
   <div id="app"></div>
   <footer>Księga rodzinna Stelmaszewskich &middot; Zapisy ze źródeł, bez gdybania &middot; <a href="zrodla.html">Źródła i archiwa</a></footer>
 </div>
-<script src="dane.js"></script>
-<script src="rodziny.js"></script>
-<script src="zrodla.js"></script>
+<script src="dane.js?v=20261215-1"></script>
+<script src="rodziny.js?v=20261215-1"></script>
+<script src="zrodla.js?v=20261215-1"></script>
 <script>
 (function(){
   var app=document.getElementById("app");
@@ -318,7 +318,7 @@ h3.sec-h{font-family:"Courier New",monospace;font-size:.8rem;text-transform:uppe
     kidsBox.appendChild(el("h2","","Dzieci Jana i Ewy"));
     app.appendChild(kidsBox);
     var sc=document.createElement("script");
-    sc.src="dane-2.js";
+    sc.src="dane-2.js?v=20261215-1";
     sc.onload=function(){
       var ulk=el("ul","kids");
       (window.STELMASZEWSCY||[]).forEach(function(p){

@@ -602,7 +602,7 @@ MIEJSCA.forEach(function(m){
 <script>
 (function(){
   var oak=document.getElementById("oak"),list=document.getElementById("oakList");
-  RODZINY.forEach(function(f){
+  RODZINY.filter(function(f){return f.id!=="stelmaszewski";}).forEach(function(f){
     var url="rodzina.html?id="+encodeURIComponent(f.id);
     var a=document.createElement("a");a.className="oak-btn";a.href=url;a.textContent=f.nazwisko;
     a.style.left=f.poz[0]+"%";a.style.top=f.poz[1]+"%";a.title="Ród "+f.nazwisko;

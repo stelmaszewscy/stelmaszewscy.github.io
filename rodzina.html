@@ -109,7 +109,7 @@ footer{margin-top:40px;text-align:center;font-family:"Courier New",monospace;fon
       var marriages=el("div","marriages");
       n.malzenstwa.forEach(function(m,mi){
         var card=el("section","marriage-card");
-        card.style.setProperty("--marriage-hue",String([38,12,78,350,48,22][mi%20]));
+        card.style.setProperty("--marriage-hue",String([38,12,78,350,48,22][mi%6]));
         card.appendChild(el("div","marriage-title","Małżonek "+(mi+1)+": "+m.z));
         if(m.w||m.zd)card.appendChild(el("span","marriage-meta",[m.w?"ślub: "+m.w:"",m.zd||""].filter(Boolean).join(" · ")));
         if(m.dzieci&&m.dzieci.length){
@@ -128,7 +128,7 @@ footer{margin-top:40px;text-align:center;font-family:"Courier New",monospace;fon
       n.r.forEach(function(s){
         var siblingClass=Number.isInteger(s[4])?"marriage-mark":"";
         var sli=el("li",siblingClass,s[0]+(s[1]?" ("+s[1]+")":""));
-        if(Number.isInteger(s[4]))sli.style.setProperty("--marriage-hue",String([38,12,78,350,48,22][s[4]%20]));
+        if(Number.isInteger(s[4]))sli.style.setProperty("--marriage-hue",String([38,12,78,350,48,22][s[4]%6]));
         if(s[2]>0)sli.appendChild(el("span","c","+"+s[2]+" potomków"));
         (s[3]||[]).forEach(function(m){sli.appendChild(el("span","sp",sp(m[0],m[1],m[2])));});
         ul.appendChild(sli);

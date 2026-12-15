@@ -113,7 +113,7 @@ window.RODZINY = [
    "Z małżeństwa Jana i Marianny pochodzi Ignacy Stelmaszewski (1804–ok. 1879). Jego syn Antoni (1833–1879) był ojcem Jana Stelmaszewskiego (1874–1942), który z Ewą Biernacką założył gałąź przedstawioną na końcu drzewa."
   ],
   linia:[
-   {n:"Jan Stelmaszewski (Jan Stelmaszak)",d:"ur. 1771–1775 – zm. ok. 6 XI 1825","m":"karczmarz w Witakowicach, później rolnik w Głębokiem",zony:[
+   {n:"Jan Stelmaszewski (Jan Stelmaszak)",d:"zam. w Zakrzewie 1771–1775; zm. ok. 6 XI 1825","m":"karczmarz w Witakowicach, później rolnik w Głębokiem",zony:[
     {n:"Jadwiga Grabarczanka",d:"zm. 30 VII 1781",dzieci:[
      ["Filip Stelmaszak","ur. 1772",0],["Jakub Stelmaszak","ur. 1772",0],["Szymon Stelmaszak","1773",0],["Maciej Stelmaszak","ur. 1775",0],["Józef Kaczmarek","ur. 1778",0],["Marianna Stelmaszak","ur. 1781",0]
     ]},
@@ -124,7 +124,7 @@ window.RODZINY = [
      ["Agnieszka Stelmaszewska","1788",0],
      ["Justyna Stelmaszewska","1791",0],
      ["Łucja Stelmaszewska","1792",0],
-     ["Marianna Stelmaszewska","1795",0,[["Jan Jaśkowiak","",""]]],
+     ["Marianna Stelmaszewska","ur. 1 I 1795",0,[["Jan Jaśkowiak","ur. 1790",""]]],
      ["Walenty Stelmaszewski","1797",0],
      ["Józefa Stelmaszewska","1800",0],
      ["Marcin Stefan Stelmaszewski","ur. 1801",0,[["Michalina Zagórska","ur. ok. 1804",""]]],

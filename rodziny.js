@@ -132,19 +132,23 @@ window.RODZINY = [
     ]}
    ],r:[]},
    {n:"Ignacy Stelmaszewski",d:"25 I 1804 – ok. 1879",m:"syn Jana i Marianny Kleczewskiej",z:"Józefa Koszuta",w:"",zd:"",r:[
-    ["Antoni Stelmaszewski","15 V 1833 – 1 III 1879",0,[["Marianna Koszuta","ur. 11 I 1843",""]]],
+    ["Filip Stelmaszak","ur. 1772",0],["Jakub Stelmaszak","ur. 1772",0],["Szymon Stelmaszak","1773",0],["Maciej Stelmaszak","ur. 1775",0],["Józef Kaczmarek","ur. 1778",0],["Marianna Stelmaszak","ur. 1781",0],
+    ["Maciej Stelmaszak","ur. 1783",0,[["Jadwiga Zachoyska","ur. ok. 1787","zm. 7 II 1827"],["Franciszka Kantorska","ur. ok. 1794",""]]],
+    ["Mateusz Stelmaszewski","ur. ok. 1784",0,[["Regina Oleyniczanka","ur. ok. 1786",""]]],["Sebastian Kaczmarek","1785",0],["Agnieszka Stelmaszewska","1788",0],["Justyna Stelmaszewska","1791",0],["Łucja Stelmaszewska","1792",0],
+    ["Marianna Stelmaszewska","ur. 1 I 1795",0,[["Jan Jaśkowiak","ur. 1790",""]]],["Walenty Stelmaszewski","1797",0],["Józefa Stelmaszewska","1800",0],["Marcin Stefan Stelmaszewski","ur. 1801",0,[["Michalina Zagórska","ur. ok. 1804",""]]]
+   ]},
+   {n:"Antoni Stelmaszewski",d:"15 V 1833 – 1 III 1879",m:"syn Ignacego i Józefy Koszuty",z:"Marianna Koszuta",w:"",zd:"",r:[
     ["Franciszek Stelmaszewski","29 XII 1848",0],
     ["Ignacy Stelmaszewski","29 VII 1853",0,[["Józefa Pawlak","ur. 22 II 1852",""]]]
    ]},
-   {n:"Antoni Stelmaszewski",d:"15 V 1833 – 1 III 1879",m:"syn Ignacego i Józefy Koszuty",z:"Marianna Koszuta",w:"",zd:"",r:[
+   {n:"Jan Stelmaszewski",d:"10 VI 1874 – 23 XI 1942",m:"ur. Charbowo, zm. Luboń",z:"Ewa Biernacka",w:"1900",zd:"18 XII 1881 – 22 IV 1950",r:[
     ["Marcela Stelmaszewska","1863–1866",0],
     ["Marianna Stelmaszewski","ur. 1865",0,[["Walentyn Gramza","ur. 30 I 1864",""]]],
     ["Józef Stelmaszewski","ur. 1868",0,[["Józefa Narożna","",""]]],
     ["Marianna Stelmaszewska","ur. 1870",0,[["Jan Syvert","ur. 26 V 1867",""]]],
     ["Katarzyna Stelmaszewska","27–29 III 1873",0],
     ["Stanisława Stelmaszewska","14 IV 1877 – 5 I 1919",0,[["Stanisław Baszczyński","ur. 3 V 1873","zm. 10 XII 1956"]]]
-   ]},
-   {n:"Jan Stelmaszewski",d:"10 VI 1874 – 23 XI 1942",m:"ur. Charbowo, zm. Luboń",z:"Ewa Biernacka",w:"1900",zd:"18 XII 1881 – 22 IV 1950",r:[]}
+   ]}
   ],
   dzieci:{zrodlo:"dane-2.js",rodzice:["Jan Stelmaszewski","Ewa z domu Biernacka"]}
  },

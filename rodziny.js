@@ -133,7 +133,7 @@ window.RODZINY = [
    ],r:[]},
    {n:"Ignacy Stelmaszewski",d:"25 I 1804 – ok. 1879",m:"syn Jana i Marianny Kleczewskiej",z:"Józefa Koszuta",w:"",zd:"",r:[
     ["Antoni Stelmaszewski","15 V 1833 – 1 III 1879",0,[["Marianna Koszuta","ur. 11 I 1843",""]]],
-    ["Franciszek Stelmaszewski","ur. 1848",0],
+    ["Franciszek Stelmaszewski","29 XII 1848",0],
     ["Ignacy Stelmaszewski","29 VII 1853",0,[["Józefa Pawlak","ur. 22 II 1852",""]]]
    ]},
    {n:"Antoni Stelmaszewski",d:"15 V 1833 – 1 III 1879",m:"syn Ignacego i Józefy Koszuty",z:"Marianna Koszuta",w:"",zd:"",r:[
@@ -141,10 +141,10 @@ window.RODZINY = [
     ["Marianna Stelmaszewski","ur. 1865",0,[["Walentyn Gramza","ur. 30 I 1864",""]]],
     ["Józef Stelmaszewski","ur. 1868",0,[["Józefa Narożna","",""]]],
     ["Marianna Stelmaszewska","ur. 1870",0,[["Jan Syvert","ur. 26 V 1867",""]]],
-    ["Katarzyna Stelmaszewska","1873",0],
+    ["Katarzyna Stelmaszewska","27–29 III 1873",0],
     ["Stanisława Stelmaszewska","14 IV 1877 – 5 I 1919",0,[["Stanisław Baszczyński","ur. 3 V 1873","zm. 10 XII 1956"]]]
    ]},
-   {n:"Jan Stelmaszewski",d:"10 VI 1874 – 23 XI 1942",m:"ur. Charbowo, zm. Luboń",z:"Ewa Biernacka",w:"1900",zd:"1881–1950",r:[]}
+   {n:"Jan Stelmaszewski",d:"10 VI 1874 – 23 XI 1942",m:"ur. Charbowo, zm. Luboń",z:"Ewa Biernacka",w:"1900",zd:"18 XII 1881 – 22 IV 1950",r:[]}
   ],
   dzieci:{zrodlo:"dane-2.js",rodzice:["Jan Stelmaszewski","Ewa z domu Biernacka"]}
  },

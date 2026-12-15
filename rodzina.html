@@ -38,8 +38,6 @@ summary{cursor:pointer;font-family:"Courier New",monospace;font-size:.8rem;text-
 .sib li{padding:3px 0;border-bottom:1px dotted var(--line);font-size:.88rem}
 .sib .c{font-family:"Courier New",monospace;font-size:.75rem;color:var(--red);margin-left:4px}
 .sib .sp{display:block;font-size:.8rem;margin:1px 0 0 14px;opacity:.9}
-.marriage-branch{margin:10px 0;padding:10px 12px;border:1px dashed var(--line);background:rgba(255,255,255,.12)}
-.marriage-branch h3{margin:0 0 5px;font-size:1rem}
 .stel-branch{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0 24px}
 .stel-child{display:block;text-decoration:none;color:var(--ink);background:var(--paper2);border:1px solid var(--line);border-left:4px solid var(--red);padding:12px 14px;box-shadow:3px 3px 0 var(--shadow);transition:transform .18s,box-shadow .18s}
 .stel-child:hover{transform:translateY(-3px);box-shadow:5px 5px 0 var(--shadow)}
@@ -55,7 +53,7 @@ summary{cursor:pointer;font-family:"Courier New",monospace;font-size:.8rem;text-
 footer{margin-top:40px;text-align:center;font-family:"Courier New",monospace;font-size:.8rem;border-top:3px double var(--line);padding-top:14px}
 </style>
 
- <link rel="stylesheet" href="druk.css?v=20261215-3">
+ <link rel="stylesheet" href="druk.css?v=20261215-4">
  
 </head>
 <body>
@@ -65,8 +63,8 @@ footer{margin-top:40px;text-align:center;font-family:"Courier New",monospace;fon
   <div id="app"></div>
   <footer>Księga rodzinna Stelmaszewskich &middot; Zapisy ze źródeł, bez gdybania &middot; <a href="zrodla.html">Źródła i archiwa</a></footer>
 </div>
-<script src="dane.js?v=20261215-3"></script>
-<script src="rodziny.js?v=20261215-3"></script>
+<script src="dane.js?v=20261215-4"></script>
+<script src="rodziny.js?v=20261215-4"></script>
 <script>
 (function(){
   var app=document.getElementById("app");
@@ -101,7 +99,6 @@ footer{margin-top:40px;text-align:center;font-family:"Courier New",monospace;fon
     if(n.d)li.appendChild(el("span","d",n.d));
     if(n.m)li.appendChild(el("span","m",n.m));
     if(n.z)li.appendChild(el("span","z",sp(n.z,n.w,n.zd)));
-    if(n.zony&&n.zony.length){n.zony.forEach(function(m){var branch=el("div","marriage-branch");branch.appendChild(el("h3","", "Małżeństwo: "+m.n+(m.d?" ("+m.d+")":"")));var ulm=el("ul","sib");(m.dzieci||[]).forEach(function(s){var si=el("li","",s[0]+(s[1]?" ("+s[1]+")":""));(s[3]||[]).forEach(function(w){si.appendChild(el("span","sp",sp(w[0],w[1],w[2])));});ulm.appendChild(si);});branch.appendChild(ulm);li.appendChild(branch);});}
     if(n.r&&n.r.length){
       var det=el("details"),sum=el("summary","","Rodzeństwo ("+n.r.length+")");
       det.appendChild(sum);
@@ -126,7 +123,7 @@ footer{margin-top:40px;text-align:center;font-family:"Courier New",monospace;fon
   if(f.dzieci){app.appendChild(el("h2","","Dzieci Jana i Ewy"));
     app.appendChild(el("p","note","Kafelki dzieci zachowują układ i treść skrótową znane z dotychczasowej sekcji na stronie głównej."));
     var branch=el("div","stel-branch");branch.id="stel-tree";app.appendChild(branch);
-    var sc=document.createElement("script");sc.src="dane-2.js?v=20261215-3";sc.onload=function(){(window.STELMASZEWSCY||[]).forEach(function(p){var a=el("a","stel-child");a.href="osoba-2.html?id="+encodeURIComponent(p.id);a.appendChild(el("strong","",p.imie));if(p.daty)a.appendChild(el("small","",p.daty));if(p.krotko)a.appendChild(el("em","",p.krotko));if(p.malzonek)a.appendChild(el("span","stel-spouse","Małżonek: "+p.malzonek.imie));a.appendChild(el("span","stel-status",p.dzieci&&p.dzieci.length?"Karta rodzinna":"Otwórz kartę osoby"));branch.appendChild(a);});};document.body.appendChild(sc);
+    var sc=document.createElement("script");sc.src="dane-2.js?v=20261215-4";sc.onload=function(){(window.STELMASZEWSCY||[]).forEach(function(p){var a=el("a","stel-child");a.href="osoba-2.html?id="+encodeURIComponent(p.id);a.appendChild(el("strong","",p.imie));if(p.daty)a.appendChild(el("small","",p.daty));if(p.krotko)a.appendChild(el("em","",p.krotko));if(p.malzonek)a.appendChild(el("span","stel-spouse","Małżonek: "+p.malzonek.imie));a.appendChild(el("span","stel-status",p.dzieci&&p.dzieci.length?"Karta rodzinna":"Otwórz kartę osoby"));branch.appendChild(a);});};document.body.appendChild(sc);
   }
 
   var inne=RODZINY.filter(function(x){return x.osoba===f.osoba&&x.id!==f.id;});

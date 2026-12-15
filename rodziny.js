@@ -113,12 +113,15 @@ window.RODZINY = [
    "Z małżeństwa Jana i Marianny pochodzi Ignacy Stelmaszewski (1804–ok. 1879). Jego syn Antoni (1833–1879) był ojcem Jana Stelmaszewskiego (1874–1942), który z Ewą Biernacką założył gałąź przedstawioną na końcu drzewa."
   ],
   linia:[
-   {n:"Jan Stelmaszewski (Jan Stelmaszak)",d:"zam. w Zakrzewie 1771–1775; zm. ok. 6 XI 1825",m:"karczmarz w Witakowicach, później rolnik w Głębokiem",z:"Jadwiga Grabarczanka (zm. 30 VII 1781); Marianna (Marcjanna) Kleczewska",w:"",zd:"",r:[]},
+   {n:"Jan Stelmaszewski (Jan Stelmaszak)",d:"zam. w Zakrzewie 1771–1775; zm. ok. 6 XI 1825",m:"karczmarz w Witakowicach, później rolnik w Głębokiem",malzenstwa:[
+    {z:"Jadwiga Grabarczanka",zd:"zm. 30 VII 1781",dzieci:["Filip Stelmaszak (ur. 1772)","Jakub Stelmaszak (ur. 1772)","Szymon Stelmaszak (1773)","Maciej Stelmaszak (ur. 1775)","Józef Kaczmarek (ur. 1778)","Marianna Stelmaszak (ur. 1781)"]},
+    {z:"Marianna (Marcjanna) Kleczewska",dzieci:["Maciej Stelmaszak (ur. 1783)","Mateusz Stelmaszewski (ur. ok. 1784)","Sebastian Kaczmarek (1785)","Agnieszka Stelmaszewska (1788)","Justyna Stelmaszewska (1791)","Łucja Stelmaszewska (1792)","Marianna Stelmaszewska (ur. 1 I 1795)","Walenty Stelmaszewski (1797)","Józefa Stelmaszewska (1800)","Marcin Stefan Stelmaszewski (ur. 1801)","Ignacy Stelmaszewski (25 I 1804)"]}
+   ],r:[]},
    {n:"Ignacy Stelmaszewski",d:"25 I 1804 – ok. 1879",m:"syn Jana i Marianny Kleczewskiej",z:"Józefa Koszuta",w:"",zd:"",r:[
-    ["Filip Stelmaszak","ur. 1772",0],["Jakub Stelmaszak","ur. 1772",0],["Szymon Stelmaszak","1773",0],["Maciej Stelmaszak","ur. 1775",0],["Józef Kaczmarek","ur. 1778",0],["Marianna Stelmaszak","ur. 1781",0],
-    ["Maciej Stelmaszak","ur. 1783",0,[["Jadwiga Zachoyska","ur. ok. 1787","zm. 7 II 1827"],["Franciszka Kantorska","ur. ok. 1794",""]]],
-    ["Mateusz Stelmaszewski","ur. ok. 1784",0,[["Regina Oleyniczanka","ur. ok. 1786",""]]],["Sebastian Kaczmarek","1785",0],["Agnieszka Stelmaszewska","1788",0],["Justyna Stelmaszewska","1791",0],["Łucja Stelmaszewska","1792",0],
-    ["Marianna Stelmaszewska","ur. 1 I 1795",0,[["Jan Jaśkowiak","ur. 1790",""]]],["Walenty Stelmaszewski","1797",0],["Józefa Stelmaszewska","1800",0],["Marcin Stefan Stelmaszewski","ur. 1801",0,[["Michalina Zagórska","ur. ok. 1804",""]]]
+    ["Filip Stelmaszak","ur. 1772",0,[],0],["Jakub Stelmaszak","ur. 1772",0,[],0],["Szymon Stelmaszak","1773",0,[],0],["Maciej Stelmaszak","ur. 1775",0,[],0],["Józef Kaczmarek","ur. 1778",0,[],0],["Marianna Stelmaszak","ur. 1781",0,[],0],
+    ["Maciej Stelmaszak","ur. 1783",0,[["Jadwiga Zachoyska","ur. ok. 1787","zm. 7 II 1827"],["Franciszka Kantorska","ur. ok. 1794",""]],1],
+    ["Mateusz Stelmaszewski","ur. ok. 1784",0,[["Regina Oleyniczanka","ur. ok. 1786",""]],1],["Sebastian Kaczmarek","1785",0,[],1],["Agnieszka Stelmaszewska","1788",0,[],1],["Justyna Stelmaszewska","1791",0,[],1],["Łucja Stelmaszewska","1792",0,[],1],
+    ["Marianna Stelmaszewska","ur. 1 I 1795",0,[["Jan Jaśkowiak","ur. 1790",""]],1],["Walenty Stelmaszewski","1797",0,[],1],["Józefa Stelmaszewska","1800",0,[],1],["Marcin Stefan Stelmaszewski","ur. 1801",0,[["Michalina Zagórska","ur. ok. 1804",""]],1]
    ]},
    {n:"Antoni Stelmaszewski",d:"15 V 1833 – 1 III 1879",m:"syn Ignacego i Józefy Koszuty",z:"Marianna Koszuta",w:"",zd:"",r:[
     ["Franciszek Stelmaszewski","29 XII 1848",0],

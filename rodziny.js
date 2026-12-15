@@ -107,4 +107,45 @@ window.RODZINY = [
    {"n":"Agnieszka Wojtkowiak","d":"1822-1883","m":"ur. Drogoszewo, zm. Drogoszewo","z":"Józef Sasek","w":"","zd":"1825-1882","r":[["Katarzyna Wojtkowiak","1820-1880",0],["Walenty Wojtkowiak","1825-1848",0],["Wojciech Wojtkowiak","1828-1832",0],["Jan Wojtkowiak","1831",0],["Nepomucena Wojtkowiak","ur. 1834",6,[["Karol Pachurka","1854","1825-1885"]]],["Kazimierz Wojtkowiak","1836-1911",39,[["Katarzyna Hyzyk","1860","1837-1928"]]],["Marianna Wojtkowiak","1838",0],["Marianna Wojtkowiak","ur. 1839",0,[["Szymon Grzemposki","","ur. 1815"]]]]},
    {"n":"Michalina Sasek","d":"ur. 1853","m":"ur. Drogoszewo","z":"Michał Biernacki","w":"1877","zd":"1849-1925","r":[["Andrzej Sasek","1847-1888",0],["Józefa Sasek","ur. 1850",3,[["Klemens Jendrkowiak","1883","ur. 1858"]]],["Jan Sasek","1856-1864",0],["Bartłomiej Sasek","ur. 1858",5,[["Wiktoria Michalska","1879","ur. 1856"]]],["Katarzyna Sasek","ur. 1861",0,[["Antoni Stachowski","1892","ur. 1856"]]],["Walenty Sasek","ur. 1864",0]]},
    {"n":"Ewa Biernacka","d":"1881-1950","m":"zm. Luboń","z":"Jan Stelmaszewski","w":"1900","zd":"1874-1942","r":[["Ignacy Biernacki","ur. 1879",0],["Andrzej Biernacki","ur. 1884",6,[["Anna Kamińska","1908",""]]],["Marianna Biernacka","ur. 1887",0],["Wawrzyn Biernacki","1891-1953",1,[["Stanisława (nazwisko nieznane)","","1889-1973"]]],["Katarzyna Biernacka","ur. 1894",0],["Franciszek Biernacki","ur. 1896",0]]}]}
+ {id:"stelmaszewski",nazwisko:"Stelmaszewski",osoba:"jan-stelmaszewski",poz:[0,0],liczba:0,zalozyciel:"Jan Stelmaszewski",
+  opis:[
+   "Ród Stelmaszewskich z okolic Kłecka i Sławna. Protoplastą jest Jan Stelmaszewski (Jan Stelmaszak), karczmarz w Witakowicach, a później rolnik w Głębokiem. Był dwukrotnie żonaty: najpierw z Jadwigą Grabarczanką, następnie z Marianną Kleczewską.",
+   "Z małżeństwa Jana i Marianny pochodzi Ignacy Stelmaszewski (1804–ok. 1879). Jego syn Antoni (1833–1879) był ojcem Jana Stelmaszewskiego (1874–1942), który z Ewą Biernacką założył gałąź przedstawioną na końcu drzewa."
+  ],
+  linia:[
+   {n:"Jan Stelmaszewski (Jan Stelmaszak)",d:"zm. najpewniej 1825","m":"karczmarz w Witakowicach, później rolnik w Głębokiem",zony:[
+    {n:"Jadwiga Grabarczanka",d:"zm. 1781",dzieci:[
+     ["Filip Stelmaszak","ur. 1772",0],["Jakub Stelmaszak","ur. 1772",0],["Szymon Stelmaszak","1773",0],["Maciej Stelmaszak","ur. 1775",0],["Józef Kaczmarek","ur. 1778",0],["Marianna Stelmaszak","ur. 1781",0]
+    ]},
+    {n:"Marianna (Marcjanna) Kleczewska",dzieci:[
+     ["Maciej Stelmaszak","ur. 1783",0,[["Jadwiga Zachoyska","",""],["Franciszka Kantorska","",""]]],
+     ["Mateusz Stelmaszewski","ok. 1784",0,[["Regina Oleyniczanka","",""]]],
+     ["Sebastian Kaczmarek","1785",0],
+     ["Agnieszka Stelmaszewska","1788",0],
+     ["Justyna Stelmaszewska","1791",0],
+     ["Łucja Stelmaszewska","1792",0],
+     ["Marianna Stelmaszewska","1795",0,[["Jan Jaśkowiak","",""]]],
+     ["Walenty Stelmaszewski","1797",0],
+     ["Józefa Stelmaszewska","1800",0],
+     ["Marcin Stefan Stelmaszewski","1801",0,[["Michalina Zagórska","",""]]],
+     ["Ignacy Stelmaszewski","1804",0,[["Józefa Koszuta","",""]]]
+    ]}
+   ],r:[]},
+   {n:"Ignacy Stelmaszewski",d:"25 I 1804 – ok. 1879",m:"syn Jana i Marianny Kleczewskiej",z:"Józefa Koszuta",w:"",zd:"",r:[
+    ["Antoni Stelmaszewski","1833–1879",0,[["Marianna Koszuta","",""]]],
+    ["Franciszek Stelmaszewski","ur. 1848",0],
+    ["Ignacy Stelmaszewski","1853",0,[["Józefa Pawlak","",""]]]
+   ]},
+   {n:"Antoni Stelmaszewski",d:"15 V 1833 – 1 III 1879",m:"syn Ignacego i Józefy Koszuty",z:"Marianna Koszuta",w:"",zd:"",r:[
+    ["Marcela Stelmaszewska","1863–1866",0],
+    ["Marianna Stelmaszewski","ur. 1865",0,[["Walentyn Gramza","",""]]],
+    ["Józef Stelmaszewski","ur. 1868",0,[["Józefa Narożna","",""]]],
+    ["Marianna Stelmaszewska","ur. 1870",0,[["Jan Syvert","",""]]],
+    ["Katarzyna Stelmaszewska","1873",0],
+    ["Stanisława Stelmaszewska","1877–1919",0,[["Stanisław Baszczyński","",""]]]
+   ]},
+   {n:"Jan Stelmaszewski",d:"10 VI 1874 – 23 XI 1942",m:"ur. Charbowo, zm. Luboń",z:"Ewa Biernacka",w:"1900",zd:"1881–1950",r:[]}
+  ],
+  dzieci:{zrodlo:"dane-2.js",rodzice:["Jan Stelmaszewski","Ewa z domu Biernacka"]}
+ },
 ];

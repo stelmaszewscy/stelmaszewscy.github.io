@@ -283,7 +283,7 @@ a.sbox:hover small,a.sbox:focus-visible small{color:var(--gold)}
 .schemat-inner .schemat{margin:10px 0 0}
 </style>
 
-  <link rel="stylesheet" href="druk.css?v=20261215-1">
+  <link rel="stylesheet" href="druk.css?v=20261215-2">
   
 </head>
 <body>
@@ -360,23 +360,9 @@ a.sbox:hover small,a.sbox:focus-visible small{color:var(--gold)}
 </section>
   <section id="stelmaszewscy" class="stel-section">
   <h2>Stelmaszewscy</h2>
-  <p class="lead">Jan Stelmaszewski i Ewa z domu Biernacka mieli ośmioro dzieci. Na kartach opisano ich życie i małżeństwa. W części kart znajdują się także drzewa przodków małżonków. Kliknij Jana lub Ewę, aby otworzyć ich karty.</p>
-  <div class="stel-root"><a href="osoba.html?id=jan-stelmaszewski" title="Karta pradziadka: Jan Stelmaszewski"><span>Jan Stelmaszewski</span><small>1874–1942</small></a><span class="stel-plus">＋</span><a href="osoba.html?id=ewa-biernacka" title="Karta prababci: Ewa Biernacka"><span>Ewa z domu Biernacka</span><small>1881–1950</small></a></div>
-  <div class="stel-branch" id="stel-tree" aria-label="Dzieci Jana Stelmaszewskiego i Ewy Biernackiej"></div>
-  </section>
-  <style>
-  .stel-section{margin:8px 0 32px;padding:4px 0 18px}
-  .stel-root{max-width:420px;margin:18px auto 26px;padding:12px;background:var(--paper2);border:1px solid var(--line);box-shadow:3px 3px 0 var(--shadow);text-align:center;display:grid;justify-items:center}
-  .stel-root span{font-weight:bold;font-variant:small-caps;font-size:1.08rem}.stel-root small{font:.75rem "Courier New",monospace;color:var(--red)}.stel-root .stel-plus{color:var(--gold);font-size:1.2rem}
-  .stel-root a{display:grid;justify-items:center;color:inherit;text-decoration:none;padding:2px 10px}
-  .stel-root a span{border-bottom:1px dotted var(--line)}
-  .stel-root a:hover span,.stel-root a:focus-visible span{color:var(--red);text-decoration:underline}
-  .stel-branch{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-  .stel-child{display:block;text-decoration:none;color:var(--ink);background:var(--paper2);border:1px solid var(--line);border-left:4px solid var(--red);padding:12px 14px;box-shadow:3px 3px 0 var(--shadow);transition:transform .18s,box-shadow .18s}
-  .stel-child:hover{transform:translateY(-3px);box-shadow:5px 5px 0 var(--shadow)}.stel-child strong{display:block;font-variant:small-caps;font-size:1.08rem}.stel-child small{display:block;font:.76rem "Courier New",monospace;color:var(--red);margin:3px 0 6px}.stel-child em{display:block;font-size:.84rem;line-height:1.4}.stel-child .stel-spouse{display:block;font-size:.78rem;margin-top:7px;border-top:1px dotted var(--line);padding-top:6px}.stel-child .stel-status{display:inline-block;font:.68rem "Courier New",monospace;text-transform:uppercase;letter-spacing:.05em;margin-top:8px;color:#5a4528}
-  @media(max-width:520px){.stel-branch{grid-template-columns:1fr}.stel-root{margin-inline:8px}}
-  </style>
-  <script src="dane-2.js?v=20261215-1"></script><script>
+  <p class="lead">Osobna karta rodu przedstawia drzewo potomków Jana Stelmaszewskiego, rodzeństwo, małżeństwa oraz gałąź Jana i Ewy Biernackich.</p>
+  <a class="btn" href="rodzina.html?id=stelmaszewski">Otwórz kartę rodu Stelmaszewskich</a>
+</section><script>
   (function(){var root=document.getElementById("stel-tree");if(!root||!window.STELMASZEWSCY)return;STELMASZEWSCY.forEach(function(p){var a=document.createElement("a");a.className="stel-child";a.href="osoba-2.html?id="+encodeURIComponent(p.id);var n=document.createElement("strong");n.textContent=p.imie;a.appendChild(n);if(p.daty){var d=document.createElement("small");d.textContent=p.daty;a.appendChild(d)}if(p.krotko){var desc=document.createElement("em");desc.textContent=p.krotko;a.appendChild(desc)}if(p.malzonek){var s=document.createElement("span");s.className="stel-spouse";s.textContent="Małżonek: "+p.malzonek.imie;a.appendChild(s)}var st=document.createElement("span");st.className="stel-status";st.textContent=p.dzieci&&p.dzieci.length?"Karta rodzinna":"Otwórz kartę osoby";a.appendChild(st);root.appendChild(a)})})();
   </script>
   <h2>Pełne drzewo</h2>
@@ -389,7 +375,7 @@ a.sbox:hover small,a.sbox:focus-visible small{color:var(--gold)}
     Księga rodzinna Stelmaszewskich &middot; Księga w opracowaniu &middot; <a href="zrodla.html">Źródła i archiwa</a> &middot; <span id="year"></span>
   </footer>
 </div>
-<script src="dane.js?v=20261215-1"></script>
+<script src="dane.js?v=20261215-2"></script>
 <script>
 // maszyna do pisania
 (function(){
@@ -614,7 +600,7 @@ MIEJSCA.forEach(function(m){
   fromHash(true);
 })();
 </script>
-  <script src="rodziny.js?v=20261215-1"></script>
+  <script src="rodziny.js?v=20261215-2"></script>
 <script>
 (function(){
   var oak=document.getElementById("oak"),list=document.getElementById("oakList");

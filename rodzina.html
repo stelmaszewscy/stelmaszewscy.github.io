@@ -39,17 +39,12 @@ summary{cursor:pointer;font-family:"Courier New",monospace;font-size:.8rem;text-
 .sib .c{font-family:"Courier New",monospace;font-size:.75rem;color:var(--red);margin-left:4px}
 .sib .sp{display:block;font-size:.8rem;margin:1px 0 0 14px;opacity:.9}
 .marriages{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0 4px}
-.marriage-card{border:1px solid var(--line);border-left:5px solid var(--marriage-color);background:var(--marriage-bg);padding:9px 11px;min-width:0}
+.marriage-card{border:1px solid var(--line);border-left:5px solid hsl(var(--marriage-hue),42%,40%);background:hsl(var(--marriage-hue),55%,94%);padding:9px 11px;min-width:0}
 .marriage-title{font-weight:bold;font-variant:small-caps}
 .marriage-meta{display:block;font-size:.78rem;opacity:.85}
 .marriage-children{margin:6px 0 0;padding:5px 0 0 18px;border-top:1px dotted var(--line);font-size:.82rem}
 .marriage-children li{padding:1px 0}
-.marriage-0{--marriage-color:#315f91;--marriage-bg:#e7eff8}
-.marriage-1{--marriage-color:#a34e32;--marriage-bg:#f8eae4}
-.marriage-2{--marriage-color:#557b48;--marriage-bg:#eaf1e6}
-.marriage-3{--marriage-color:#80629b;--marriage-bg:#f0eaf5}
-.marriage-4{--marriage-color:#9a7627;--marriage-bg:#f6f0dc}
-.sib li[class*="marriage-"]{border-left:4px solid var(--marriage-color);background:var(--marriage-bg);padding:4px 7px;margin:3px 0}
+.sib li.marriage-mark{border-left:4px solid hsl(var(--marriage-hue),42%,40%);background:hsl(var(--marriage-hue),55%,94%);padding:4px 7px;margin:3px 0}
 .stel-branch{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0 24px}
 .stel-child{display:block;text-decoration:none;color:var(--ink);background:var(--paper2);border:1px solid var(--line);border-left:4px solid var(--red);padding:12px 14px;box-shadow:3px 3px 0 var(--shadow);transition:transform .18s,box-shadow .18s}
 .stel-child:hover{transform:translateY(-3px);box-shadow:5px 5px 0 var(--shadow)}
@@ -113,7 +108,7 @@ footer{margin-top:40px;text-align:center;font-family:"Courier New",monospace;fon
     if(n.malzenstwa&&n.malzenstwa.length){
       var marriages=el("div","marriages");
       n.malzenstwa.forEach(function(m,mi){
-        var card=el("section","marriage-card marriage-"+(mi%5));
+        var card=el("section","marriage-card");\n        card.style.setProperty("--marriage-hue",String((mi*137.508)%360));
         card.appendChild(el("div","marriage-title","Małżonek "+(mi+1)+": "+m.z));
         if(m.w||m.zd)card.appendChild(el("span","marriage-meta",sp("",m.w,m.zd).replace(/^∞\s*/, "")));
         if(m.dzieci&&m.dzieci.length){

@@ -283,7 +283,7 @@ a.sbox:hover small,a.sbox:focus-visible small{color:var(--gold)}
 .schemat-inner .schemat{margin:10px 0 0}
 </style>
 
-  <link rel="stylesheet" href="druk.css">
+  <link rel="stylesheet" href="druk.css?v=20261215-1">
   
 </head>
 <body>
@@ -376,7 +376,7 @@ a.sbox:hover small,a.sbox:focus-visible small{color:var(--gold)}
   .stel-child:hover{transform:translateY(-3px);box-shadow:5px 5px 0 var(--shadow)}.stel-child strong{display:block;font-variant:small-caps;font-size:1.08rem}.stel-child small{display:block;font:.76rem "Courier New",monospace;color:var(--red);margin:3px 0 6px}.stel-child em{display:block;font-size:.84rem;line-height:1.4}.stel-child .stel-spouse{display:block;font-size:.78rem;margin-top:7px;border-top:1px dotted var(--line);padding-top:6px}.stel-child .stel-status{display:inline-block;font:.68rem "Courier New",monospace;text-transform:uppercase;letter-spacing:.05em;margin-top:8px;color:#5a4528}
   @media(max-width:520px){.stel-branch{grid-template-columns:1fr}.stel-root{margin-inline:8px}}
   </style>
-  <script src="dane-2.js"></script><script>
+  <script src="dane-2.js?v=20261215-1"></script><script>
   (function(){var root=document.getElementById("stel-tree");if(!root||!window.STELMASZEWSCY)return;STELMASZEWSCY.forEach(function(p){var a=document.createElement("a");a.className="stel-child";a.href="osoba-2.html?id="+encodeURIComponent(p.id);var n=document.createElement("strong");n.textContent=p.imie;a.appendChild(n);if(p.daty){var d=document.createElement("small");d.textContent=p.daty;a.appendChild(d)}if(p.krotko){var desc=document.createElement("em");desc.textContent=p.krotko;a.appendChild(desc)}if(p.malzonek){var s=document.createElement("span");s.className="stel-spouse";s.textContent="Małżonek: "+p.malzonek.imie;a.appendChild(s)}var st=document.createElement("span");st.className="stel-status";st.textContent=p.dzieci&&p.dzieci.length?"Karta rodzinna":"Otwórz kartę osoby";a.appendChild(st);root.appendChild(a)})})();
   </script>
   <h2>Pełne drzewo</h2>
@@ -389,7 +389,7 @@ a.sbox:hover small,a.sbox:focus-visible small{color:var(--gold)}
     Księga rodzinna Stelmaszewskich &middot; Księga w opracowaniu &middot; <a href="zrodla.html">Źródła i archiwa</a> &middot; <span id="year"></span>
   </footer>
 </div>
-<script src="dane.js"></script>
+<script src="dane.js?v=20261215-1"></script>
 <script>
 // maszyna do pisania
 (function(){
@@ -614,7 +614,7 @@ MIEJSCA.forEach(function(m){
   fromHash(true);
 })();
 </script>
-  <script src="rodziny.js"></script>
+  <script src="rodziny.js?v=20261215-1"></script>
 <script>
 (function(){
   var oak=document.getElementById("oak"),list=document.getElementById("oakList");

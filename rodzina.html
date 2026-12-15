@@ -38,6 +38,18 @@ summary{cursor:pointer;font-family:"Courier New",monospace;font-size:.8rem;text-
 .sib li{padding:3px 0;border-bottom:1px dotted var(--line);font-size:.88rem}
 .sib .c{font-family:"Courier New",monospace;font-size:.75rem;color:var(--red);margin-left:4px}
 .sib .sp{display:block;font-size:.8rem;margin:1px 0 0 14px;opacity:.9}
+.marriages{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0 4px}
+.marriage-card{border:1px solid var(--line);border-left:5px solid var(--marriage-color);background:var(--marriage-bg);padding:9px 11px;min-width:0}
+.marriage-title{font-weight:bold;font-variant:small-caps}
+.marriage-meta{display:block;font-size:.78rem;opacity:.85}
+.marriage-children{margin:6px 0 0;padding:5px 0 0 18px;border-top:1px dotted var(--line);font-size:.82rem}
+.marriage-children li{padding:1px 0}
+.marriage-0{--marriage-color:#315f91;--marriage-bg:#e7eff8}
+.marriage-1{--marriage-color:#a34e32;--marriage-bg:#f8eae4}
+.marriage-2{--marriage-color:#557b48;--marriage-bg:#eaf1e6}
+.marriage-3{--marriage-color:#80629b;--marriage-bg:#f0eaf5}
+.marriage-4{--marriage-color:#9a7627;--marriage-bg:#f6f0dc}
+.sib li[class*="marriage-"]{border-left:4px solid var(--marriage-color);background:var(--marriage-bg);padding:4px 7px;margin:3px 0}
 .stel-branch{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0 24px}
 .stel-child{display:block;text-decoration:none;color:var(--ink);background:var(--paper2);border:1px solid var(--line);border-left:4px solid var(--red);padding:12px 14px;box-shadow:3px 3px 0 var(--shadow);transition:transform .18s,box-shadow .18s}
 .stel-child:hover{transform:translateY(-3px);box-shadow:5px 5px 0 var(--shadow)}
@@ -53,7 +65,7 @@ summary{cursor:pointer;font-family:"Courier New",monospace;font-size:.8rem;text-
 footer{margin-top:40px;text-align:center;font-family:"Courier New",monospace;font-size:.8rem;border-top:3px double var(--line);padding-top:14px}
 </style>
 
- <link rel="stylesheet" href="druk.css?v=20261215-5">
+ <link rel="stylesheet" href="druk.css?v=20261215-6">
  
 </head>
 <body>
@@ -63,8 +75,8 @@ footer{margin-top:40px;text-align:center;font-family:"Courier New",monospace;fon
   <div id="app"></div>
   <footer>Księga rodzinna Stelmaszewskich &middot; Zapisy ze źródeł, bez gdybania &middot; <a href="zrodla.html">Źródła i archiwa</a></footer>
 </div>
-<script src="dane.js?v=20261215-5"></script>
-<script src="rodziny.js?v=20261215-5"></script>
+<script src="dane.js?v=20261215-6"></script>
+<script src="rodziny.js?v=20261215-6"></script>
 <script>
 (function(){
   var app=document.getElementById("app");
@@ -98,13 +110,28 @@ footer{margin-top:40px;text-align:center;font-family:"Courier New",monospace;fon
     li.appendChild(el("span","nm",n.n));
     if(n.d)li.appendChild(el("span","d",n.d));
     if(n.m)li.appendChild(el("span","m",n.m));
-    if(n.z)li.appendChild(el("span","z",sp(n.z,n.w,n.zd)));
+    if(n.malzenstwa&&n.malzenstwa.length){
+      var marriages=el("div","marriages");
+      n.malzenstwa.forEach(function(m,mi){
+        var card=el("section","marriage-card marriage-"+(mi%5));
+        card.appendChild(el("div","marriage-title","Małżonek "+(mi+1)+": "+m.z));
+        if(m.w||m.zd)card.appendChild(el("span","marriage-meta",sp("",m.w,m.zd).replace(/^∞\s*/, "")));
+        if(m.dzieci&&m.dzieci.length){
+          var children=el("ul","marriage-children");
+          m.dzieci.forEach(function(ch){children.appendChild(el("li","",ch));});
+          card.appendChild(children);
+        }
+        marriages.appendChild(card);
+      });
+      li.appendChild(marriages);
+    }else if(n.z)li.appendChild(el("span","z",sp(n.z,n.w,n.zd)));
     if(n.r&&n.r.length){
       var det=el("details"),sum=el("summary","","Rodzeństwo ("+n.r.length+")");
       det.appendChild(sum);
       var ul=el("ul","sib");
       n.r.forEach(function(s){
-        var sli=el("li","",s[0]+(s[1]?" ("+s[1]+")":""));
+        var siblingClass=Number.isInteger(s[4])?"marriage-"+(s[4]%5):"";
+        var sli=el("li",siblingClass,s[0]+(s[1]?" ("+s[1]+")":""));
         if(s[2]>0)sli.appendChild(el("span","c","+"+s[2]+" potomków"));
         (s[3]||[]).forEach(function(m){sli.appendChild(el("span","sp",sp(m[0],m[1],m[2])));});
         ul.appendChild(sli);
@@ -123,7 +150,7 @@ footer{margin-top:40px;text-align:center;font-family:"Courier New",monospace;fon
   if(f.dzieci){app.appendChild(el("h2","","Dzieci Jana i Ewy"));
     app.appendChild(el("p","note","Kafelki dzieci zachowują układ i treść skrótową znane z dotychczasowej sekcji na stronie głównej."));
     var branch=el("div","stel-branch");branch.id="stel-tree";app.appendChild(branch);
-    var sc=document.createElement("script");sc.src="dane-2.js?v=20261215-5";sc.onload=function(){(window.STELMASZEWSCY||[]).forEach(function(p){var a=el("a","stel-child");a.href="osoba-2.html?id="+encodeURIComponent(p.id);a.appendChild(el("strong","",p.imie));if(p.daty)a.appendChild(el("small","",p.daty));if(p.krotko)a.appendChild(el("em","",p.krotko));if(p.malzonek)a.appendChild(el("span","stel-spouse","Małżonek: "+p.malzonek.imie));a.appendChild(el("span","stel-status",p.dzieci&&p.dzieci.length?"Karta rodzinna":"Otwórz kartę osoby"));branch.appendChild(a);});};document.body.appendChild(sc);
+    var sc=document.createElement("script");sc.src="dane-2.js?v=20261215-6";sc.onload=function(){(window.STELMASZEWSCY||[]).forEach(function(p){var a=el("a","stel-child");a.href="osoba-2.html?id="+encodeURIComponent(p.id);a.appendChild(el("strong","",p.imie));if(p.daty)a.appendChild(el("small","",p.daty));if(p.krotko)a.appendChild(el("em","",p.krotko));if(p.malzonek)a.appendChild(el("span","stel-spouse","Małżonek: "+p.malzonek.imie));a.appendChild(el("span","stel-status",p.dzieci&&p.dzieci.length?"Karta rodzinna":"Otwórz kartę osoby"));branch.appendChild(a);});};document.body.appendChild(sc);
   }
 
   var inne=RODZINY.filter(function(x){return x.osoba===f.osoba&&x.id!==f.id;});

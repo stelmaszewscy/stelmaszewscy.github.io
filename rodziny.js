@@ -113,13 +113,13 @@ window.RODZINY = [
    "Z małżeństwa Jana i Marianny pochodzi Ignacy Stelmaszewski (1804–ok. 1879). Jego syn Antoni (1833–1879) był ojcem Jana Stelmaszewskiego (1874–1942), który z Ewą Biernacką założył gałąź przedstawioną na końcu drzewa."
   ],
   linia:[
-   {n:"Jan Stelmaszewski (Jan Stelmaszak)",d:"zm. najpewniej 1825","m":"karczmarz w Witakowicach, później rolnik w Głębokiem",zony:[
-    {n:"Jadwiga Grabarczanka",d:"zm. 1781",dzieci:[
+   {n:"Jan Stelmaszewski (Jan Stelmaszak)",d:"ur. 1771–1775 – zm. ok. 6 XI 1825","m":"karczmarz w Witakowicach, później rolnik w Głębokiem",zony:[
+    {n:"Jadwiga Grabarczanka",d:"zm. 30 VII 1781",dzieci:[
      ["Filip Stelmaszak","ur. 1772",0],["Jakub Stelmaszak","ur. 1772",0],["Szymon Stelmaszak","1773",0],["Maciej Stelmaszak","ur. 1775",0],["Józef Kaczmarek","ur. 1778",0],["Marianna Stelmaszak","ur. 1781",0]
     ]},
     {n:"Marianna (Marcjanna) Kleczewska",dzieci:[
-     ["Maciej Stelmaszak","ur. 1783",0,[["Jadwiga Zachoyska","",""],["Franciszka Kantorska","",""]]],
-     ["Mateusz Stelmaszewski","ok. 1784",0,[["Regina Oleyniczanka","",""]]],
+     ["Maciej Stelmaszak","ur. 1783",0,[["Jadwiga Zachoyska","ur. ok. 1787","zm. 7 II 1827"],["Franciszka Kantorska","ur. ok. 1794",""]]],
+     ["Mateusz Stelmaszewski","ur. ok. 1784",0,[["Regina Oleyniczanka","ur. ok. 1786",""]]],
      ["Sebastian Kaczmarek","1785",0],
      ["Agnieszka Stelmaszewska","1788",0],
      ["Justyna Stelmaszewska","1791",0],
@@ -127,22 +127,22 @@ window.RODZINY = [
      ["Marianna Stelmaszewska","1795",0,[["Jan Jaśkowiak","",""]]],
      ["Walenty Stelmaszewski","1797",0],
      ["Józefa Stelmaszewska","1800",0],
-     ["Marcin Stefan Stelmaszewski","1801",0,[["Michalina Zagórska","",""]]],
+     ["Marcin Stefan Stelmaszewski","ur. 1801",0,[["Michalina Zagórska","ur. ok. 1804",""]]],
      ["Ignacy Stelmaszewski","1804",0,[["Józefa Koszuta","",""]]]
     ]}
    ],r:[]},
    {n:"Ignacy Stelmaszewski",d:"25 I 1804 – ok. 1879",m:"syn Jana i Marianny Kleczewskiej",z:"Józefa Koszuta",w:"",zd:"",r:[
-    ["Antoni Stelmaszewski","1833–1879",0,[["Marianna Koszuta","",""]]],
+    ["Antoni Stelmaszewski","15 V 1833 – 1 III 1879",0,[["Marianna Koszuta","ur. 11 I 1843",""]]],
     ["Franciszek Stelmaszewski","ur. 1848",0],
-    ["Ignacy Stelmaszewski","1853",0,[["Józefa Pawlak","",""]]]
+    ["Ignacy Stelmaszewski","29 VII 1853",0,[["Józefa Pawlak","ur. 22 II 1852",""]]]
    ]},
    {n:"Antoni Stelmaszewski",d:"15 V 1833 – 1 III 1879",m:"syn Ignacego i Józefy Koszuty",z:"Marianna Koszuta",w:"",zd:"",r:[
     ["Marcela Stelmaszewska","1863–1866",0],
-    ["Marianna Stelmaszewski","ur. 1865",0,[["Walentyn Gramza","",""]]],
+    ["Marianna Stelmaszewski","ur. 1865",0,[["Walentyn Gramza","ur. 30 I 1864",""]]],
     ["Józef Stelmaszewski","ur. 1868",0,[["Józefa Narożna","",""]]],
-    ["Marianna Stelmaszewska","ur. 1870",0,[["Jan Syvert","",""]]],
+    ["Marianna Stelmaszewska","ur. 1870",0,[["Jan Syvert","ur. 26 V 1867",""]]],
     ["Katarzyna Stelmaszewska","1873",0],
-    ["Stanisława Stelmaszewska","1877–1919",0,[["Stanisław Baszczyński","",""]]]
+    ["Stanisława Stelmaszewska","14 IV 1877 – 5 I 1919",0,[["Stanisław Baszczyński","ur. 3 V 1873","zm. 10 XII 1956"]]]
    ]},
    {n:"Jan Stelmaszewski",d:"10 VI 1874 – 23 XI 1942",m:"ur. Charbowo, zm. Luboń",z:"Ewa Biernacka",w:"1900",zd:"1881–1950",r:[]}
   ],

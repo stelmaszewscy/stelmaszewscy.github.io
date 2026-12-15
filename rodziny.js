@@ -119,7 +119,7 @@ window.RODZINY = [
     ["Maciej Stelmaszak","ur. 1783",0,[["Jadwiga Zachoyska","ur. ok. 1787","zm. 7 II 1827"],["Franciszka Kantorska","ur. ok. 1794",""]]],
     ["Mateusz Stelmaszewski","ur. ok. 1784",0,[["Regina Oleyniczanka","ur. ok. 1786",""]]],["Sebastian Kaczmarek","1785",0],["Agnieszka Stelmaszewska","1788",0],["Justyna Stelmaszewska","1791",0],["Łucja Stelmaszewska","1792",0],
     ["Marianna Stelmaszewska","ur. 1 I 1795",0,[["Jan Jaśkowiak","ur. 1790",""]]],["Walenty Stelmaszewski","1797",0],["Józefa Stelmaszewska","1800",0],["Marcin Stefan Stelmaszewski","ur. 1801",0,[["Michalina Zagórska","ur. ok. 1804",""]]]
-   ]}},
+   ]},
    {n:"Antoni Stelmaszewski",d:"15 V 1833 – 1 III 1879",m:"syn Ignacego i Józefy Koszuty",z:"Marianna Koszuta",w:"",zd:"",r:[
     ["Franciszek Stelmaszewski","29 XII 1848",0],
     ["Ignacy Stelmaszewski","29 VII 1853",0,[["Józefa Pawlak","ur. 22 II 1852",""]]]

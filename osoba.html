@@ -313,6 +313,29 @@ h3.sec-h{font-family:"Courier New",monospace;font-size:.8rem;text-transform:uppe
     if(miejsca.length)lista("Miejsca na mapie:",miejsca.map(function(m){return {t:m.nazwa,h:"index.html#miejsce-"+m.id};}));
   }
 
+  if(o.id==="jan-stelmaszewski"||o.id==="ewa-biernacka"){
+    var kidsBox=el("div","kids-box");
+    kidsBox.appendChild(el("h2","","Dzieci Jana i Ewy"));
+    app.appendChild(kidsBox);
+    var sc=document.createElement("script");
+    sc.src="dane-2.js";
+    sc.onload=function(){
+      var ulk=el("ul","kids");
+      (window.STELMASZEWSCY||[]).forEach(function(p){
+        var li=el("li"),a=el("a","",p.imie);
+        a.href="osoba-2.html?id="+encodeURIComponent(p.id);
+        li.appendChild(a);
+        if(p.daty)li.appendChild(document.createTextNode(" ("+p.daty+")"));
+        ulk.appendChild(li);
+      });
+      kidsBox.appendChild(ulk);
+      var allk=el("p","note"),lk=el("a","","Cała sekcja Stelmaszewscy \u2192");
+      lk.href="index.html#stelmaszewscy";allk.appendChild(lk);kidsBox.appendChild(allk);
+    };
+    sc.onerror=function(){kidsBox.remove();};
+    document.head.appendChild(sc);
+  }
+
   function srcItem(z){
     var li=el("li");
     var w=el("div","s-who");

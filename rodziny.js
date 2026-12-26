@@ -64,12 +64,12 @@ window.RODZINY = [
    {"n":"Stanisława Jasińska","d":"1904-1954","m":"ur. Kielce, zm. Tuchola","z":"Jan Kiełczyński","w":"1925","zd":"1898-1978","r":[["Marianna Jasińska","1906",0]]}]},
  {id:"piasek",nazwisko:"Piasek",osoba:"jan-kielczynski",poz:[80,53],liczba:16,zalozyciel:"Jan Piasek",
   opis:[
-   "Niewielka linia z Pakosławia koło Morawicy. Jan Piasek, żonaty m.in. z Marianną Cholewą, był ojcem Antoniego, a jego córka Marianna (ur. 1872) wyszła za Franciszka Kiełbasę i urodziła Jana Kiełczyńskiego.",
+   "Niewielka linia z Pakosławia koło Morawicy. Jan Piasek, dwukrotnie żonaty (z Marianną Cholewą i Karoliną Brudką), był ojcem Antoniego, a jego córka Marianna (ur. 1870) wyszła za Franciszka Kiełbasę i urodziła Jana Kiełczyńskiego.",
    "Potomkowie pojawiają się w Gaworzynie, Turzysku na Wołyniu i w Gdyni."],
   linia:[
-   {"n":"Jan Piasek","d":"","m":"","z":"Marianna Cholewa","w":"","zd":"","r":[]},
-   {"n":"Antoni Piasek","d":"","m":"","z":"Józefa Gut","w":"1858","zd":"","r":[]},
-   {"n":"Marianna Piasek","d":"ur. 1872","m":"ur. Pakosław","z":"Franciszek Kiełbasa","w":"1887","zd":"ur. 1861","r":[["Jan Piasek","ur. 1874",0]]},
+   {"n":"Jan Piasek","d":"","m":"","z":"Marianna Cholewa, Karolina Brudka","malzenstwa":[{"z":"Marianna Cholewa","w":"","zd":"","dzieci":["Antoni"]},{"z":"Karolina Brudka","w":"1856","zd":"zm. przed 1858","dzieci":[]}],"r":[]},
+   {"n":"Antoni Piasek","d":"","m":"","z":"Józefa Gut","w":"1858","zd":"1834-1915","r":[]},
+   {"n":"Marianna Piasek","d":"ur. 1870","m":"ur. Pakosław","z":"Franciszek Kiełbasa","w":"1887","zd":"ur. 1861","r":[["Karolina Piasek","1859-1862",0],["Franciszek Piasek","1861-1863",0],["Ludwik Piasek","1863-1865",0],["Franciszka Piasek","1865",0],["Leon Piasek","1867-1868",0],["Marcjanna Piasek","1872-1873",0],["Jan Piasek","1874",0],["Walenty Piasek","1876-1913",0,[["Wiktoria Świerszcz","1896","zm. 1946"]]]]},
    {"n":"Jan Kiełczyński","d":"1898-1978","m":"ur. Gaworzyna, zm. Morawica","z":"Stanisława Jasińska","w":"1925","zd":"1904-1954","r":[]}]},
  {id:"czernichowski",nazwisko:"Czernichowski",osoba:"stanislawa-jasinska",poz:[50,34],liczba:200,zalozyciel:"Franciszek Czernichowski",
   opis:[
@@ -139,3 +139,189 @@ window.RODZINY = [
   dzieci:{zrodlo:"dane-2.js",rodzice:["Jan Stelmaszewski","Ewa z domu Biernacka"]}
  },
 ];
+
+// Ród Gut: na razie bez przycisku na dębie. Aby opublikować go na index.html, usuń warunek "if".
+if(typeof location!=="undefined"&&/\/rodzina(\.html)?$/.test(location.pathname)) window.RODZINY.push({
+ "id": "gut",
+ "nazwisko": "Gut",
+ "osoba": "jan-kielczynski",
+ "poz": [
+  67,
+  31
+ ],
+ "liczba": 52,
+ "zalozyciel": "Feliks Gut",
+ "opis": [
+  "Rodzina z parafii Iłża, związana głównie z Pakosławiem. Feliks Gut i Agnieszka Janiszewska, po ślubie w 1793 r., mieli sześcioro dzieci. Ich syn Jan, żonaty z Katarzyną Łabęcką, był ojcem Józefy, która wyszła za Antoniego Piaska. Córka Józefy, Marianna, to matka Jana Kiełczyńskiego."
+ ],
+ "linia": [
+  {
+   "n": "Feliks Gut",
+   "d": "ok. 1748-1836",
+   "m": "zm. Pakosław",
+   "z": "Agnieszka Janiszewska",
+   "w": "1793",
+   "zd": "",
+   "r": []
+  },
+  {
+   "n": "Jan Gut",
+   "d": "ok. 1804-1849",
+   "m": "zm. Pakosław",
+   "z": "Katarzyna Łabęcka",
+   "w": "1825",
+   "zd": "zm. 1849",
+   "r": [
+    [
+     "Grzegorz Gut",
+     "ur. 1798",
+     6,
+     [
+      [
+       "Józefa Sikorska",
+       "1829",
+       ""
+      ]
+     ]
+    ],
+    [
+     "Marianna Gut",
+     "ur. 1809",
+     0
+    ],
+    [
+     "Paweł Gut",
+     "1812",
+     0
+    ],
+    [
+     "Wojciech Gut",
+     "1815",
+     0
+    ],
+    [
+     "Walenty Gut",
+     "1816-1839",
+     11,
+     [
+      [
+       "Antonina Markowska",
+       "1836",
+       ""
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "n": "Józefa Gut",
+   "d": "1834-1915",
+   "m": "ur. Wośniki, zm. Pakosław",
+   "z": "Antoni Piasek",
+   "w": "1858",
+   "zd": "",
+   "r": [
+    [
+     "Jadwiga Gut",
+     "ur. 1828",
+     0
+    ],
+    [
+     "Szymon Gut",
+     "ur. 1831",
+     0
+    ],
+    [
+     "Marianna Gut",
+     "1837-1904",
+     11,
+     [
+      [
+       "Andrzej Stachucy",
+       "1863",
+       "zm. 1897"
+      ]
+     ]
+    ],
+    [
+     "Apolonia Gut",
+     "ur. 1840",
+     2,
+     [
+      [
+       "Szymon Jędrasek",
+       "1866",
+       ""
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "n": "Marianna Piasek",
+   "d": "ur. 1870",
+   "m": "ur. Pakosław",
+   "z": "Franciszek Kiełbasa",
+   "w": "1887",
+   "zd": "ur. 1861",
+   "r": [
+    [
+     "Karolina Piasek",
+     "1859-1862",
+     0
+    ],
+    [
+     "Franciszek Piasek",
+     "1861-1863",
+     0
+    ],
+    [
+     "Ludwik Piasek",
+     "1863-1865",
+     0
+    ],
+    [
+     "Franciszka Piasek",
+     "1865",
+     0
+    ],
+    [
+     "Leon Piasek",
+     "1867-1868",
+     0
+    ],
+    [
+     "Marcjanna Piasek",
+     "1872-1873",
+     0
+    ],
+    [
+     "Jan Piasek",
+     "1874",
+     0
+    ],
+    [
+     "Walenty Piasek",
+     "1876-1913",
+     0,
+     [
+      [
+       "Wiktoria Świerszcz",
+       "1896",
+       "zm. 1946"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "n": "Jan Kiełczyński",
+   "d": "1898-1978",
+   "m": "ur. Gaworzyna, zm. Morawica",
+   "z": "Stanisława Jasińska",
+   "w": "1925",
+   "zd": "1904-1954",
+   "r": []
+  }
+ ]
+});

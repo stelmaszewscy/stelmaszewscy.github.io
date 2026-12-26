@@ -140,8 +140,7 @@ window.RODZINY = [
  },
 ];
 
-// Ród Gut: na razie bez przycisku na dębie. Aby opublikować go na index.html, usuń warunek "if".
-if(typeof location!=="undefined"&&/\/rodzina(\.html)?$/.test(location.pathname)) window.RODZINY.push({
+window.RODZINY.push({
  "id": "gut",
  "nazwisko": "Gut",
  "osoba": "jan-kielczynski",
@@ -322,6 +321,394 @@ if(typeof location!=="undefined"&&/\/rodzina(\.html)?$/.test(location.pathname))
    "w": "1925",
    "zd": "1904-1954",
    "r": []
+  }
+ ]
+});
+window.RODZINY.push({
+ "id": "kasprowicz",
+ "nazwisko": "Kasprowicz",
+ "osoba": "stanislawa-kasprowicz",
+ "poz": [
+  34,
+  31
+ ],
+ "liczba": 471,
+ "zalozyciel": "Jan Kasprowicz",
+ "opis": [
+  "Rodzina z Wołynia, związana z Puzowem, Korytnicą, Bielinem i Worczynem. Najstarszy znany jest Jan Kasprowicz, żonaty z Julianną Kubowską. Ich syn Wincenty (1805-1900) ożenił się w 1839 r. we Włodzimierzu z Teodorą Szymańską.",
+  "Synowie Wincentego, Stanisław i Jan, dali początek dwóm gałęziom. Linia Stanisława prowadzi do Stanisławy Kasprowicz. Gałąź Jana i Tekli Sadło liczy w bazie 355 potomków."
+ ],
+ "linia": [
+  {
+   "n": "Jan Kasprowicz",
+   "d": "",
+   "m": "",
+   "z": "Julianna Kubowska",
+   "w": "",
+   "zd": "",
+   "r": []
+  },
+  {
+   "n": "Wincenty Kasprowicz",
+   "d": "1805-1900",
+   "m": "",
+   "z": "Teodora Szymańska",
+   "w": "1839",
+   "zd": "zm. 1860",
+   "r": []
+  },
+  {
+   "n": "Stanisław Kasprowicz",
+   "d": "1857-1956",
+   "m": "ur. Puzów",
+   "z": "Marianna Czadowska",
+   "w": "",
+   "zd": "1862-ok. 1927",
+   "r": [
+    [
+     "Anastazja Kasprowicz",
+     "ur. 1839",
+     0
+    ],
+    [
+     "Apolonia Kasprowicz",
+     "ur. 1842",
+     0
+    ],
+    [
+     "Józefa Kasprowicz",
+     "1847-1848",
+     0
+    ],
+    [
+     "Franciszka Kasprowicz",
+     "ur. 1849",
+     0
+    ],
+    [
+     "Paweł Kasprowicz",
+     "1853-1856",
+     0
+    ],
+    [
+     "Jan Kasprowicz",
+     "1858-1953",
+     355,
+     [
+      [
+       "Tekla Sadło",
+       "",
+       ""
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "n": "Stanisława Kasprowicz",
+   "d": "1897-1981",
+   "m": "ur. Worczyn, zm. Gdynia",
+   "z": "Jan Medard Swiniarski",
+   "w": "",
+   "zd": "1899-1979",
+   "r": [
+    [
+     "Karol Kasprowicz",
+     "ur. 1885",
+     0
+    ],
+    [
+     "Piotr Kasprowicz",
+     "1887-1979",
+     46,
+     [
+      [
+       "Antonina Marczuk",
+       "",
+       "1895-1944"
+      ]
+     ]
+    ],
+    [
+     "Władysław Kasprowicz",
+     "1889-1980",
+     8,
+     [
+      [
+       "Maria Chilewska",
+       "",
+       ""
+      ]
+     ]
+    ],
+    [
+     "Magdalena Kasprowicz",
+     "1900-1997",
+     3,
+     [
+      [
+       "Marcin Mazur",
+       "",
+       ""
+      ]
+     ]
+    ],
+    [
+     "Michał Kasprowicz",
+     "1902-1976",
+     3,
+     [
+      [
+       "Kazimiera Sawicka",
+       "",
+       ""
+      ]
+     ]
+    ],
+    [
+     "Antoni Kasprowicz",
+     "ur. 1907",
+     8,
+     [
+      [
+       "Ludwika Wyszomirska",
+       "",
+       ""
+      ]
+     ]
+    ],
+    [
+     "Józefa Kasprowicz",
+     "",
+     25,
+     [
+      [
+       "Karol Wyszomirski",
+       "",
+       ""
+      ],
+      [
+       "Aleksander Modrzejewski",
+       "",
+       ""
+      ]
+     ]
+    ],
+    [
+     "Bronisława Kasprowicz",
+     "",
+     5,
+     [
+      [
+       "Jan Lachowicz",
+       "",
+       ""
+      ]
+     ]
+    ]
+   ],
+   "ukryjR": 1
+  }
+ ],
+ "boczne": [
+  {
+   "id": "dzieci-stanislawa",
+   "tytul": "Dzieci Stanisława Kasprowicza i Marianny Czadowskiej",
+   "dzieci": [
+    {
+     "n": "Karol Kasprowicz",
+     "d": "ur. 1885",
+     "m": [],
+     "p": 0
+    },
+    {
+     "n": "Piotr Kasprowicz",
+     "d": "1887-1979",
+     "m": [
+      [
+       "Antonina Marczuk",
+       "",
+       "1895-1944"
+      ]
+     ],
+     "p": 46
+    },
+    {
+     "n": "Władysław Kasprowicz",
+     "d": "1889-1980",
+     "m": [
+      [
+       "Maria Chilewska",
+       "",
+       ""
+      ]
+     ],
+     "p": 8
+    },
+    {
+     "n": "Stanisława Kasprowicz",
+     "d": "1897-1981",
+     "m": [
+      [
+       "Jan Medard Swiniarski",
+       "",
+       "1899-1979"
+      ]
+     ],
+     "p": 0,
+     "linia": 1
+    },
+    {
+     "n": "Magdalena Kasprowicz",
+     "d": "1900-1997",
+     "m": [
+      [
+       "Marcin Mazur",
+       "",
+       ""
+      ]
+     ],
+     "p": 3
+    },
+    {
+     "n": "Michał Kasprowicz",
+     "d": "1902-1976",
+     "m": [
+      [
+       "Kazimiera Sawicka",
+       "",
+       ""
+      ]
+     ],
+     "p": 3
+    },
+    {
+     "n": "Antoni Kasprowicz",
+     "d": "ur. 1907",
+     "m": [
+      [
+       "Ludwika Wyszomirska",
+       "",
+       ""
+      ]
+     ],
+     "p": 8
+    },
+    {
+     "n": "Józefa Kasprowicz",
+     "d": "",
+     "m": [
+      [
+       "Karol Wyszomirski",
+       "",
+       ""
+      ],
+      [
+       "Aleksander Modrzejewski",
+       "",
+       ""
+      ]
+     ],
+     "p": 25
+    },
+    {
+     "n": "Bronisława Kasprowicz",
+     "d": "",
+     "m": [
+      [
+       "Jan Lachowicz",
+       "",
+       ""
+      ]
+     ],
+     "p": 5
+    }
+   ]
+  },
+  {
+   "id": "linia-jana",
+   "rodzic": "Jan Kasprowicz",
+   "tytul": "Linia boczna: dzieci Jana Kasprowicza i Tekli Sadło",
+   "opis": "Jan (1858-1953) był młodszym bratem Stanisława. W dzieciństwie zmarli Józef (zm. 1885), Katarzyna (zm. 1892) i Dominik (1888-1889).",
+   "dzieci": [
+    {
+     "n": "Franciszka Kasprowicz",
+     "d": "1885-1932",
+     "m": [
+      [
+       "Józef Kuniczuk",
+       "",
+       ""
+      ]
+     ],
+     "p": 72
+    },
+    {
+     "n": "Antonina Kasprowicz",
+     "d": "1889-1977",
+     "m": [
+      [
+       "Filip Tarasiuk",
+       "",
+       "1886-1953"
+      ]
+     ],
+     "p": 39
+    },
+    {
+     "n": "Teofila Kasprowicz",
+     "d": "1894-1979",
+     "m": [
+      [
+       "Mikołaj Łasko",
+       "",
+       ""
+      ]
+     ],
+     "p": 88
+    },
+    {
+     "n": "Józefa Kasprowicz",
+     "d": "1898-1969",
+     "m": [
+      [
+       "Antoni Tatys",
+       "",
+       ""
+      ],
+      [
+       "Jakub Mróz",
+       "",
+       "1896-1982"
+      ]
+     ],
+     "p": 65
+    },
+    {
+     "n": "Anastazja Kasprowicz",
+     "d": "1899-1984",
+     "m": [
+      [
+       "Stefan Duduś",
+       "",
+       "1897-1959"
+      ]
+     ],
+     "p": 69
+    },
+    {
+     "n": "Maria Kasprowicz",
+     "d": "ur. 1901",
+     "m": [
+      [
+       "Michał Lasko",
+       "",
+       ""
+      ]
+     ],
+     "p": 13
+    }
+   ]
   }
  ]
 });

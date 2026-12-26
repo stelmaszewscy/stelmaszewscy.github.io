@@ -70,8 +70,8 @@ footer{margin-top:40px;text-align:center;font-family:"Courier New",monospace;fon
   <div id="app"></div>
   <footer>Księga rodzinna Stelmaszewskich &middot; Zapisy ze źródeł, bez gdybania &middot; <a href="zrodla.html">Źródła i archiwa</a></footer>
 </div>
-<script src="dane.js?v=20261215-7"></script>
-<script src="rodziny.js?v=20261215-7"></script>
+<script src="dane.js?v=20261226-2"></script>
+<script src="rodziny.js?v=20261226-2"></script>
 <script>
 (function(){
   var app=document.getElementById("app");
@@ -121,7 +121,7 @@ footer{margin-top:40px;text-align:center;font-family:"Courier New",monospace;fon
       });
       li.appendChild(marriages);
     }else if(n.z)li.appendChild(el("span","z",sp(n.z,n.w,n.zd)));
-    if(n.r&&n.r.length){
+    if(n.r&&n.r.length&&!n.ukryjR){
       var det=el("details"),sum=el("summary","","Rodzeństwo ("+n.r.length+")");
       det.appendChild(sum);
       var ul=el("ul","sib");
@@ -131,6 +131,7 @@ footer{margin-top:40px;text-align:center;font-family:"Courier New",monospace;fon
         if(Number.isInteger(s[4]))sli.style.setProperty("--marriage-hue",String([38,12,78,350,48,22][s[4]%6]));
         if(s[2]>0)sli.appendChild(el("span","c","+"+s[2]+" potomków"));
         (s[3]||[]).forEach(function(m){sli.appendChild(el("span","sp",sp(m[0],m[1],m[2])));});
+        (f.boczne||[]).forEach(function(b){if(b.rodzic===s[0]){var bl=el("a","sp","zobacz linię boczną \u2193");bl.href="#"+b.id;sli.appendChild(bl);}});
         ul.appendChild(sli);
       });
       det.appendChild(ul);li.appendChild(det);
@@ -144,6 +145,22 @@ footer{margin-top:40px;text-align:center;font-family:"Courier New",monospace;fon
     ol.appendChild(li);
   });
   app.appendChild(ol);
+  (f.boczne||[]).forEach(function(b){
+    var h=el("h2","",b.tytul);h.id=b.id;app.appendChild(h);
+    if(b.opis)app.appendChild(el("p","note",b.opis));
+    var grid=el("div","stel-branch");
+    b.dzieci.forEach(function(c){
+      var card=el(c.linia?"a":"div","stel-child");
+      if(c.linia)card.href="osoba.html?id="+encodeURIComponent(f.osoba);
+      card.appendChild(el("strong","",c.n));
+      if(c.d)card.appendChild(el("small","",c.d));
+      (c.m||[]).forEach(function(m){card.appendChild(el("span","stel-spouse",sp(m[0],m[1],m[2])));});
+      if(c.p)card.appendChild(el("span","stel-status","+"+c.p+" potomków"));
+      if(c.linia)card.appendChild(el("span","stel-spouse","Linia rodzinna: strona osoby \u2192"));
+      grid.appendChild(card);
+    });
+    app.appendChild(grid);
+  });
   if(f.dzieci){app.appendChild(el("h2","","Dzieci Jana i Ewy"));
     app.appendChild(el("p","note","Kafelki dzieci zachowują układ i treść skrótową znane z dotychczasowej sekcji na stronie głównej."));
     var branch=el("div","stel-branch");branch.id="stel-tree";app.appendChild(branch);

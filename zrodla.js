@@ -3,6 +3,10 @@
 // typ: akt | ksiega | nagrobek | prasa | wtorne (opracowania wtórne, nie są aktami),
 // t: opis, a: archiwum/zbiór, b: baza, u: link, n: notatka.
 window.ZRODLA=[
+ {"l":"stanislawa-kasprowicz","s":[1],"os":"Stanisława Kasprowicz","ev":"pochówek","typ":"nagrobek","t":"Cmentarz komunalny Witomiński w Gdyni, sektor 51, rząd 34, grób 1a"},
+ {"l":"stanislawa-kasprowicz","s":[2],"os":"Stanisław Kasprowicz","ev":"urodzenie","typ":"akt","t":"Akt urodzenia, Korytnica, 1857, nr 15","u":"http://agadd.home.net.pl/metrykalia/436/sygn.%20229/pages/PL_1_436_229_0004.htm"},
+ {"l":"stanislawa-kasprowicz","s":[6],"os":"Stanisław Czadowski i Julia Chocholska","ev":"ślub","typ":"ksiega","t":"AGAD, sygn. 788, s. 49, poz. 7"},
+ {"l":"stanislawa-kasprowicz","s":[2,3],"os":"Stanisław Kasprowicz i Marianna Czadowska","ev":"rodzina","typ":"wtorne","t":"Worczyn (opracowanie o mieszkańcach)","u":"https://old.wolynskie.pl/miejsca-w/worczyn_stary-10.html"},
  {"l":"jan-stelmaszewski","s":[1],"os":"Jan Stelmaszewski","ev":"urodzenie","typ":"ksiega","t":"Wykaz urodzonych, Kłecko, 1874","a":"AP w Poznaniu, sygn. 3342/1.1/106"},
  {"l":"jan-stelmaszewski","s":[1],"os":"Jan Stelmaszewski","ev":"chrzest","typ":"akt","t":"Akt chrztu, Kłecko, 1876, s. 24","a":"księgi kościelne prowincji Posen, 1430-1998","b":"FamilySearch","u":"https://www.familysearch.org/ark:/61903/1:1:6FCJ-GWKZ","n":"wpis w indeksie: Joannes Stelmansski i Antonius Stelmansski. Uwaga: rok aktu (1876) różni się od daty chrztu w bazie (11 VI 1874), do sprawdzenia"},
  {"l":"jan-stelmaszewski","s":[2],"os":"Antoni Stelmaszewski","ev":"urodzenie","typ":"akt","t":"Księga chrztów parafii Dziekanowo i Waliszewo, 1833","a":"AP w Poznaniu, sygn. 3288/1.1/22, skan 8"},

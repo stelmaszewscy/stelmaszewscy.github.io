@@ -179,14 +179,15 @@ window.OSOBY = [
   krotko:"Rodzina z Worczyna na Wołyniu: Kasprowiczowie, Czadowscy i Stadniccy.",
   opis:[
    "Stanisława Kasprowicz urodziła się 19 listopada 1897 r. w Worczynie na Wołyniu i zmarła 21 grudnia 1981 r. w Gdyni. W bazie przy 1939 r. figuruje przesiedlenie.",
-   "Jej rodzicami byli Stanisław Kasprowicz (1857-1956) i Marianna Czadowska (1862-ok. 1927). Dziadkowie: Wincenty Kasprowicz (1805-1900) z Teodorą Szymańską (zm. 1860) oraz Stanisław Czadowski (ur. 1831 w Chrypaliczach) z Marianną Stadnicką (ur. 1833 w Oraniu).",
+   "Jej rodzicami byli Stanisław Kasprowicz (1857-1956) i Marianna Czadowska (1862-ok. 1927). Dziadkowie: Wincenty Kasprowicz (1805-1900) z Teodorą Szymańską (zm. 1860) oraz Stanisław Czadowski (ur. 1831 w Chrypaliczach) z Marianną Stadnicką (ur. 1833 w Oraniu). Wincenty i Teodora pobrali się w 1839 r. we Włodzimierzu. Stanisław Czadowski był dwukrotnie żonaty: z Julią Chocholską (14 września 1852 r.) i z Marianną Stadnicką (26 stycznia 1858 r.).",
+   "Stanisława spoczywa na cmentarzu Witomińskim w Gdyni (sektor 51, rząd 34, grób 1a).",
    "Piotr Stadnicki (Stadnikiewicz, ok. 1795-1855), chłop z Korytnicy, zmarł 12 stycznia 1855 r. na tyfus w szpitalu miejskim we Włodzimierzu Wołyńskim i został pochowany 15 stycznia na miejskim cmentarzu.",
-   "Ta linia ma w bazie najmniej przypisów źródłowych i wymaga dalszych poszukiwań."],
+   "Dalszych poszukiwań wymagają zwłaszcza Czadowscy i Stadniccy."],
   zrodla:[
    "Akt zgonu Piotra Stadnickiego (Stadnikiewicza), Włodzimierz Wołyński, 1855"],
   tablica:{
-    2:["Stanisław Kasprowicz","24.05.1857 - 1956","",""],
-    3:["Marianna Czadowska","19.10.1862 - szac. 1927","",""],
+    2:["Stanisław Kasprowicz","24.05.1857 - 1956","ur. Puzów",""],
+    3:["Marianna Czadowska","19.10.1862 - szac. 1927","ur. Chripaliszcze",""],
     4:["Wincenty Kasprowicz","1805 - 1900","",""],
     5:["Teodora Szymańska","zm. 1860","",""],
     6:["Stanisław Czadowski","ur. 1831","ur. Chrypalicze","rz. rezerwy"],

@@ -628,7 +628,7 @@ window.RODZINY.push({
   {
    "id": "linia-jana",
    "rodzic": "Jan Kasprowicz",
-   "tytul": "Linia boczna: dzieci Jana Kasprowicza i Tekli Sadło",
+   "tytul": "Dzieci Jana Kasprowicza i Tekli Sadło",
    "opis": "Jan (1858-1953) był młodszym bratem Stanisława. W dzieciństwie zmarli Józef (zm. 1885), Katarzyna (zm. 1892) i Dominik (1888-1889).",
    "dzieci": [
     {

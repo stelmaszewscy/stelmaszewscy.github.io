@@ -131,7 +131,7 @@ footer{margin-top:40px;text-align:center;font-family:"Courier New",monospace;fon
         if(Number.isInteger(s[4]))sli.style.setProperty("--marriage-hue",String([38,12,78,350,48,22][s[4]%6]));
         if(s[2]>0)sli.appendChild(el("span","c","+"+s[2]+" potomków"));
         (s[3]||[]).forEach(function(m){sli.appendChild(el("span","sp",sp(m[0],m[1],m[2])));});
-        (f.boczne||[]).forEach(function(b){if(b.rodzic===s[0]){var bl=el("a","sp","zobacz linię boczną \u2193");bl.href="#"+b.id;sli.appendChild(bl);}});
+        (f.boczne||[]).forEach(function(b){if(b.rodzic===s[0]){var bl=el("a","sp","zobacz dzieci \u2193");bl.href="#"+b.id;sli.appendChild(bl);}});
         ul.appendChild(sli);
       });
       det.appendChild(ul);li.appendChild(det);

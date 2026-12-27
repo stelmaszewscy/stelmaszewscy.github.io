@@ -1,0 +1,3773 @@
+0 HEAD
+1 SOUR Geneanet
+2 NAME GeneWeb
+2 VERS 7.0.0
+2 CORP Geneanet
+3 ADDR https://www.geneanet.org/
+2 DATA stelmach.gwb
+1 DATE 27 DEC 2026
+2 TIME 15:54:11
+1 FILE stelmach-ewa-biernacka-ASC-ASCDESC-0.ged
+1 GEDC
+2 VERS 5.5.1
+2 FORM LINEAGE-LINKED
+1 CHAR UTF-8
+0 @I1@ INDI
+1 NAME Jan /Stelmaszewski/
+1 SEX M
+1 BIRT
+2 DATE 10 JUN 1874
+2 PLAC Charbowo
+1 BAPM
+2 DATE 11 JUN 1874
+2 PLAC Kłecko
+2 NOTE Syn Antoniusa Stelmaszaskiego i Marianny Koszuty, ochrzczony jako Joann
+3 CONC es (Jan). Religia: katolicka. Zawód ojca: "famulus" (parobek/służący). 
+3 CONC Chrzestni: Mikołaj Dumiński i Antonina Piórska, oboje z Charbowa.
+1 RESI
+2 DATE AFT 1902
+2 PLAC Żabikowo
+1 DEAT
+2 DATE 23 NOV 1942
+2 PLAC Luboń
+1 BURI
+2 DATE 1942
+2 PLAC Wiry
+1 FAMS @F1@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I2@ INDI
+1 NAME Ewa /Biernacka/
+1 SEX F
+1 BIRT
+2 DATE 18 DEC 1881
+2 PLAC Drogoszewo
+1 RESI
+2 DATE AFT 1902
+2 PLAC Żabikowo
+1 DEAT
+2 DATE 22 APR 1950
+2 PLAC Luboń
+1 FAMC @F2@
+1 FAMS @F1@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I3@ INDI
+1 NAME Michał /Biernacki/
+1 SEX M
+1 BIRT
+2 DATE 14 SEP 1849
+2 PLAC Dąbrówka
+1 DEAT
+2 DATE 19 SEP 1925
+2 PLAC Poznań
+1 FAMC @F3@
+1 FAMS @F2@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+1 NOTE Michał Biernacki (ur. 1849) ożenił się w 1877 r. w kościele parafialnym
+2 CONC  w Piaskach z Michaliną zd. Sasek (ur. 1853). Zamieszkiwali w Drogoszew
+2 CONC ie, gdzie urodziły się ich dzieci. Pomiędzy 1887 a 1891 przeprowadzili 
+2 CONC się do Siemowa (USC w Gostyniu), gdzie urodził się Wawrzyniec Biernacki
+2 CONC  ("Lorenz"). W późniejszym okresie, wraz z synem Andrzejem, przeprowadz
+2 CONC ili się do Lubonia pod Poznaniem, gdzie Michał zmarł, co wiemy z kartot
+2 CONC eki ewidencji ludności. Jako zawód wpisany miał "robotnik", gdyż jako c
+2 CONC hłop po przeprowadzce najpewniej podjął pracę w której z fabryk. Najpra
+2 CONC wdopodobniej byli niepiśmienni, w aktach urodzenia dzieci podpisy złożo
+2 CONC ne zostały w postaci trzech krzyżyków. W kartotece w miejsce daty urodz
+2 CONC enia wpisany ma wiek, co świadczy o dość niskiej kulturze umysłowej w r
+2 CONC odzinie, ze względu na którą nie pamiętano dat dziennych.
+0 @I4@ INDI
+1 NAME Michalina /Sasek/
+1 SEX F
+1 BIRT
+2 DATE 13 SEP 1853
+2 PLAC Drogoszewo
+1 DEAT Y
+1 FAMC @F4@
+1 FAMS @F2@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I5@ INDI
+1 NAME Ignacy /Biernacki/
+1 SEX M
+1 BIRT
+2 DATE ABT 1879
+1 DEAT Y
+1 FAMC @F2@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I6@ INDI
+1 NAME Andrzej /Biernacki/
+1 SEX M
+1 BIRT
+2 DATE 1884
+1 DEAT Y
+1 FAMC @F2@
+1 FAMS @F5@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+1 NOTE Andrzej Biernacki (ur. 1884) w wieku 24 lat w Czerniejewie ożenił się z
+2 CONC  mającą 22 lata Anną Kamińską, córką Maksymiliana i Rosalii Marciniak. 
+2 CONC Zamieszkali w Leśniewie (gm. Lubowo), gdzie urodził się ich syn, Władys
+2 CONC ław. W latach 1912-1914 zamieszkiwali w Żabikowie, w roku 1917 w Lasku,
+2 CONC  od roku 1919 w Luboniu. Wszystkie trzy miejscowości obecnie wchodzą w 
+2 CONC skład miasta Lubonia. Władysław zmarł najpewniej jako dziecko, gdyż w k
+2 CONC artotece ewidencji ludności nie jest wymieniany obok innych, późniejszy
+2 CONC ch dzieci.
+0 @I7@ INDI
+1 NAME Marianna /Biernacka/
+1 SEX F
+1 BIRT
+2 DATE 1887
+1 DEAT Y
+1 FAMC @F2@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I8@ INDI
+1 NAME Wawrzyn /Biernacki/
+1 NAME Lorenz
+1 SEX M
+1 BIRT
+2 DATE 1891
+1 DEAT
+2 DATE 1953
+1 FAMC @F2@
+1 FAMS @F6@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+1 NOTE Lorenz Biernacki (1891-1953), walczył w Wielkiej Wojnie. Przed wstąpien
+2 CONC iem do armii miesiąc mieszkał w Luboniu wprowadzając się 12 X 1915, jed
+2 CONC nak już 1 XI 1915 został powołany do wojska (adnotacja "Militär"). W li
+2 CONC stach strat nazwisko Lorenza Biernackiego urodzonego w Siemowie pojawia
+2 CONC  się dwukrotnie (numer identyfikacyjny: SIEOWOJO81KV). Pierwszy raz 16 
+2 CONC XI 1916 r. (Verlustlisten 1. Weltkrieg, p. 16302, lista Preußen 687), s
+2 CONC łużył wówczas w Grenadier-Regiment 7. Drugi raz pojawia się 5 II 1917 r
+2 CONC . (Verlustlisten 1. Weltkrieg, p. 17443, lista Preußen 751).
+0 @I9@ INDI
+1 NAME Katarzyna /Biernacka/
+1 SEX F
+1 BIRT
+2 DATE 1894
+1 DEAT Y
+1 FAMC @F2@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I10@ INDI
+1 NAME Franciszek /Biernacki/
+1 SEX M
+1 BIRT
+2 DATE ABT 1896
+1 DEAT Y
+1 FAMC @F2@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I11@ INDI
+1 NAME Bartłomiej /Biernacki/
+1 SEX M
+1 BIRT
+2 DATE 1811
+1 DEAT
+2 DATE 21 JUL 1883
+2 PLAC Dąbrówka
+1 FAMS @F3@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I12@ INDI
+1 NAME Franciszka /Sobik/
+1 SEX F
+1 BIRT
+2 DATE 12 MAR 1816
+2 PLAC Zalesie
+1 BAPM
+2 DATE 17 MAR 1816
+2 PLAC Strzelce Wielkie
+1 DEAT
+2 DATE 14 MAR 1878
+2 PLAC Dąbrówka
+1 FAMC @F7@
+1 FAMS @F3@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I13@ INDI
+1 NAME Marianna /Biernackia/
+1 SEX F
+1 BIRT
+2 DATE 1844
+1 DEAT
+2 DATE 1868
+1 FAMC @F3@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I14@ INDI
+1 NAME Rozalia /Biernacka/
+1 SEX F
+1 BIRT
+2 DATE 1846
+1 DEAT Y
+1 FAMC @F3@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I15@ INDI
+1 NAME Roch /Biernacki/
+1 SEX M
+1 DEAT
+2 DATE 1858
+1 FAMC @F3@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+1 NOTE Dziecko.
+0 @I16@ INDI
+1 NAME Agnieszka /Biernacka/
+1 SEX F
+1 BIRT
+2 DATE 1853
+1 DEAT Y
+1 FAMC @F3@
+1 FAMS @F8@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I17@ INDI
+1 NAME Józef /Sasek/
+1 SEX M
+1 BIRT
+2 DATE 1825
+2 PLAC Drogoszewo
+1 DEAT
+2 DATE 1882
+2 PLAC Grodnica
+1 FAMC @F9@
+1 FAMS @F4@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I18@ INDI
+1 NAME Agnieszka /Wojtkowiak/
+1 SEX F
+1 BIRT
+2 DATE 1822
+2 PLAC Drogoszewo
+1 DEAT
+2 DATE 1883
+2 PLAC Drogoszewo
+1 FAMC @F10@
+1 FAMS @F4@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I19@ INDI
+1 NAME Andrzej /Sasek/
+1 SEX M
+1 BIRT
+2 DATE 1847
+2 PLAC Drogoszewo
+1 DEAT
+2 DATE 1888
+2 PLAC Michałowo
+1 FAMC @F4@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I20@ INDI
+1 NAME Józefa /Sasek/
+1 SEX F
+1 BIRT
+2 DATE 14 FEB 1850
+2 PLAC Drogoszewo
+1 DEAT Y
+1 FAMC @F4@
+1 FAMS @F11@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I21@ INDI
+1 NAME Jan /Sasek/
+1 SEX M
+1 BIRT
+2 DATE 1856
+2 PLAC Drogoszewo
+1 DEAT
+2 DATE 1864
+1 FAMC @F4@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I22@ INDI
+1 NAME Bartłomiej /Sasek/
+1 SEX M
+1 BIRT
+2 DATE 1858
+2 PLAC Drogoszewo
+1 DEAT Y
+1 FAMC @F4@
+1 FAMS @F12@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I23@ INDI
+1 NAME Katarzyna /Sasek/
+1 SEX F
+1 BIRT
+2 DATE 1861
+2 PLAC Drogoszewo
+1 DEAT Y
+1 FAMC @F4@
+1 FAMS @F13@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I24@ INDI
+1 NAME Walenty /Sasek/
+1 SEX M
+1 BIRT
+2 DATE 1864
+2 PLAC Drogoszewo
+1 DEAT Y
+1 FAMC @F4@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I25@ INDI
+1 NAME Martwa Córka /Sasek/
+1 SEX F
+1 BIRT
+2 DATE 1866
+2 PLAC Drogoszewo
+1 DEAT
+2 DATE 1866
+2 PLAC Drogoszewo
+1 FAMC @F4@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I26@ INDI
+1 NAME Franciszek /Sobik/
+1 SEX M
+1 BIRT
+2 DATE 1774
+1 DEAT
+2 DATE 1820
+2 PLAC Dąbrówka
+1 FAMS @F7@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I27@ INDI
+1 NAME Marianna /Wasik/
+1 SEX F
+1 BIRT
+2 DATE 1777
+1 DEAT
+2 DATE 1847
+2 PLAC Zalesie
+1 FAMS @F7@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I28@ INDI
+1 NAME Antonina /Sobik/
+1 SEX F
+1 BIRT
+2 DATE 1813
+2 PLAC Zalesie
+1 DEAT Y
+1 FAMC @F7@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I29@ INDI
+1 NAME Marianna /Sobik/
+1 SEX F
+1 BIRT
+2 DATE 1819
+2 PLAC Drogoszewo
+1 DEAT
+2 DATE 1845
+2 PLAC Zalesie
+1 FAMC @F7@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I30@ INDI
+1 NAME Jakub /Sobik/
+1 SEX M
+1 BIRT
+2 DATE 1821
+2 PLAC Zalesie
+1 DEAT
+2 DATE 1833
+2 PLAC Zalesie
+1 FAMC @F7@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I31@ INDI
+1 NAME Andrzej /Sasek/
+1 SEX M
+1 BIRT
+2 DATE 1791
+2 PLAC Zalesie
+1 DEAT
+2 DATE 1841
+2 PLAC Drogoszewo
+1 OCCU Chałupnik
+1 FAMC @F14@
+1 FAMS @F9@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I32@ INDI
+1 NAME Franciszka /Płonka/
+1 SEX F
+1 BIRT
+2 DATE 1785
+2 PLAC Drogoszewo
+1 DEAT
+2 DATE 1862
+2 PLAC Drogoszewo
+1 FAMC @F15@
+1 FAMS @F9@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I33@ INDI
+1 NAME Jan /Sasek/
+1 SEX M
+1 BIRT
+2 DATE 1818
+2 PLAC Drogoszewo
+1 DEAT
+2 DATE 1867
+2 PLAC Drogoszewo
+1 FAMC @F9@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I34@ INDI
+1 NAME Kasper /Sasek/
+1 SEX M
+1 BIRT
+2 DATE 1821
+2 PLAC Drogoszewo
+1 DEAT
+2 DATE 1825
+2 PLAC Drogoszewo
+1 FAMC @F9@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I35@ INDI
+1 NAME Wojciech /Sasek/
+1 SEX M
+1 BIRT
+2 DATE 1828
+2 PLAC Drogoszewo
+1 DEAT
+2 DATE 1854
+2 PLAC Lipie
+1 FAMC @F9@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I36@ INDI
+1 NAME Melchior /Sasek/
+1 SEX M
+1 BIRT
+2 DATE 1833
+2 PLAC Drogoszewo
+1 DEAT
+2 DATE 1834
+2 PLAC Drogoszewo
+1 FAMC @F9@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I37@ INDI
+1 NAME Kasper /Sasek/
+1 SEX M
+1 BIRT
+2 DATE 1833
+2 PLAC Drogoszewo
+1 DEAT
+2 DATE ABT 1873
+2 PLAC Godurowo
+1 FAMC @F9@
+1 FAMS @F16@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I38@ INDI
+1 NAME Adam /Wojtkowiak/
+1 SEX M
+1 BIRT
+2 DATE 17 OCT 1797
+2 PLAC Drogoszewo
+1 BAPM
+2 DATE 15 DEC 1797
+2 PLAC Strzelce Wielkie
+1 DEAT
+2 DATE 09 MAR 1840
+2 PLAC Drogoszewo
+1 FAMC @F17@
+1 FAMS @F10@
+1 FAMS @F18@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I39@ INDI
+1 NAME Zofia /Marciniak/
+1 SEX F
+1 BIRT
+2 DATE 1792
+2 PLAC Godurowo
+1 DEAT
+2 DATE 1832
+2 PLAC Drogoszewo
+1 FAMC @F19@
+1 FAMS @F10@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I40@ INDI
+1 NAME Katarzyna /Wojtkowiak/
+1 SEX F
+1 BIRT
+2 DATE 1820
+2 PLAC Drogoszewo
+1 DEAT
+2 DATE 1880
+2 PLAC Drogoszewo
+1 FAMC @F10@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I41@ INDI
+1 NAME Walenty /Wojtkowiak/
+1 SEX M
+1 BIRT
+2 DATE 1825
+2 PLAC Drogoszewo
+1 DEAT
+2 DATE 1848
+2 PLAC Miłosław
+1 FAMC @F10@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I42@ INDI
+1 NAME Wojciech /Wojtkowiak/
+1 SEX M
+1 BIRT
+2 DATE 1828
+2 PLAC Drogoszewo
+1 DEAT
+2 DATE 1832
+2 PLAC Drogoszewo
+1 FAMC @F10@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I43@ INDI
+1 NAME Jan /Wojtkowiak/
+1 SEX M
+1 BIRT
+2 DATE 1831
+2 PLAC Drogoszewo
+1 DEAT
+2 DATE 1831
+2 PLAC Drogoszewo
+1 FAMC @F10@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I44@ INDI
+1 NAME Franciszka /Bednarek/
+2 SURN Bednarz
+1 SEX F
+1 BIRT
+2 DATE ABT 1808
+1 DEAT
+2 DATE 1876
+1 FAMS @F18@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I45@ INDI
+1 NAME Nepomucena /Wojtkowiak/
+1 SEX F
+1 BIRT
+2 DATE 03 MAY 1834
+2 PLAC Drogoszewo
+1 DEAT Y
+1 FAMC @F18@
+1 FAMS @F20@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I46@ INDI
+1 NAME Kazimierz /Wojtkowiak/
+1 SEX M
+1 BIRT
+2 DATE 20 JAN 1836
+2 PLAC Drogoszewo
+1 BAPM
+2 DATE 24 JAN 1836
+2 PLAC Strzelce Wielkie
+1 DEAT
+2 DATE 26 JUN 1911
+2 PLAC Zalesie
+1 BURI
+2 DATE 30 JUN 1911
+2 PLAC Strzelce Wielkie
+1 FAMC @F18@
+1 FAMS @F21@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I47@ INDI
+1 NAME Marianna /Wojtkowiak/
+1 SEX F
+1 BIRT
+2 DATE 1838
+2 PLAC Drogoszewo
+1 DEAT
+2 DATE 1838
+2 PLAC Drogoszewo
+1 FAMC @F18@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+1 NOTE Marianna I
+0 @I48@ INDI
+1 NAME Marianna /Wojtkowiak/
+1 SEX F
+1 BIRT
+2 DATE 1839
+2 PLAC Drogoszewo
+1 DEAT Y
+1 FAMC @F18@
+1 FAMS @F22@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+1 NOTE Marianna II
+0 @I49@ INDI
+1 NAME Łukasz /Sasek/
+1 SEX M
+1 DEAT
+2 DATE 1828
+1 FAMS @F14@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I50@ INDI
+1 NAME Helena /?/
+1 SEX F
+1 DEAT Y
+1 FAMS @F14@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I51@ INDI
+1 NAME Brygida /Sasek/
+1 SEX F
+1 BIRT
+2 DATE 1797
+2 PLAC Wygoda
+1 DEAT
+2 DATE 1827
+2 PLAC Zalesie
+1 FAMC @F14@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I52@ INDI
+1 NAME Jan /Sasek/
+1 SEX M
+1 BIRT
+2 DATE 1800
+2 PLAC Zalesie
+1 DEAT
+2 DATE 1853
+2 PLAC Zalesie
+1 FAMC @F14@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I53@ INDI
+1 NAME Salomea /Sasek/
+1 SEX F
+1 DEAT Y
+1 FAMC @F14@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I54@ INDI
+1 NAME Bartłomej /Płonka/
+1 SEX M
+1 BIRT
+2 DATE 1744
+2 PLAC Godurowo
+1 DEAT
+2 DATE 1824
+2 PLAC Godurowo
+1 FAMS @F15@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I55@ INDI
+1 NAME Gertuda /?/
+1 SEX F
+1 DEAT
+2 DATE 1828
+2 PLAC Drogoszewo
+1 FAMS @F15@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I56@ INDI
+1 NAME Andrzej /Płonka/
+1 SEX M
+1 BIRT
+2 DATE 1798
+2 PLAC Drogoszewo
+1 DEAT
+2 DATE 1809
+2 PLAC Drogoszewo
+1 FAMC @F15@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I57@ INDI
+1 NAME Scholastyka /Płonka/
+1 SEX F
+1 BIRT
+2 DATE 1801
+2 PLAC Drogoszewo
+1 DEAT Y
+1 FAMC @F15@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I58@ INDI
+1 NAME Elżbieta /Płonka/
+1 SEX F
+1 BIRT
+2 DATE 1803
+2 PLAC Drogoszewo
+1 DEAT
+2 DATE 1803
+2 PLAC Drogoszewo
+1 FAMC @F15@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I59@ INDI
+1 NAME Marianna /Płonka/
+1 SEX F
+1 BIRT
+2 DATE 1804
+2 PLAC Drogoszewo
+1 DEAT Y
+1 FAMC @F15@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I60@ INDI
+1 NAME Anna /Kamińska/
+1 SEX F
+1 DEAT Y
+1 FAMS @F5@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I61@ INDI
+1 NAME Stanisława /N./
+1 SEX F
+1 BIRT
+2 DATE 1889
+1 DEAT
+2 DATE 1973
+1 FAMS @F6@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I62@ INDI
+1 NAME Jan /Schlecht/
+1 SEX M
+1 DEAT
+2 DATE 1886
+1 FAMS @F8@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I63@ INDI
+1 NAME Franciszka /Schlecht/
+1 SEX F
+1 BIRT
+2 DATE 1879
+1 DEAT Y
+1 FAMC @F8@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I64@ INDI
+1 NAME Maria /Schlecht/
+1 SEX F
+1 BIRT
+2 DATE 1881
+1 DEAT
+2 DATE 1881
+1 FAMC @F8@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+1 NOTE 3 dni.
+0 @I65@ INDI
+1 NAME Jadwiga /Schlecht/
+1 SEX F
+1 BIRT
+2 DATE 1882
+1 DEAT Y
+1 FAMC @F8@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I66@ INDI
+1 NAME Mateusz /Wojtkowiak/
+1 SEX M
+1 BIRT
+2 DATE 1761
+2 PLAC Godurowo
+1 DEAT
+2 DATE 1831
+2 PLAC Ługi
+1 FAMC @F23@
+1 FAMS @F17@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I67@ INDI
+1 NAME Rozalia /?/
+1 SEX F
+1 BIRT
+2 DATE 1762
+1 DEAT
+2 DATE 1824
+1 FAMS @F17@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I68@ INDI
+1 NAME Brygitta /Wojtkowiak/
+1 SEX F
+1 BIRT
+2 DATE 1796
+2 PLAC Drogoszewo
+1 DEAT
+2 DATE 1851
+2 PLAC Drogoszewo
+1 FAMC @F17@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I69@ INDI
+1 NAME Wincenty /Wojtkowiak/
+1 SEX M
+1 BIRT
+2 DATE 1800
+2 PLAC Drogoszewo
+1 DEAT Y
+1 FAMC @F17@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I70@ INDI
+1 NAME Kazimierz /Wojtkowiak/
+1 SEX M
+1 BIRT
+2 DATE 1803
+2 PLAC Drogoszewo
+1 DEAT Y
+1 FAMC @F17@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I71@ INDI
+1 NAME Nepomucena /Wojtkowiak/
+1 SEX F
+1 BIRT
+2 DATE 1805
+2 PLAC Drogoszewo
+1 DEAT Y
+1 FAMC @F17@
+1 FAMS @F24@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I72@ INDI
+1 NAME Jakub /Wojtkowiak/
+1 SEX M
+1 BIRT
+2 DATE ABT 1807
+2 PLAC Drogoszewo
+1 DEAT Y
+1 FAMC @F17@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I73@ INDI
+1 NAME Jan /Marciniak/
+1 SEX M
+1 BIRT
+2 DATE ABT 1770
+1 DEAT
+2 DATE 1858
+1 FAMC @F25@
+1 FAMS @F19@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I74@ INDI
+1 NAME Magdalena /Płonka/
+1 SEX F
+1 BIRT
+2 DATE 1772
+1 DEAT
+2 DATE 1850
+1 FAMS @F19@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I75@ INDI
+1 NAME Marianna /Marciniak/
+1 SEX F
+1 BIRT
+2 DATE 1797
+2 PLAC Godurowo
+1 DEAT
+2 DATE 1797
+2 PLAC Godurowo
+1 FAMC @F19@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I76@ INDI
+1 NAME Agnieszka /Marciniak/
+1 SEX F
+1 BIRT
+2 DATE 1799
+2 PLAC Godurowo
+1 DEAT
+2 DATE 1828
+2 PLAC Godurowo
+1 FAMC @F19@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I77@ INDI
+1 NAME Wawrzyniec /Marciniak/
+1 SEX M
+1 BIRT
+2 DATE 1801
+2 PLAC Godurowo
+1 DEAT
+2 DATE 1854
+2 PLAC Michałowo
+1 FAMC @F19@
+1 FAMS @F26@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I78@ INDI
+1 NAME Józefa /Marciniak/
+1 SEX F
+1 BIRT
+2 DATE ABT 1802
+2 PLAC Godurowo
+1 DEAT Y
+1 FAMC @F19@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+1 NOTE Data ur. niepewna: 1801 lub 1804
+0 @I79@ INDI
+1 NAME Piotr /Marciniak/
+1 SEX M
+1 BIRT
+2 DATE 1806
+2 PLAC Godurowo
+1 DEAT
+2 DATE 1806
+2 PLAC Godurowo
+1 FAMC @F19@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I80@ INDI
+1 NAME Marcjanna /Marciniak/
+1 SEX F
+1 BIRT
+2 DATE 1808
+2 PLAC Godurowo
+1 DEAT Y
+1 FAMC @F19@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I81@ INDI
+1 NAME Franciszka /Marciniak/
+1 SEX F
+1 BIRT
+2 DATE 1810
+2 PLAC Godurowo
+1 DEAT
+2 DATE 1892
+2 PLAC Zalesie
+1 FAMC @F19@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I82@ INDI
+1 NAME Katarzyna /Marciniak/
+1 SEX F
+1 BIRT
+2 DATE 1810
+2 PLAC Godurowo
+1 DEAT
+2 DATE 1890
+2 PLAC Drogoszewo
+1 FAMC @F19@
+1 FAMS @F27@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I83@ INDI
+1 NAME Mateusz /Marciniak/
+1 SEX M
+1 BIRT
+2 DATE 1813
+2 PLAC Godurowo
+1 DEAT
+2 DATE 1813
+2 PLAC Godurowo
+1 FAMC @F19@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I84@ INDI
+1 NAME Maciej /Marciniak/
+1 SEX M
+1 BIRT
+2 DATE 1815
+2 PLAC Godurowo
+1 DEAT
+2 DATE 1817
+2 PLAC Godurowo
+1 FAMC @F19@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I85@ INDI
+1 NAME Wojciech /Wojtkowiak/
+1 SEX M
+1 BIRT
+2 DATE 1729
+1 DEAT Y
+1 FAMC @F28@
+1 FAMS @F23@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I86@ INDI
+1 NAME Katarzyna /?/
+1 SEX F
+1 DEAT Y
+1 FAMS @F23@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I87@ INDI
+1 NAME Stefan /Wojtkowiak/
+1 SEX M
+1 BIRT
+2 DATE 1697
+1 DEAT Y
+1 FAMS @F28@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I88@ INDI
+1 NAME Zofia /?/
+1 SEX F
+1 BIRT
+2 DATE 1695
+1 DEAT Y
+1 FAMS @F28@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I89@ INDI
+1 NAME Marcin /Marciniak/
+1 SEX M
+1 BIRT
+2 DATE ABT 1721
+1 DEAT
+2 DATE 1780
+1 FAMC @F29@
+1 FAMS @F30@
+1 FAMS @F25@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I90@ INDI
+1 NAME Marianna /?/
+1 SEX F
+1 DEAT Y
+1 FAMS @F30@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I91@ INDI
+1 NAME Jadwiga /Marcinka/
+1 SEX F
+1 BIRT
+2 DATE 1749
+2 PLAC Godurowo
+1 DEAT
+2 DATE 1813
+2 PLAC Godurowo
+1 FAMC @F30@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I92@ INDI
+1 NAME Marianna /Marciniak/
+1 SEX F
+1 BIRT
+2 DATE 1752
+2 PLAC Godurowo
+1 DEAT Y
+1 FAMC @F30@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I93@ INDI
+1 NAME Zofia /Marciniak/
+1 SEX F
+1 BIRT
+2 DATE 1754
+2 PLAC Godurowo
+1 DEAT Y
+1 FAMC @F30@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I94@ INDI
+1 NAME Barbara /?/
+1 SEX F
+1 DEAT Y
+1 FAMS @F25@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I95@ INDI
+1 NAME Katarzyna /Marciniak/
+1 SEX F
+1 BIRT
+2 DATE 1757
+2 PLAC Godurowo
+1 DEAT Y
+1 FAMC @F25@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I96@ INDI
+1 NAME Agata /Marciniak/
+1 SEX F
+1 BIRT
+2 DATE 1759
+2 PLAC Godurowo
+1 DEAT Y
+1 FAMC @F25@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I97@ INDI
+1 NAME Marianna /Marciniak/
+1 SEX F
+1 BIRT
+2 DATE 1764
+2 PLAC Godurowo
+1 DEAT
+2 DATE 1771
+2 PLAC Godurowo
+1 FAMC @F25@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I98@ INDI
+1 NAME Elżbieta /Marciniak/
+1 SEX F
+1 BIRT
+2 DATE 1766
+2 PLAC Godurowo
+1 DEAT Y
+1 FAMC @F25@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I99@ INDI
+1 NAME Filip /Marciniak/
+1 SEX M
+1 BIRT
+2 DATE 1769
+2 PLAC Godurowo
+1 DEAT
+2 DATE 1813
+2 PLAC Godurowo
+1 FAMC @F25@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I100@ INDI
+1 NAME Marcin /Marciniak/
+1 SEX M
+1 BIRT
+2 DATE 1774
+2 PLAC Godurowo
+1 DEAT Y
+1 FAMC @F25@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I101@ INDI
+1 NAME Scholastyka /Marciniak/
+1 SEX F
+1 BIRT
+2 DATE 1780
+2 PLAC Godurowo
+1 DEAT
+2 DATE 1851
+2 PLAC Michałowo
+1 FAMC @F25@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I102@ INDI
+1 NAME Bartłomiej /Marciniak/
+1 SEX M
+1 BIRT
+2 DATE 1696
+1 DEAT Y
+1 FAMS @F29@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I103@ INDI
+1 NAME Łucja /?/
+1 SEX F
+1 DEAT Y
+1 FAMS @F29@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I104@ INDI
+1 NAME Klemens /Jendrkowiak/
+1 SEX M
+1 BIRT
+2 DATE 12 NOV 1858
+2 PLAC Siemowo
+1 DEAT Y
+1 FAMS @F11@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I105@ INDI
+1 NAME Michalina /Jendrkowiak/
+1 SEX F
+1 BIRT
+2 DATE 1884
+1 DEAT Y
+1 FAMC @F11@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I106@ INDI
+1 NAME Agnieszka /Jendrkowiak/
+1 SEX F
+1 BIRT
+2 DATE 1887
+1 DEAT Y
+1 FAMC @F11@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I107@ INDI
+1 NAME Marcin /Jendrkowiak/
+1 SEX M
+1 BIRT
+2 DATE 1888
+1 DEAT
+2 DATE 1889
+1 FAMC @F11@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+1 NOTE 9 mc.
+0 @I108@ INDI
+1 NAME Antoni /Stachowski/
+1 SEX M
+1 BIRT
+2 DATE 1856
+1 DEAT Y
+1 FAMS @F13@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I109@ INDI
+1 NAME Wiktoria /Michalska/
+1 SEX F
+1 BIRT
+2 DATE 1856
+1 DEAT Y
+1 FAMS @F12@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I110@ INDI
+1 NAME Michalina /Sasek/
+1 SEX F
+1 BIRT
+2 DATE 1880
+1 DEAT Y
+1 FAMC @F12@
+1 FAMS @F31@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I111@ INDI
+1 NAME Jan /Sasek/
+1 SEX M
+1 BIRT
+2 DATE 1884
+2 PLAC Gostyń
+1 DEAT Y
+1 FAMC @F12@
+1 FAMS @F32@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I112@ INDI
+1 NAME Stanisława /Sasek/
+1 SEX F
+1 BIRT
+2 DATE 1886
+1 DEAT Y
+1 FAMC @F12@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I113@ INDI
+1 NAME Stanisław /Sasek/
+1 SEX M
+1 BIRT
+2 DATE 1899
+1 DEAT Y
+1 FAMC @F12@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I114@ INDI
+1 NAME Józefa /Nowak/
+1 SEX F
+1 DEAT Y
+1 FAMS @F32@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I115@ INDI
+1 NAME Jan /Kaluzny/
+1 SEX M
+1 DEAT Y
+1 FAMS @F31@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I116@ INDI
+1 NAME Marianna /Murczak/
+1 SEX F
+1 DEAT Y
+1 FAMS @F16@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I117@ INDI
+1 NAME Elżbieta /Sasek/
+1 SEX F
+1 BIRT
+2 DATE 14 NOV 1855
+1 DEAT Y
+1 FAMC @F16@
+1 FAMS @F33@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I118@ INDI
+1 NAME Ignacy /Sasek/
+1 SEX M
+1 BIRT
+2 DATE 10 JUL 1863
+1 DEAT Y
+1 FAMC @F16@
+1 FAMS @F34@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+1 NOTE Vel Casek
+0 @I119@ INDI
+1 NAME Katarzyna /Hyzyk/
+2 SURN Hyżyk
+1 SEX F
+1 BIRT
+2 DATE 13 APR 1837
+2 PLAC Zalesie
+1 BAPM
+2 DATE 16 APR 1837
+2 PLAC Strzelce Wielkie
+1 DEAT
+2 DATE ABT 1928
+1 FAMS @F21@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I120@ INDI
+1 NAME Katarzyna /Wojtkowiak/
+1 SEX F
+1 BIRT
+2 DATE ABT 1866
+1 DEAT Y
+1 FAMC @F21@
+1 FAMS @F35@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I121@ INDI
+1 NAME Maria /Wojtkowiak/
+1 SEX F
+1 BIRT
+2 DATE ABT 1872
+1 DEAT Y
+1 FAMC @F21@
+1 FAMS @F36@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I122@ INDI
+1 NAME Ignacy /Wojtkowiak/
+1 SEX M
+1 DEAT
+2 DATE 1872
+1 FAMC @F21@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I123@ INDI
+1 NAME Mikołaj /Wojtkowiak/
+1 SEX M
+1 DEAT
+2 DATE 1875
+1 FAMC @F21@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+1 NOTE Zm. mając 6 lat
+0 @I124@ INDI
+1 NAME Antonina /Wojtkowiak/
+1 SEX F
+1 BIRT
+2 DATE 26 MAY 1862
+2 PLAC Zalesie
+1 DEAT Y
+1 FAMC @F21@
+1 FAMS @F37@
+1 FAMS @F38@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I125@ INDI
+1 NAME Jakub /Wojtkowiak/
+1 SEX M
+1 BIRT
+2 DATE 22 JUL 1864
+2 PLAC Zalesie
+1 BAPM
+2 DATE 24 JUL 1864
+2 PLAC Strzelce Wielkie
+1 DEAT
+2 DATE 16 JAN 1955
+2 PLAC Chwałkowo Kościelne
+1 FAMC @F21@
+1 FAMS @F39@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I126@ INDI
+1 NAME Walentyn /Wojtkowiak/
+1 SEX M
+1 BIRT
+2 DATE 1876
+1 DEAT Y
+1 FAMC @F21@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I127@ INDI
+1 NAME Stanisław /Wojtkowiak/
+1 SEX M
+1 BIRT
+2 DATE 1879
+1 DEAT
+2 DATE 1894
+1 FAMC @F21@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+1 NOTE Zm. mając 15 lat
+0 @I128@ INDI
+1 NAME Andrzej /Pachurka/
+1 SEX M
+1 DEAT Y
+1 FAMS @F24@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I129@ INDI
+1 NAME Katarzyna /Pachurka/
+1 SEX F
+1 BIRT
+2 DATE 1821
+1 DEAT
+2 DATE 1825
+1 FAMC @F24@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I130@ INDI
+1 NAME Marcin /Pachurka/
+1 SEX M
+1 BIRT
+2 DATE 1823
+1 DEAT Y
+1 FAMC @F24@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I131@ INDI
+1 NAME Marianna /Pachurka/
+1 SEX F
+1 BIRT
+2 DATE 1825
+1 DEAT Y
+1 FAMC @F24@
+1 FAMS @F40@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I132@ INDI
+1 NAME Jadwiga /Figas/
+1 SEX F
+1 DEAT Y
+1 FAMS @F26@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I133@ INDI
+1 NAME Jan /Marciniak/
+1 SEX M
+1 BIRT
+2 DATE 20 MAY 1835
+1 DEAT
+2 DATE 1901
+1 FAMC @F26@
+1 FAMS @F41@
+1 FAMS @F42@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I134@ INDI
+1 NAME Ewa /Marciniak/
+1 SEX F
+1 DEAT Y
+1 FAMC @F26@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I135@ INDI
+1 NAME Marcin /Marciniak/
+1 SEX M
+1 BIRT
+2 DATE ABT 1843
+1 DEAT Y
+1 FAMC @F26@
+1 FAMS @F43@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I136@ INDI
+1 NAME Wawrzyn /Dratwiak/
+1 SEX M
+1 BIRT
+2 DATE ABT 1809
+1 DEAT
+2 DATE 1879
+1 FAMS @F27@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I137@ INDI
+1 NAME Nepomucena /Dratwiak/
+1 SEX F
+1 BIRT
+2 DATE 1833
+1 DEAT
+2 DATE 1917
+1 FAMC @F27@
+1 FAMS @F44@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I138@ INDI
+1 NAME Józefa /Dratwiak/
+1 SEX F
+1 BIRT
+2 DATE 1835
+1 DEAT
+2 DATE 1835
+1 FAMC @F27@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I139@ INDI
+1 NAME Zofia /Dratwiak/
+1 SEX F
+1 BIRT
+2 DATE 1836
+1 DEAT
+2 DATE 13 DEC 1863
+2 PLAC Michałowo
+1 FAMC @F27@
+1 FAMS @F45@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I140@ INDI
+1 NAME Jan /Dratwiak/
+1 SEX M
+1 BIRT
+2 DATE 1838
+2 PLAC Godurowo
+1 DEAT
+2 DATE 1917
+2 PLAC Drogoszewo
+1 FAMC @F27@
+1 FAMS @F46@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I141@ INDI
+1 NAME Józef /Dratwiak/
+1 SEX M
+1 BIRT
+2 DATE 1842
+1 DEAT
+2 DATE 1842
+1 FAMC @F27@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I142@ INDI
+1 NAME Michał /Dratwiak/
+1 SEX M
+1 BIRT
+2 DATE 1844
+1 DEAT
+2 DATE 1845
+1 FAMC @F27@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I143@ INDI
+1 NAME Franciszek /Dratwiak/
+1 SEX M
+1 BIRT
+2 DATE 1849
+1 DEAT
+2 DATE 1851
+1 FAMC @F27@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I144@ INDI
+1 NAME Katarzyna /Bruder/
+1 SEX F
+1 BIRT
+2 DATE 20 MAR 1867
+2 PLAC Paradów
+1 DEAT Y
+1 FAMS @F34@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I145@ INDI
+1 NAME Rozalia /Casek/
+1 SEX F
+1 BIRT
+2 DATE 1887
+2 PLAC Kobylin
+1 DEAT
+2 DATE 1917
+2 PLAC USC Wyganow
+1 FAMC @F34@
+1 FAMS @F47@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I146@ INDI
+1 NAME Michalina /Casek/
+1 SEX F
+1 BIRT
+2 DATE 1888
+2 PLAC Kobylin
+1 DEAT
+2 DATE 1888
+2 PLAC Kobylin
+1 FAMC @F34@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I147@ INDI
+1 NAME Piotr /Casek/
+1 SEX M
+1 BIRT
+2 DATE 1889
+1 DEAT
+2 DATE 1966
+1 FAMC @F34@
+1 FAMS @F48@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I148@ INDI
+1 NAME Maria /Casek/
+1 SEX F
+1 BIRT
+2 DATE 1895
+1 DEAT
+2 DATE 1935
+2 PLAC USC Krotoszyn
+1 FAMC @F34@
+1 FAMS @F49@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I149@ INDI
+1 NAME Agnieszka /Casek/
+1 SEX F
+1 BIRT
+2 DATE 1899
+1 DEAT
+2 DATE 1919
+2 PLAC Par. Wyganow
+1 FAMC @F34@
+1 FAMS @F50@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I150@ INDI
+1 NAME Filip /Dopierała/
+1 SEX M
+1 BIRT
+2 DATE 08 MAY 1849
+1 DEAT Y
+1 FAMS @F33@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I151@ INDI
+1 NAME Antonina /Dopierała/
+1 SEX F
+1 BIRT
+2 DATE 1876
+1 DEAT Y
+1 FAMC @F33@
+1 FAMS @F51@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I152@ INDI
+1 NAME Katarzyna /Dopierała/
+1 SEX F
+1 BIRT
+2 DATE 1877
+2 PLAC Lipie
+1 DEAT
+2 DATE 1877
+2 PLAC Lipie
+1 FAMC @F33@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+1 NOTE Katarzyna I
+0 @I153@ INDI
+1 NAME Tomasz /Dopierała/
+1 SEX M
+1 BIRT
+2 DATE 1878
+1 DEAT
+2 DATE 1916
+2 PLAC Beaumont
+1 FAMC @F33@
+1 FAMS @F52@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I154@ INDI
+1 NAME Stanisław /Dopierała/
+1 SEX M
+1 BIRT
+2 DATE 22 APR 1881
+1 DEAT Y
+1 FAMC @F33@
+1 FAMS @F53@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I155@ INDI
+1 NAME Franciszek /Dopierała/
+1 SEX M
+1 BIRT
+2 DATE 1883
+1 DEAT
+2 DATE 1884
+1 FAMC @F33@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I156@ INDI
+1 NAME Wojciech /Dopierała/
+1 SEX M
+1 BIRT
+2 DATE 1885
+1 DEAT
+2 DATE 1886
+1 FAMC @F33@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I157@ INDI
+1 NAME Marianna /Dopierała/
+1 SEX F
+1 BIRT
+2 DATE 1887
+1 DEAT
+2 DATE 1935
+1 FAMC @F33@
+1 FAMS @F54@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I158@ INDI
+1 NAME Katarzyna /Dopierała/
+1 SEX F
+1 BIRT
+2 DATE 1888
+1 DEAT
+2 DATE 1974
+1 FAMC @F33@
+1 FAMS @F55@
+1 FAMS @F56@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+1 NOTE Katarzyna II
+0 @I159@ INDI
+1 NAME Józefa /Dopierała/
+1 SEX F
+1 BIRT
+2 DATE 1891
+1 DEAT
+2 DATE 1891
+1 FAMC @F33@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I160@ INDI
+1 NAME Zofia /Dopierała/
+1 SEX F
+1 BIRT
+2 DATE 1892
+1 DEAT Y
+1 FAMC @F33@
+1 FAMS @F57@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I161@ INDI
+1 NAME Agnieszka /Dopierała/
+1 SEX F
+1 BIRT
+2 DATE 1894
+1 DEAT Y
+1 FAMC @F33@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+1 NOTE Zm. Wałbrzych
+0 @I162@ INDI
+1 NAME Antoni /Dopierała/
+1 SEX M
+1 BIRT
+2 DATE 1895
+1 DEAT
+2 DATE 1895
+1 FAMC @F33@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I163@ INDI
+1 NAME Marcin /Dopierała/
+1 SEX M
+1 BIRT
+2 DATE 1898
+1 DEAT
+2 DATE 1898
+1 FAMC @F33@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I164@ INDI
+1 NAME Józef /Szymanowski/
+1 SEX M
+1 DEAT Y
+1 FAMS @F51@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I165@ INDI
+1 NAME Jadwiga /Rogalka/
+1 SEX F
+1 DEAT Y
+1 FAMS @F52@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I166@ INDI
+1 NAME Antonina /Nawrocka/
+1 SEX F
+1 DEAT Y
+1 FAMS @F53@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I167@ INDI
+1 NAME Marcin /Komorniczak/
+1 SEX M
+1 DEAT Y
+1 FAMS @F54@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I168@ INDI
+1 NAME Ignacy /Frydryszak/
+1 SEX M
+1 DEAT Y
+1 FAMS @F55@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I169@ INDI
+1 NAME Jan /Frydryszak/
+1 SEX M
+1 DEAT Y
+1 FAMS @F56@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I170@ INDI
+1 NAME N. /Kaźmierczak/
+1 SEX M
+1 DEAT Y
+1 FAMS @F57@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I171@ INDI
+1 NAME Antoni /Szymczak/
+1 SEX M
+1 DEAT
+2 DATE 1900
+1 FAMS @F35@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I172@ INDI
+1 NAME Tomasz /Szymczak/
+1 SEX M
+1 BIRT
+2 DATE 1889
+1 DEAT Y
+1 FAMC @F35@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I173@ INDI
+1 NAME Antonia /Szymczak/
+1 SEX F
+1 BIRT
+2 DATE 1890
+1 DEAT Y
+1 FAMC @F35@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I174@ INDI
+1 NAME Agnieszka Ewa /Szymczak/
+1 SEX F
+1 BIRT
+2 DATE 1893
+1 DEAT Y
+1 FAMC @F35@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I175@ INDI
+1 NAME Stanisław /Szymczak/
+1 SEX M
+1 BIRT
+2 DATE 1895
+1 DEAT Y
+1 FAMC @F35@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I176@ INDI
+1 NAME Katarzyna /Szymczak/
+1 SEX F
+1 BIRT
+2 DATE 1897
+1 DEAT Y
+1 FAMC @F35@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I177@ INDI
+1 NAME Magdalena /Szymczak/
+1 SEX F
+1 BIRT
+2 DATE 1899
+1 DEAT
+2 DATE 1899
+1 FAMC @F35@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+1 NOTE Zm. po 2 tyg.
+0 @I178@ INDI
+1 NAME Wojciech /Szymanek/
+1 SEX M
+1 BIRT
+2 DATE 1900
+1 DEAT Y
+1 FAMC @F35@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I179@ INDI
+1 NAME Józef /Gorynia/
+1 SEX M
+1 DEAT Y
+1 FAMS @F36@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I180@ INDI
+1 NAME Jadwiga /Gorynia/
+1 SEX F
+1 BIRT
+2 DATE 1895
+1 DEAT
+2 DATE 1895
+1 FAMC @F36@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+1 NOTE Zm. po 2 tyg.
+0 @I181@ INDI
+1 NAME Stanisław /Gorynia/
+1 SEX M
+1 BIRT
+2 DATE 1896
+1 DEAT Y
+1 FAMC @F36@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I182@ INDI
+1 NAME Anastazja /Gorynia/
+1 SEX F
+1 BIRT
+2 DATE 1898
+1 DEAT
+2 DATE 1898
+1 FAMC @F36@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+1 NOTE Anastazja I, zm. po 2 mc.
+0 @I183@ INDI
+1 NAME Anastazja /Gorynia/
+1 SEX F
+1 BIRT
+2 DATE 1899
+1 DEAT Y
+1 FAMC @F36@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+1 NOTE Anastazja II
+0 @I184@ INDI
+1 NAME Bronisława /Gorynia/
+1 SEX F
+1 BIRT
+2 DATE 1900
+1 DEAT
+2 DATE 1900
+1 FAMC @F36@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+1 NOTE Zm. po 3 dniach
+0 @I185@ INDI
+1 NAME Anna /Gorynia/
+1 SEX F
+1 BIRT
+2 DATE 1901
+1 DEAT Y
+1 FAMC @F36@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I186@ INDI
+1 NAME Stanisława /Gorynia/
+1 SEX F
+1 BIRT
+2 DATE 1903
+1 DEAT Y
+1 FAMC @F36@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I187@ INDI
+1 NAME Helena /Gorynia/
+1 SEX F
+1 BIRT
+2 DATE 1904
+1 DEAT Y
+1 FAMC @F36@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I188@ INDI
+1 NAME Marcel /Gorynia/
+1 SEX M
+1 BIRT
+2 DATE 1908
+1 DEAT Y
+1 FAMC @F36@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I189@ INDI
+1 NAME Edward /Gorynia/
+1 SEX M
+1 BIRT
+2 DATE 1911
+1 DEAT Y
+1 FAMC @F36@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I190@ INDI
+1 NAME Stefan /Kaczmarek/
+1 SEX M
+1 DEAT Y
+1 FAMS @F37@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I191@ INDI
+1 NAME Ludwik /Krauze/
+1 SEX M
+1 FAMS @F38@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I192@ INDI
+1 NAME Wladyslaw /Krauze/
+1 SEX M
+1 BIRT
+2 DATE 12 JUN 1899
+1 DEAT
+2 DATE 1981
+1 FAMC @F38@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I193@ INDI
+1 NAME Marcin /Maj/
+1 SEX M
+1 DEAT Y
+1 FAMS @F40@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I194@ INDI
+1 NAME Jan /Maj/
+1 SEX M
+1 BIRT
+2 DATE 1845
+1 DEAT Y
+1 FAMC @F40@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I195@ INDI
+1 NAME Magdalena /Maj/
+1 SEX F
+1 BIRT
+2 DATE 1847
+1 DEAT
+2 DATE 1850
+1 FAMC @F40@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I196@ INDI
+1 NAME Stanisław /Maj/
+1 SEX M
+1 BIRT
+2 DATE 1849
+1 DEAT Y
+1 FAMC @F40@
+1 FAMS @F58@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I197@ INDI
+1 NAME Mateusz /Maj/
+1 SEX M
+1 BIRT
+2 DATE 1852
+1 DEAT Y
+1 FAMC @F40@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I198@ INDI
+1 NAME Marcin /Maj/
+1 SEX M
+1 BIRT
+2 DATE 1853
+1 DEAT Y
+1 FAMC @F40@
+1 FAMS @F59@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I199@ INDI
+1 NAME Ignacy /Maj/
+1 SEX M
+1 BIRT
+2 DATE 1856
+1 DEAT Y
+1 FAMC @F40@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I200@ INDI
+1 NAME Piotr /Maj/
+1 SEX M
+1 BIRT
+2 DATE 1859
+1 DEAT Y
+1 FAMC @F40@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I201@ INDI
+1 NAME Józef /Maj/
+1 SEX M
+1 BIRT
+2 DATE 1859
+1 DEAT
+2 DATE 1917
+1 FAMC @F40@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I202@ INDI
+1 NAME Tomasz /Maj/
+1 SEX M
+1 BIRT
+2 DATE 1864
+1 DEAT Y
+1 FAMC @F40@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I203@ INDI
+1 NAME Antonina /Marcinkowska/
+1 SEX F
+1 DEAT Y
+1 FAMS @F58@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I204@ INDI
+1 NAME Stanisław Kostka /Maj/
+1 SEX M
+1 BIRT
+2 DATE 1888
+1 DEAT Y
+1 FAMC @F58@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I205@ INDI
+1 NAME Antonina /Maj/
+1 SEX F
+1 BIRT
+2 DATE 1891
+1 DEAT Y
+1 FAMC @F58@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I206@ INDI
+1 NAME Stanisława /Maj/
+1 SEX F
+1 BIRT
+2 DATE 1894
+1 DEAT Y
+1 FAMC @F58@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I207@ INDI
+1 NAME Jadwiga /Maj/
+1 SEX F
+1 DEAT
+2 DATE 1897
+1 FAMC @F58@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I208@ INDI
+1 NAME Rozalia /Maj/
+1 SEX F
+1 BIRT
+2 DATE 1901
+1 DEAT Y
+1 FAMC @F58@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I209@ INDI
+1 NAME Marianna /Krawczyk/
+1 SEX F
+1 DEAT Y
+1 FAMS @F59@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I210@ INDI
+1 NAME Józefa /Glapka/
+1 SEX F
+1 DEAT Y
+1 FAMS @F41@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I211@ INDI
+1 NAME Wincenty /Marciniak/
+1 SEX M
+1 DEAT Y
+1 FAMC @F41@
+1 FAMS @F60@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I212@ INDI
+1 NAME Jadwiga /Marciniak/
+1 SEX F
+1 BIRT
+2 DATE ABT 1874
+1 DEAT Y
+1 FAMC @F41@
+1 FAMS @F61@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I213@ INDI
+1 NAME Stanisław /Marciniak/
+1 SEX M
+1 BIRT
+2 DATE 1877
+1 DEAT Y
+1 FAMC @F41@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I214@ INDI
+1 NAME Ludwig /Marciniak/
+1 SEX M
+1 BIRT
+2 DATE 1880
+1 DEAT Y
+1 FAMC @F41@
+1 FAMS @F62@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I215@ INDI
+1 NAME Antonina /Puśledzka/
+1 SEX F
+1 DEAT Y
+1 FAMS @F42@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I216@ INDI
+1 NAME Elżbieta /Marciniak/
+1 SEX F
+1 BIRT
+2 DATE 29 OCT 1881
+1 DEAT
+2 DATE 31 DEC 1964
+2 PLAC Michałowo
+1 FAMC @F42@
+1 FAMS @F63@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I217@ INDI
+1 NAME Jan /Marciniak/
+1 SEX M
+1 BIRT
+2 DATE 1882
+2 PLAC Michałowo
+1 DEAT Y
+1 FAMC @F42@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I218@ INDI
+1 NAME Katarzyna /Marciniak/
+1 SEX F
+1 BIRT
+2 DATE 1883
+2 PLAC Michałowo
+1 DEAT Y
+1 FAMC @F42@
+1 FAMS @F64@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I219@ INDI
+1 NAME Wiktoria /Marciniak/
+1 SEX F
+1 BIRT
+2 DATE 1885
+2 PLAC Michałowo
+1 DEAT
+2 DATE 1886
+2 PLAC Michałowo
+1 FAMC @F42@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I220@ INDI
+1 NAME Tomasz /Marciniak/
+1 SEX M
+1 BIRT
+2 DATE 1886
+2 PLAC Michałowo
+1 DEAT
+2 DATE 1897
+2 PLAC Michałowo
+1 FAMC @F42@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I221@ INDI
+1 NAME Joanna /Marciniak/
+1 SEX F
+1 BIRT
+2 DATE 1889
+2 PLAC Michałowo
+1 DEAT Y
+1 FAMC @F42@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I222@ INDI
+1 NAME Agnieszka /Marciniak/
+1 SEX F
+1 BIRT
+2 DATE 1889
+2 PLAC Michałowo
+1 DEAT
+2 DATE 1889
+1 FAMC @F42@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+1 NOTE Zm. po 4 tyg.
+0 @I223@ INDI
+1 NAME Ignacy /Marciniak/
+1 SEX M
+1 BIRT
+2 DATE 1892
+2 PLAC Michałowo
+1 DEAT Y
+1 FAMC @F42@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I224@ INDI
+1 NAME Marianna /Marciniak/
+1 SEX F
+1 BIRT
+2 DATE 1894
+2 PLAC Michałowo
+1 DEAT Y
+1 FAMC @F42@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I225@ INDI
+1 NAME Agnieszka /Mikołajewska/
+1 SEX F
+1 BIRT
+2 DATE ABT 1850
+1 DEAT Y
+1 FAMS @F43@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I226@ INDI
+1 NAME Józefa /Wojtkowiak/
+1 SEX F
+1 DEAT Y
+1 FAMS @F60@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I227@ INDI
+1 NAME Kasper /Marciniak/
+1 SEX M
+1 BIRT
+2 DATE 1894
+1 DEAT
+2 DATE 1895
+1 FAMC @F60@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+1 NOTE Zm. po 3 mc.
+0 @I228@ INDI
+1 NAME Agnieszka /Marciniak/
+1 SEX F
+1 BIRT
+2 DATE 1895
+1 DEAT Y
+1 FAMC @F60@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I229@ INDI
+1 NAME Stanisława /Marciniak/
+1 SEX F
+1 BIRT
+2 DATE 1898
+1 DEAT Y
+1 FAMC @F60@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I230@ INDI
+1 NAME Franciszek /Marciniak/
+1 SEX M
+1 BIRT
+2 DATE 1900
+1 DEAT Y
+1 FAMC @F60@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I231@ INDI
+1 NAME Stanisław /Marciniak/
+1 SEX M
+1 BIRT
+2 DATE 1902
+1 DEAT
+2 DATE 1903
+1 FAMC @F60@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+1 NOTE Stanisław I, zm. po 1 roku
+0 @I232@ INDI
+1 NAME Józef /Marciniak/
+1 SEX M
+1 BIRT
+2 DATE 1904
+1 DEAT Y
+1 FAMC @F60@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I233@ INDI
+1 NAME Stanisław /Marciniak/
+1 SEX M
+1 BIRT
+2 DATE 1907
+1 DEAT
+2 DATE 1983
+1 FAMC @F60@
+1 FAMS @F65@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+1 NOTE Stanisław II, długoletni sołtys Michałowa i Drogoszewa
+0 @I234@ INDI
+1 NAME Walentyn /Marciniak/
+1 SEX M
+1 BIRT
+2 DATE 1910
+1 DEAT Y
+1 FAMC @F60@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I235@ INDI
+1 NAME Jan /Wagner/
+1 SEX M
+1 BIRT
+2 DATE ABT 1869
+1 DEAT Y
+1 FAMS @F61@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I236@ INDI
+1 NAME Stefan /Wagner/
+1 SEX M
+1 BIRT
+2 DATE 1896
+1 DEAT Y
+1 FAMC @F61@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I237@ INDI
+1 NAME Józef /Wagner/
+1 SEX M
+1 BIRT
+2 DATE 1899
+1 DEAT Y
+1 FAMC @F61@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I238@ INDI
+1 NAME Pelagia /Wagner/
+1 SEX F
+1 BIRT
+2 DATE 1902
+1 DEAT Y
+1 FAMC @F61@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I239@ INDI
+1 NAME Ludwig /Wagner/
+1 SEX M
+1 BIRT
+2 DATE 1903
+1 DEAT Y
+1 FAMC @F61@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I240@ INDI
+1 NAME Stanisława /Wagner/
+1 SEX F
+1 BIRT
+2 DATE 1905
+1 DEAT Y
+1 FAMC @F61@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I241@ INDI
+1 NAME Marta /Wagner/
+1 SEX F
+1 BIRT
+2 DATE 1907
+1 DEAT Y
+1 FAMC @F61@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I242@ INDI
+1 NAME Józefa /Wagner/
+1 SEX F
+1 BIRT
+2 DATE 1910
+1 DEAT Y
+1 FAMC @F61@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I243@ INDI
+1 NAME Marianna /Ciemniak/
+1 SEX F
+1 BIRT
+2 DATE ABT 1875
+1 DEAT Y
+1 FAMS @F62@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I244@ INDI
+1 NAME Marianna /Marciniak/
+1 SEX F
+1 BIRT
+2 DATE 1904
+1 DEAT Y
+1 FAMC @F62@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I245@ INDI
+1 NAME Jan /Marciniak/
+1 SEX M
+1 BIRT
+2 DATE 1907
+1 DEAT
+2 DATE 1909
+1 FAMC @F62@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I246@ INDI
+1 NAME Stanisław /Marciniak/
+1 SEX M
+1 BIRT
+2 DATE 1910
+1 DEAT Y
+1 FAMC @F62@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I247@ INDI
+1 NAME Antoni /Kaczmarek/
+1 SEX M
+1 BIRT
+2 DATE 13 JUN 1873
+1 DEAT
+2 DATE 13 JUL 1959
+1 FAMS @F63@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I248@ INDI
+1 NAME Marianna /Kaczmarek/
+1 SEX F
+1 BIRT
+2 DATE 1901
+1 DEAT Y
+1 FAMC @F63@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I249@ INDI
+1 NAME Jan /Kaczmarek/
+1 SEX M
+1 BIRT
+2 DATE 1903
+1 DEAT
+2 DATE 1907
+1 FAMC @F63@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+1 NOTE Jan I, zm. mając 4 l.
+0 @I250@ INDI
+1 NAME Franciszka /Kaczmarek/
+1 SEX F
+1 BIRT
+2 DATE 1905
+1 DEAT Y
+1 FAMC @F63@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I251@ INDI
+1 NAME Pelagia /Kaczmarek/
+1 SEX F
+1 BIRT
+2 DATE 1908
+1 DEAT Y
+1 FAMC @F63@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I252@ INDI
+1 NAME Jan /Kaczmarek/
+1 SEX M
+1 BIRT
+2 DATE 1911
+1 DEAT Y
+1 FAMC @F63@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+1 NOTE Jan II
+0 @I253@ INDI
+1 NAME Antoni /Kaczmarek/
+1 SEX M
+1 BIRT
+2 DATE 1913
+1 DEAT Y
+1 FAMC @F63@
+1 FAMS @F66@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I254@ INDI
+1 NAME Walentyn /Jakubiak/
+1 SEX M
+1 BIRT
+2 DATE ABT 1874
+1 DEAT Y
+1 FAMS @F64@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I255@ INDI
+1 NAME Czesława /N.N./
+1 SEX F
+1 FAMS @F65@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I256@ INDI
+1 NAME Helena /Walorska/
+1 SEX F
+1 FAMS @F66@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I257@ INDI
+1 NAME Kazimierz /Pawlak/
+1 SEX M
+1 DEAT
+2 DATE 1853
+1 FAMS @F44@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I258@ INDI
+1 NAME Katarzyna /Pawlak/
+1 SEX F
+1 BIRT
+2 DATE 1853
+1 DEAT Y
+1 FAMC @F44@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I259@ INDI
+1 NAME Kacper /Gorwa/
+1 SEX M
+1 DEAT Y
+1 FAMS @F45@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I260@ INDI
+1 NAME Jakub /Gorwa/
+1 SEX M
+1 BIRT
+2 DATE 11 JUL 1861
+2 PLAC Michałowo
+1 DEAT Y
+1 FAMC @F45@
+1 FAMS @F67@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I261@ INDI
+1 NAME Syn Urodzony Martwy /Gorwa/
+1 SEX M
+1 BIRT
+2 DATE 07 DEC 1863
+2 PLAC Michałowo
+1 DEAT
+2 DATE 07 DEC 1863
+2 PLAC Michałowo
+1 FAMC @F45@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I262@ INDI
+1 NAME Marianna /Grzelczyk/
+1 SEX F
+1 DEAT Y
+1 FAMS @F67@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I263@ INDI
+1 NAME Andrzej /Gorwa/
+1 SEX M
+1 BIRT
+2 DATE 22 NOV 1886
+2 PLAC Godurowo
+1 DEAT
+2 DATE 01 DEC 1886
+2 PLAC Godurowo
+1 FAMC @F67@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I264@ INDI
+1 NAME Marianna /Gorwa/
+1 SEX F
+1 BIRT
+2 DATE 08 AUG 1888
+2 PLAC Godurowo
+1 DEAT Y
+1 FAMC @F67@
+1 FAMS @F68@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I265@ INDI
+1 NAME Józef /Gorwa/
+1 SEX M
+1 BIRT
+2 DATE 21 FEB 1891
+1 DEAT
+2 DATE 06 JUL 1966
+2 PLAC Barlinek
+1 FAMC @F67@
+1 FAMS @F69@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I266@ INDI
+1 NAME Stanisław /Gorwa/
+1 SEX M
+1 BIRT
+2 DATE 15 MAR 1893
+1 DEAT
+2 DATE 14 DEC 1893
+2 PLAC Michałowo
+1 FAMC @F67@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I267@ INDI
+1 NAME Wiktoria /Gorwa/
+1 SEX F
+1 BIRT
+2 DATE 12 DEC 1894
+2 PLAC Michałowo
+1 DEAT Y
+1 FAMC @F67@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I268@ INDI
+1 NAME Ignacy /Gorwa/
+1 SEX M
+1 BIRT
+2 DATE 30 JAN 1897
+2 PLAC Michałowo
+1 DEAT
+2 DATE 30 JUN 1977
+2 PLAC Hersin
+1 FAMC @F67@
+1 FAMS @F70@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I269@ INDI
+1 NAME Wawrzyn /Gorwa/
+1 SEX M
+1 BIRT
+2 DATE 03 AUG 1901
+2 PLAC Michałowo
+1 DEAT
+2 DATE 20 JAN 1960
+2 PLAC Lipa
+1 FAMC @F67@
+1 FAMS @F71@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I270@ INDI
+1 NAME Ludwig /Gorwa/
+1 SEX M
+1 BIRT
+2 DATE 03 AUG 1901
+2 PLAC Michałowo
+1 DEAT
+2 DATE 15 MAR 1949
+2 PLAC Hersin Coupigny
+1 FAMC @F67@
+1 FAMS @F72@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I271@ INDI
+1 NAME Marianna /Mikołajewska/
+1 SEX F
+1 BIRT
+2 DATE 1839
+1 DEAT
+2 DATE 1914
+1 FAMS @F46@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I272@ INDI
+1 NAME Marianna /Dratwiak/
+1 SEX F
+1 BIRT
+2 DATE 1863
+2 PLAC Lipie
+1 DEAT
+2 DATE 1865
+2 PLAC Drogoszewo
+1 FAMC @F46@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I273@ INDI
+1 NAME Jan /Dratwiak/
+1 SEX M
+1 BIRT
+2 DATE 1864
+1 DEAT
+2 DATE 1917
+2 PLAC Drogoszewo
+1 FAMC @F46@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I274@ INDI
+1 NAME Idzi /Dratwiak/
+1 SEX M
+1 BIRT
+2 DATE 1867
+2 PLAC Drogoszewo
+1 DEAT Y
+1 FAMC @F46@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I275@ INDI
+1 NAME Józefa /Dratwiak/
+1 SEX F
+1 BIRT
+2 DATE 1870
+2 PLAC Drogoszewo
+1 DEAT
+2 DATE 1909
+2 PLAC Michałowo
+1 FAMC @F46@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I276@ INDI
+1 NAME Kacper /Dratwiak/
+1 SEX M
+1 BIRT
+2 DATE 20 DEC 1874
+2 PLAC Drogoszewo
+1 DEAT Y
+1 FAMC @F46@
+1 FAMS @F73@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I277@ INDI
+1 NAME Marcin /Dratwiak/
+1 SEX M
+1 BIRT
+2 DATE 1879
+2 PLAC Drogoszewo
+1 DEAT Y
+1 FAMC @F46@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I278@ INDI
+1 NAME Marianna /Zych/
+1 SEX F
+1 DEAT Y
+1 FAMS @F73@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I279@ INDI
+1 NAME Ignacy /Dratwiak/
+1 SEX M
+1 BIRT
+2 DATE 1904
+1 DEAT Y
+1 FAMC @F73@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I280@ INDI
+1 NAME Józef /Dratwiak/
+1 SEX M
+1 BIRT
+2 DATE 1906
+1 DEAT Y
+1 FAMC @F73@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I281@ INDI
+1 NAME Franciszek /Dratwiak/
+1 SEX M
+1 BIRT
+2 DATE 1909
+1 DEAT Y
+1 FAMC @F73@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I282@ INDI
+1 NAME Władysława /Dratwiak/
+1 SEX F
+1 DEAT Y
+1 FAMC @F73@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I283@ INDI
+1 NAME Jan /Bujak/
+1 SEX M
+1 DEAT Y
+1 FAMS @F68@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I284@ INDI
+1 NAME Gertruda /Sommerfeld/
+1 SEX F
+1 DEAT Y
+1 FAMS @F69@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I285@ INDI
+1 NAME Maria /Calińska/
+1 SEX F
+1 DEAT Y
+1 FAMS @F70@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I286@ INDI
+1 NAME Marta /Czerwińska/
+1 SEX F
+1 BIRT
+2 DATE 17 JUN 1907
+1 DEAT
+2 DATE 21 MAR 1985
+2 PLAC Lipa
+1 FAMS @F71@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I287@ INDI
+1 NAME Wanda /Broda/
+1 SEX F
+1 BIRT
+2 DATE 16 JUL 1910
+1 DEAT
+2 DATE 02 APR 1949
+2 PLAC Gunnigfeld
+1 FAMS @F72@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I288@ INDI
+1 NAME Michal /Skowronski/
+1 SEX M
+1 BIRT
+2 DATE 1888
+2 PLAC USC Zduny
+1 DEAT Y
+1 FAMS @F47@
+1 FAMS @F50@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I289@ INDI
+1 NAME Michal /Banach/
+1 SEX M
+1 BIRT
+2 DATE 1901
+1 FAMS @F49@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I290@ INDI
+1 NAME Maria /Gabryelczyk/
+1 SEX F
+1 BIRT
+2 DATE 1896
+1 DEAT Y
+1 FAMS @F48@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I291@ INDI
+1 NAME Józefa /Szelejewska/
+1 SEX F
+1 BIRT
+2 DATE 11 MAR 1876
+2 PLAC Zalesie
+1 DEAT
+2 DATE 27 JAN 1944
+2 PLAC Radoszkowo
+1 FAMS @F39@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I292@ INDI
+1 NAME Franciszek /Wojtkowiak/
+1 SEX M
+1 BIRT
+2 DATE 24 AUG 1894
+2 PLAC Książ Wielkopolski
+1 DEAT
+2 DATE 26 AUG 1894
+2 PLAC Chwiałkowo
+1 FAMC @F39@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I293@ INDI
+1 NAME Stanisław /Wojtkowiak/
+1 SEX M
+1 BIRT
+2 DATE 25 MAR 1896
+2 PLAC Chwałkowo Kościelne
+1 BAPM
+2 DATE 06 APR 1896
+2 PLAC Chwałkowo Kościelne
+1 DEAT
+2 DATE 16 MAY 1976
+2 PLAC Kruczyn
+1 FAMC @F39@
+1 FAMS @F74@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I294@ INDI
+1 NAME Ignacy /Wojtkowiak/
+1 SEX M
+1 BIRT
+2 DATE 28 JUN 1897
+2 PLAC Książ Wielkopolski
+1 BAPM
+2 DATE 01 JUL 1897
+2 PLAC Poznań
+1 DEAT
+2 DATE 08 SEP 1988
+1 FAMC @F39@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I295@ INDI
+1 NAME Katarzyna /Wojtkowiak/
+1 SEX F
+1 BIRT
+2 DATE 27 NOV 1899
+2 PLAC Chwałkowo Kościelne
+1 DEAT
+2 DATE 10 AUG 1946
+1 FAMC @F39@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I296@ INDI
+1 NAME Tomasz /Wojtkowiak/
+1 SEX M
+1 BIRT
+2 DATE 03 OCT 1902
+2 PLAC Chwałkowo Kościelne
+1 BAPM
+2 DATE 12 OCT 1902
+2 PLAC Chwałkowo Kościelne
+1 DEAT
+2 DATE 1945
+2 PLAC United Kingdom
+1 FAMC @F39@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I297@ INDI
+1 NAME Marianna /Wojtkowiak/
+1 SEX F
+1 BIRT
+2 DATE 17 JUN 1904
+2 PLAC Chwałkowo Kościelne
+1 DEAT
+2 DATE 05 JAN 1970
+2 PLAC Śrem
+1 FAMC @F39@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I298@ INDI
+1 NAME Walenty /Wojtkowiak/
+1 SEX M
+1 BIRT
+2 DATE 27 JAN 1906
+2 PLAC Książ Wielkopolski
+1 BAPM
+2 DATE 11 FEB 1906
+2 PLAC Chwiałkowo
+1 DEAT
+2 DATE 11 FEB 1939
+2 PLAC Kościan
+1 FAMC @F39@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I299@ INDI
+1 NAME Weronika /Wojtkowiak/
+1 SEX F
+1 BIRT
+2 DATE 20 JAN 1908
+2 PLAC Chwałkowo Kościelne
+1 BAPM
+2 DATE 26 JAN 1908
+1 DEAT
+2 DATE 1929
+2 PLAC Chwałkowo Kościelne
+1 FAMC @F39@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I300@ INDI
+1 NAME Jan /Wojtkowiak/
+1 SEX M
+1 BIRT
+2 DATE 03 MAY 1909
+1 DEAT
+2 DATE 03 NOV 1990
+1 FAMC @F39@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I301@ INDI
+1 NAME Władysław /Wojtkowiak/
+1 SEX M
+1 BIRT
+2 DATE 02 APR 1911
+1 DEAT
+2 DATE 29 MAY 1945
+1 FAMC @F39@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I302@ INDI
+1 NAME Stanisława /Wojtkowiak/
+1 SEX F
+1 BIRT
+2 DATE 08 APR 1914
+1 DEAT
+2 DATE 01 JAN 1983
+1 FAMC @F39@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I303@ INDI
+1 NAME Franciszka /Wojtkowiak/
+1 SEX F
+1 BIRT
+2 DATE 01 MAR 1916
+2 PLAC Chwałkowo Kościelne
+1 DEAT
+2 DATE 1992
+1 FAMC @F39@
+1 FAMS @F75@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I304@ INDI
+1 NAME Ludwik /Wojtkowiak/
+1 SEX M
+1 BIRT
+2 DATE 10 JUL 1918
+2 PLAC Chwalkowo Koscielne
+1 DEAT
+2 DATE 17 FEB 2002
+2 PLAC Radoszkowo
+1 FAMC @F39@
+1 FAMS @F76@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I305@ INDI
+1 NAME Pelagia /Bierla/
+1 SEX F
+1 BIRT
+2 DATE 09 DEC 1905
+2 PLAC Kruczyn Wlkp Poland
+1 DEAT
+2 DATE 01 DEC 1983
+2 PLAC Sroda Wlkp Poland
+1 FAMS @F74@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I306@ INDI
+1 NAME Franciszek /Pietrzak/
+1 SEX M
+1 BIRT
+2 DATE 1901
+1 DEAT
+2 DATE 1961
+1 FAMS @F75@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I307@ INDI
+1 NAME Zofia /Torkowska/
+1 SEX F
+1 BIRT
+2 DATE 30 NOV 1922
+1 DEAT
+2 DATE 09 OCT 2002
+2 PLAC Radoszkowo
+1 FAMS @F76@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I308@ INDI
+1 NAME Karol /Pachurka/
+1 SEX M
+1 BIRT
+2 DATE 1825
+1 BAPM
+2 PLAC Strzelce Wielkie
+1 DEAT
+2 DATE 1885
+2 PLAC Zalesie
+1 FAMS @F20@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I309@ INDI
+1 NAME Marianna /Pachurka/
+1 SEX F
+1 BIRT
+2 DATE 1859
+1 DEAT
+2 DATE 07 OCT 1911
+1 BURI
+2 DATE 10 OCT 1911
+2 PLAC Poznań
+1 FAMC @F20@
+1 FAMS @F77@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I310@ INDI
+1 NAME Walenty /Pachurka/
+1 SEX M
+1 BIRT
+2 DATE 03 JAN 1865
+2 PLAC Zalesie
+1 DEAT
+2 DATE 03 MAY 1949
+1 FAMC @F20@
+1 FAMS @F78@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I311@ INDI
+1 NAME Julianna /Pachurka/
+1 SEX F
+1 BIRT
+2 DATE 04 JUN 1873
+2 PLAC Zalesie
+1 BAPM
+2 DATE 07 JUN 1873
+2 PLAC Strzelce Wielkie
+1 DEAT
+2 DATE 1938
+2 PLAC Strzelce Wielkie
+1 FAMC @F20@
+1 FAMS @F79@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I312@ INDI
+1 NAME Elżbieta /Pietrzak/
+1 SEX F
+1 BIRT
+2 DATE 27 OCT 1864
+2 PLAC Pogorzałki Wielkie,Borzęciczki,Wielkopolskie,Polska
+1 DEAT Y
+1 FAMS @F78@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I313@ INDI
+1 NAME Jan /Pachurka/
+1 SEX M
+1 BIRT
+2 DATE 23 DEC 1898
+2 PLAC Suchorzewko
+1 DEAT Y
+1 FAMC @F78@
+1 FAMS @F80@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I314@ INDI
+1 NAME Franciszka /Owczarek/
+1 SEX F
+1 BIRT
+2 DATE 05 JUN 1904
+2 PLAC Nowa Wieś, Wielkopolskie
+1 BAPM
+2 DATE 06 JUN 1904
+2 PLAC Rozdrażew,Wielkopolskie,Polska
+1 FAMS @F80@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I315@ INDI
+1 NAME Rudolf /Paul/
+1 SEX M
+1 BIRT
+2 DATE ABT 1869
+1 DEAT Y
+1 FAMS @F79@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I316@ INDI
+1 NAME Michał /Hyżyk/
+1 SEX M
+1 BIRT
+2 DATE 04 SEP 1853
+1 DEAT
+2 DATE 1929
+1 FAMS @F77@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I317@ INDI
+1 NAME Stanisław /Hyżyk/
+1 SEX M
+1 BIRT
+2 DATE 18 APR 1880
+1 DEAT Y
+1 FAMC @F77@
+1 FAMS @F81@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I318@ INDI
+1 NAME Agnieszka /Hyżyk/
+1 SEX F
+1 BIRT
+2 DATE 1881
+1 DEAT Y
+1 FAMC @F77@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I319@ INDI
+1 NAME Franciszka /Kubiak/
+1 SEX F
+1 BIRT
+2 DATE 01 MAR 1886
+1 BAPM
+2 DATE 02 MAR 1886
+2 PLAC Poznań
+1 DEAT
+2 DATE 25 MAY 1920
+1 BURI
+2 DATE 29 MAY 1920
+2 PLAC Jaroszewo
+1 FAMS @F81@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @I320@ INDI
+1 NAME Szymon /Grzemposki/
+1 SEX M
+1 BIRT
+2 DATE 1815
+1 DEAT Y
+1 FAMS @F22@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F1@ FAM
+1 MARR
+2 DATE 04 NOV 1900
+2 PLAC Gniezno św. Trójcy - Fara
+1 HUSB @I1@
+1 WIFE @I2@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F2@ FAM
+1 MARR
+2 DATE 20 SEP 1877
+2 PLAC USC Piaski
+1 HUSB @I3@
+1 WIFE @I4@
+1 CHIL @I5@
+1 CHIL @I2@
+1 CHIL @I6@
+1 CHIL @I7@
+1 CHIL @I8@
+1 CHIL @I9@
+1 CHIL @I10@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F3@ FAM
+1 MARR
+2 DATE 1841
+2 PLAC Strzelce Wielkie
+1 HUSB @I11@
+1 WIFE @I12@
+1 CHIL @I13@
+1 CHIL @I14@
+1 CHIL @I3@
+1 CHIL @I15@
+1 CHIL @I16@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F4@ FAM
+1 MARR Y
+1 HUSB @I17@
+1 WIFE @I18@
+1 CHIL @I19@
+1 CHIL @I20@
+1 CHIL @I4@
+1 CHIL @I21@
+1 CHIL @I22@
+1 CHIL @I23@
+1 CHIL @I24@
+1 CHIL @I25@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F7@ FAM
+1 MARR
+2 DATE 1812
+1 HUSB @I26@
+1 WIFE @I27@
+1 CHIL @I28@
+1 CHIL @I12@
+1 CHIL @I29@
+1 CHIL @I30@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F9@ FAM
+1 MARR
+2 DATE 1818
+2 PLAC Drogoszewo
+1 HUSB @I31@
+1 WIFE @I32@
+1 CHIL @I33@
+1 CHIL @I34@
+1 CHIL @I17@
+1 CHIL @I35@
+1 CHIL @I36@
+1 CHIL @I37@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F10@ FAM
+1 MARR
+2 DATE 1819
+1 HUSB @I38@
+1 WIFE @I39@
+1 CHIL @I40@
+1 CHIL @I18@
+1 CHIL @I41@
+1 CHIL @I42@
+1 CHIL @I43@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F18@ FAM
+1 MARR
+2 DATE 06 JAN 1833
+2 PLAC Strzelce Wielkie
+1 HUSB @I38@
+1 WIFE @I44@
+1 CHIL @I45@
+1 CHIL @I46@
+1 CHIL @I47@
+1 CHIL @I48@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F14@ FAM
+1 MARR Y
+1 HUSB @I49@
+1 WIFE @I50@
+1 CHIL @I31@
+1 CHIL @I51@
+1 CHIL @I52@
+1 CHIL @I53@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F15@ FAM
+1 MARR Y
+1 HUSB @I54@
+1 WIFE @I55@
+1 CHIL @I32@
+1 CHIL @I56@
+1 CHIL @I57@
+1 CHIL @I58@
+1 CHIL @I59@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F5@ FAM
+1 MARR
+2 DATE 1908
+2 PLAC Czerniejewo
+1 HUSB @I60@
+1 WIFE @I6@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F6@ FAM
+1 MARR Y
+1 HUSB @I61@
+1 WIFE @I8@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F8@ FAM
+1 MARR
+2 DATE 1878
+2 PLAC Piaski
+1 HUSB @I62@
+1 WIFE @I16@
+1 CHIL @I63@
+1 CHIL @I64@
+1 CHIL @I65@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F17@ FAM
+1 MARR
+2 DATE 1794
+2 PLAC Godurowo
+1 HUSB @I66@
+1 WIFE @I67@
+1 CHIL @I68@
+1 CHIL @I38@
+1 CHIL @I69@
+1 CHIL @I70@
+1 CHIL @I71@
+1 CHIL @I72@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F19@ FAM
+1 MARR
+2 DATE 1796
+2 PLAC Michałowo
+1 HUSB @I73@
+1 WIFE @I74@
+1 CHIL @I39@
+1 CHIL @I75@
+1 CHIL @I76@
+1 CHIL @I77@
+1 CHIL @I78@
+1 CHIL @I79@
+1 CHIL @I80@
+1 CHIL @I81@
+1 CHIL @I82@
+1 CHIL @I83@
+1 CHIL @I84@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F23@ FAM
+1 MARR Y
+1 HUSB @I85@
+1 WIFE @I86@
+1 CHIL @I66@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F28@ FAM
+1 MARR Y
+1 HUSB @I87@
+1 WIFE @I88@
+1 CHIL @I85@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F30@ FAM
+1 MARR
+2 DATE 1747
+1 HUSB @I89@
+1 WIFE @I90@
+1 CHIL @I91@
+1 CHIL @I92@
+1 CHIL @I93@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F25@ FAM
+1 MARR
+2 DATE 1756
+1 HUSB @I89@
+1 WIFE @I94@
+1 CHIL @I95@
+1 CHIL @I96@
+1 CHIL @I97@
+1 CHIL @I98@
+1 CHIL @I99@
+1 CHIL @I73@
+1 CHIL @I100@
+1 CHIL @I101@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F29@ FAM
+1 MARR
+2 PLAC Godurowo
+1 HUSB @I102@
+1 WIFE @I103@
+1 CHIL @I89@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F11@ FAM
+1 MARR
+2 DATE 1883
+2 PLAC Gostyń
+1 HUSB @I104@
+1 WIFE @I20@
+1 CHIL @I105@
+1 CHIL @I106@
+1 CHIL @I107@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F13@ FAM
+1 MARR
+2 DATE 1892
+2 PLAC Jaroszewo Pierwsze
+1 HUSB @I108@
+1 WIFE @I23@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F12@ FAM
+1 MARR
+2 DATE 1879
+2 PLAC Gostyń
+1 HUSB @I22@
+1 WIFE @I109@
+1 CHIL @I110@
+1 CHIL @I111@
+1 CHIL @I112@
+1 CHIL @I113@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F32@ FAM
+1 MARR
+2 DATE 1908
+2 PLAC Pobiedziska
+1 HUSB @I114@
+1 WIFE @I111@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F31@ FAM
+1 MARR
+2 DATE 1906
+2 PLAC Jerzykowo
+1 HUSB @I115@
+1 WIFE @I110@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F16@ FAM
+1 MARR
+2 DATE 03 FEB 1855
+2 PLAC Strzelce Wielkie
+1 HUSB @I37@
+1 WIFE @I116@
+1 CHIL @I117@
+1 CHIL @I118@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F21@ FAM
+1 MARR
+2 DATE 28 OCT 1860
+2 PLAC Strzelce Wielkie
+1 HUSB @I46@
+1 WIFE @I119@
+1 CHIL @I120@
+1 CHIL @I121@
+1 CHIL @I122@
+1 CHIL @I123@
+1 CHIL @I124@
+1 CHIL @I125@
+1 CHIL @I126@
+1 CHIL @I127@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F24@ FAM
+1 MARR
+2 DATE 1819
+2 PLAC Strzelce Wielkie
+1 HUSB @I128@
+1 WIFE @I71@
+1 CHIL @I129@
+1 CHIL @I130@
+1 CHIL @I131@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F26@ FAM
+1 MARR Y
+1 HUSB @I77@
+1 WIFE @I132@
+1 CHIL @I133@
+1 CHIL @I134@
+1 CHIL @I135@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F27@ FAM
+1 MARR Y
+1 HUSB @I136@
+1 WIFE @I82@
+1 CHIL @I137@
+1 CHIL @I138@
+1 CHIL @I139@
+1 CHIL @I140@
+1 CHIL @I141@
+1 CHIL @I142@
+1 CHIL @I143@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F34@ FAM
+1 MARR
+2 DATE 14 OCT 1886
+2 PLAC Kobylin
+1 HUSB @I118@
+1 WIFE @I144@
+1 CHIL @I145@
+1 CHIL @I146@
+1 CHIL @I147@
+1 CHIL @I148@
+1 CHIL @I149@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F33@ FAM
+1 MARR Y
+1 HUSB @I150@
+1 WIFE @I117@
+1 CHIL @I151@
+1 CHIL @I152@
+1 CHIL @I153@
+1 CHIL @I154@
+1 CHIL @I155@
+1 CHIL @I156@
+1 CHIL @I157@
+1 CHIL @I158@
+1 CHIL @I159@
+1 CHIL @I160@
+1 CHIL @I161@
+1 CHIL @I162@
+1 CHIL @I163@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F51@ FAM
+1 MARR Y
+1 HUSB @I164@
+1 WIFE @I151@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F52@ FAM
+1 MARR
+2 DATE 1905
+1 HUSB @I153@
+1 WIFE @I165@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F53@ FAM
+1 MARR
+2 DATE 1921
+1 HUSB @I154@
+1 WIFE @I166@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F54@ FAM
+1 MARR
+2 DATE 1907
+1 HUSB @I167@
+1 WIFE @I157@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F55@ FAM
+1 MARR
+2 DATE 1913
+1 HUSB @I168@
+1 WIFE @I158@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F56@ FAM
+1 MARR
+2 DATE 1918
+1 HUSB @I169@
+1 WIFE @I158@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F57@ FAM
+1 MARR Y
+1 HUSB @I170@
+1 WIFE @I160@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F35@ FAM
+1 MARR
+2 DATE 1888
+2 PLAC Strzelce Wielkie
+1 HUSB @I171@
+1 WIFE @I120@
+1 CHIL @I172@
+1 CHIL @I173@
+1 CHIL @I174@
+1 CHIL @I175@
+1 CHIL @I176@
+1 CHIL @I177@
+1 CHIL @I178@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F36@ FAM
+1 MARR
+2 DATE 1894
+2 PLAC Strzelce Wielkie
+1 HUSB @I179@
+1 WIFE @I121@
+1 CHIL @I180@
+1 CHIL @I181@
+1 CHIL @I182@
+1 CHIL @I183@
+1 CHIL @I184@
+1 CHIL @I185@
+1 CHIL @I186@
+1 CHIL @I187@
+1 CHIL @I188@
+1 CHIL @I189@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F37@ FAM
+1 MARR
+2 DATE 1880
+2 PLAC Piaski
+1 HUSB @I190@
+1 WIFE @I124@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F38@ FAM
+1 MARR
+1 HUSB @I191@
+1 WIFE @I124@
+1 CHIL @I192@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F40@ FAM
+1 MARR
+2 DATE 1845
+2 PLAC Piaski
+1 HUSB @I193@
+1 WIFE @I131@
+1 CHIL @I194@
+1 CHIL @I195@
+1 CHIL @I196@
+1 CHIL @I197@
+1 CHIL @I198@
+1 CHIL @I199@
+1 CHIL @I200@
+1 CHIL @I201@
+1 CHIL @I202@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F58@ FAM
+1 MARR
+2 DATE 1876
+2 PLAC Dolsk
+1 HUSB @I196@
+1 WIFE @I203@
+1 CHIL @I204@
+1 CHIL @I205@
+1 CHIL @I206@
+1 CHIL @I207@
+1 CHIL @I208@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F59@ FAM
+1 MARR
+2 DATE 1880
+2 PLAC Jeżewo
+1 HUSB @I198@
+1 WIFE @I209@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F41@ FAM
+1 MARR
+2 DATE 1873
+1 HUSB @I133@
+1 WIFE @I210@
+1 CHIL @I211@
+1 CHIL @I212@
+1 CHIL @I213@
+1 CHIL @I214@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F42@ FAM
+1 MARR
+2 DATE 1880
+2 PLAC Piaski
+1 HUSB @I133@
+1 WIFE @I215@
+1 CHIL @I216@
+1 CHIL @I217@
+1 CHIL @I218@
+1 CHIL @I219@
+1 CHIL @I220@
+1 CHIL @I221@
+1 CHIL @I222@
+1 CHIL @I223@
+1 CHIL @I224@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F43@ FAM
+1 MARR
+2 DATE 1886
+1 HUSB @I135@
+1 WIFE @I225@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F60@ FAM
+1 MARR
+2 DATE 1893
+2 PLAC Strzelce Wielkie
+1 HUSB @I211@
+1 WIFE @I226@
+1 CHIL @I227@
+1 CHIL @I228@
+1 CHIL @I229@
+1 CHIL @I230@
+1 CHIL @I231@
+1 CHIL @I232@
+1 CHIL @I233@
+1 CHIL @I234@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F61@ FAM
+1 MARR
+2 DATE 1893
+2 PLAC Strzelce Wielkie
+1 HUSB @I235@
+1 WIFE @I212@
+1 CHIL @I236@
+1 CHIL @I237@
+1 CHIL @I238@
+1 CHIL @I239@
+1 CHIL @I240@
+1 CHIL @I241@
+1 CHIL @I242@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F62@ FAM
+1 MARR
+2 DATE 1901
+2 PLAC Strzelce Wielkie
+1 HUSB @I214@
+1 WIFE @I243@
+1 CHIL @I244@
+1 CHIL @I245@
+1 CHIL @I246@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F63@ FAM
+1 MARR
+2 DATE 1900
+1 HUSB @I247@
+1 WIFE @I216@
+1 CHIL @I248@
+1 CHIL @I249@
+1 CHIL @I250@
+1 CHIL @I251@
+1 CHIL @I252@
+1 CHIL @I253@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F64@ FAM
+1 MARR
+2 DATE 1905
+2 PLAC Strzelce Wielkie
+1 HUSB @I254@
+1 WIFE @I218@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F65@ FAM
+1 MARR Y
+1 HUSB @I233@
+1 WIFE @I255@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F66@ FAM
+1 MARR Y
+1 HUSB @I253@
+1 WIFE @I256@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F44@ FAM
+1 MARR
+2 DATE 1853
+2 PLAC Strzelce Wielkie
+1 HUSB @I257@
+1 WIFE @I137@
+1 CHIL @I258@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F45@ FAM
+1 MARR
+2 DATE 17 OCT 1858
+2 PLAC Piaski
+1 HUSB @I259@
+1 WIFE @I139@
+1 CHIL @I260@
+1 CHIL @I261@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F67@ FAM
+1 MARR
+2 DATE 09 NOV 1885
+2 PLAC Piaski
+1 HUSB @I260@
+1 WIFE @I262@
+1 CHIL @I263@
+1 CHIL @I264@
+1 CHIL @I265@
+1 CHIL @I266@
+1 CHIL @I267@
+1 CHIL @I268@
+1 CHIL @I269@
+1 CHIL @I270@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F46@ FAM
+1 MARR Y
+1 HUSB @I140@
+1 WIFE @I271@
+1 CHIL @I272@
+1 CHIL @I273@
+1 CHIL @I274@
+1 CHIL @I275@
+1 CHIL @I276@
+1 CHIL @I277@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F73@ FAM
+1 MARR
+2 DATE 1903
+1 HUSB @I276@
+1 WIFE @I278@
+1 CHIL @I279@
+1 CHIL @I280@
+1 CHIL @I281@
+1 CHIL @I282@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F68@ FAM
+1 MARR
+2 DATE 30 JAN 1910
+2 PLAC Strzelce Wielkie
+1 HUSB @I283@
+1 WIFE @I264@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F69@ FAM
+1 MARR
+2 DATE 30 SEP 1913
+2 PLAC Wanne
+1 HUSB @I265@
+1 WIFE @I284@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F70@ FAM
+1 MARR
+2 DATE 26 JUN 1926
+2 PLAC Barlin
+1 HUSB @I268@
+1 WIFE @I285@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F71@ FAM
+1 MARR
+2 DATE 13 JAN 1927
+1 HUSB @I269@
+1 WIFE @I286@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F72@ FAM
+1 MARR
+2 DATE 14 JUN 1930
+2 PLAC Barlin
+1 HUSB @I270@
+1 WIFE @I287@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F47@ FAM
+1 MARR
+2 DATE 1917
+2 PLAC Wyganow
+1 HUSB @I288@
+1 WIFE @I145@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F50@ FAM
+1 MARR
+2 DATE 1918
+2 PLAC Wyganow
+1 HUSB @I288@
+1 WIFE @I149@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F49@ FAM
+1 MARR
+2 DATE 1922
+2 PLAC Wyganow
+1 HUSB @I289@
+1 WIFE @I148@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F48@ FAM
+1 MARR
+2 DATE 1920
+2 PLAC Wyganow
+1 HUSB @I147@
+1 WIFE @I290@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F39@ FAM
+1 MARR
+2 DATE 1893
+2 PLAC Książ Wielkopolski
+1 HUSB @I125@
+1 WIFE @I291@
+1 CHIL @I292@
+1 CHIL @I293@
+1 CHIL @I294@
+1 CHIL @I295@
+1 CHIL @I296@
+1 CHIL @I297@
+1 CHIL @I298@
+1 CHIL @I299@
+1 CHIL @I300@
+1 CHIL @I301@
+1 CHIL @I302@
+1 CHIL @I303@
+1 CHIL @I304@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F74@ FAM
+1 MARR
+1 HUSB @I293@
+1 WIFE @I305@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F75@ FAM
+1 MARR
+1 HUSB @I306@
+1 WIFE @I303@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F76@ FAM
+1 MARR
+1 HUSB @I304@
+1 WIFE @I307@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F20@ FAM
+1 MARR
+2 DATE 1854
+2 PLAC Strzelce Wielkie
+1 HUSB @I308@
+1 WIFE @I45@
+1 CHIL @I309@
+1 CHIL @I310@
+1 CHIL @I311@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F78@ FAM
+1 MARR
+2 DATE 04 FEB 1893
+1 HUSB @I310@
+1 WIFE @I312@
+1 CHIL @I313@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F80@ FAM
+1 MARR
+2 DATE 28 OCT 1924
+2 PLAC Jaraczewo,Wielkopolskie,Polska
+1 HUSB @I313@
+1 WIFE @I314@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F79@ FAM
+1 MARR
+2 DATE 23 FEB 1893
+2 PLAC Strzelce Wielkie
+1 HUSB @I315@
+1 WIFE @I311@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F77@ FAM
+1 MARR
+2 DATE 16 JUN 1878
+2 PLAC Strzelce Wielkie
+1 HUSB @I316@
+1 WIFE @I309@
+1 CHIL @I317@
+1 CHIL @I318@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F81@ FAM
+1 MARR
+2 DATE 29 JAN 1906
+2 PLAC Strzelce Wielkie
+1 HUSB @I317@
+1 WIFE @I319@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 @F22@ FAM
+1 MARR
+1 HUSB @I320@
+1 WIFE @I48@
+1 SOUR https://gw.geneanet.org/stelmach (27/12/2026)
+0 TRLR

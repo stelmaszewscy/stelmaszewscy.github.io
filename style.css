@@ -638,37 +638,48 @@ footer{margin-top:38px;text-align:center;font:.78rem 'Courier New',monospace;bor
 
 
 
-/* Layout corrections: consistent section rhythm and Sosa-style spouse ancestors. */
+/* Wspólny rytm odstępów — jedna reguła dla wszystkich podstron. */
 @media screen {
-  /* Other pages: give top-level sections and adjacent content panels room to breathe. */
-  body:not(:has(.ticker)) .wrap > h2 { margin-top: 48px; margin-bottom: 14px; }
-  body:not(:has(.ticker)) .wrap > .role + h1 { margin-top: 12px; }
-  body:not(:has(.ticker)) .wrap > .lead + h2,
-  body:not(:has(.ticker)) .wrap > p + h2 { margin-top: 46px; }
-  body:has(.hero) #app > .panel + .panel { margin-top: 38px !important; }
-  body:has(.hero) .panel > h2 { margin-bottom: 18px !important; }
-  body:has(.hero) .generation-section { margin: 24px 0 30px !important; }
+  :root {
+    --section-before: 48px;
+    --section-heading-after: 14px;
+    --section-panel-gap: 32px;
+  }
 
-}
+  /* Nagłówki rozpoczynające główne sekcje. */
+  .wrap > h2,
+  .wrap > #app > h2 {
+    margin-top: var(--section-before) !important;
+    margin-bottom: var(--section-heading-after) !important;
+  }
 
-
-@media screen {
-  .wrap > #app > h2 { margin:46px 0 14px !important; }
+  /* Nagłówki wewnątrz kart/paneli nie dostają dodatkowego odstępu od góry. */
   .wrap > #app > .panel > h2,
-  .wrap > #app > .panel > .tree > h2 { margin:0 0 18px !important; }
-  .wrap > #app > .panel + .panel { margin-top:38px !important; }
-  .wrap > #app > .generation-section + .generation-section { margin-top:30px !important; }
-}
+  .wrap > #app > .panel > .tree > h2,
+  body:has(.hero) .panel > h2 {
+    margin-top: 0 !important;
+    margin-bottom: var(--section-heading-after) !important;
+  }
 
+  /* Równa przerwa pomiędzy kolejnymi panelami-sekcjami. */
+  .wrap > #app > .panel,
+  #app > .panel {
+    margin-bottom: var(--section-panel-gap) !important;
+  }
+  .wrap > #app > .panel + .panel,
+  body:has(.hero) #app > .panel + .panel,
+  #app > .panel + .panel {
+    margin-top: 0 !important;
+  }
 
-
-/* Consistent, more generous vertical rhythm across the merged pages. */
-@media screen {
-  /* Homepage: preserve the original layout, with clearer separation of sections. */
-  body:has(.ticker) .wrap > h2 { margin-top: 40px; margin-bottom: 10px; }
+  /* Zachowanie rytmu treści na stronie głównej. */
+  body:has(.ticker) .wrap > h2 {
+    margin-top: var(--section-before) !important;
+    margin-bottom: var(--section-heading-after) !important;
+  }
   body:has(.ticker) .grid { row-gap: 20px; }
 
-  /* Ancestor/Sosa pages: undo the overly compressed merged-card rhythm. */
+  /* Odstępy wewnątrz rozbudowanych drzew genealogicznych. */
   #app .generation-section { margin: 28px 0 34px !important; }
   #app .generation-section + .generation-section { margin-top: 32px !important; }
   #app h3.gen { margin: 28px 0 12px !important; padding: 10px 14px !important; }
@@ -676,10 +687,14 @@ footer{margin-top:38px;text-align:center;font:.78rem 'Courier New',monospace;bor
   #app .sosa-pair { padding: 12px 14px !important; }
   #app .sosa-pair-members { gap: 10px !important; }
   #app .sosa-pair .anc-card { padding: 11px 10px !important; }
+}
 
-  /* Family/person panels: consistent breathing room without changing content order. */
-  #app > .panel { margin-bottom: 30px !important; }
-  #app > .panel + .panel { margin-top: 30px !important; }
+@media screen and (max-width: 650px) {
+  :root {
+    --section-before: 36px;
+    --section-heading-after: 12px;
+    --section-panel-gap: 24px;
+  }
 }
 @media screen and (max-width: 650px) {
   #app .generation-section { margin: 22px 0 28px !important; }

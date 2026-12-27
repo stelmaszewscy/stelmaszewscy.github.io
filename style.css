@@ -842,3 +842,144 @@ footer{margin-top:38px;text-align:center;font:.78rem 'Courier New',monospace;bor
     margin-top: 0 !important;
   }
 }
+
+
+/* Rozdział I — Stelmaszewscy: wspólny wygląd desktop/mobile. */
+#stelmaszewscy.stel-section {
+  margin: 42px 0 34px;
+}
+#stelmaszewscy .stel-chapter {
+  position: relative;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 30px 18px;
+  text-align: center;
+  border: 0;
+  border-top: 4px double var(--line);
+  border-bottom: 4px double var(--line);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(169,124,32,.12), transparent 58%),
+    linear-gradient(135deg, rgba(255,255,255,.16), transparent 55%);
+  box-shadow: inset 0 0 0 1px rgba(107,79,42,.22);
+}
+#stelmaszewscy .stel-chapter::before,
+#stelmaszewscy .stel-chapter::after {
+  content: "✦";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--gold);
+  background: var(--paper);
+  padding: 0 12px;
+  font-size: 15px;
+}
+#stelmaszewscy .stel-chapter::before { top: -13px; }
+#stelmaszewscy .stel-chapter::after { bottom: -13px; }
+#stelmaszewscy .stel-chapter-number {
+  display: block;
+  margin-top: 18px;
+  font-family: "Courier New", monospace;
+  font-size: .88rem;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: var(--line);
+}
+#stelmaszewscy .stel-chapter-ornament {
+  display: block;
+  margin: 8px 0 2px;
+  color: var(--gold);
+  font-size: 2rem;
+  line-height: 1;
+}
+#stelmaszewscy .stel-chapter h2 {
+  display: inline-block;
+  margin: 0;
+  padding: 0 0 8px;
+  border-bottom: 1px solid var(--gold) !important;
+  color: #d7b36a !important;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  letter-spacing: .035em;
+  text-shadow: 0 1px 8px rgba(0,0,0,.24);
+}
+#stelmaszewscy .stel-chapter-subtitle {
+  margin: 12px 0 0;
+  color: var(--red);
+  font-size: 1.08rem;
+  font-style: italic;
+}
+#stelmaszewscy .stel-chapter-copy {
+  max-width: 54ch;
+  margin: 18px auto 22px;
+  font-size: .94rem;
+}
+#stelmaszewscy a.stel-chapter-link,
+#stelmaszewscy a.stel-chapter-link:link,
+#stelmaszewscy a.stel-chapter-link:visited {
+  display: inline-block;
+  padding: 11px 20px;
+  border: 1px solid #c09a55 !important;
+  color: #f7e6bd !important;
+  -webkit-text-fill-color: #f7e6bd !important;
+  background: #14283c !important;
+  background-color: #14283c !important;
+  box-shadow: 2px 2px 0 #9c793d !important;
+  text-decoration: none !important;
+  font-family: "Courier New", monospace;
+  font-size: .82rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+#stelmaszewscy a.stel-chapter-link:hover,
+#stelmaszewscy a.stel-chapter-link:focus-visible {
+  color: #fff3d6 !important;
+  -webkit-text-fill-color: #fff3d6 !important;
+  background: #8b1e1e !important;
+  background-color: #8b1e1e !important;
+}
+#stelmaszewscy .stel-chapter-link span { padding-left: 7px; }
+
+@media screen and (min-width: 601px) {
+  #stelmaszewscy.stel-section { margin: 30px auto 28px; }
+  #stelmaszewscy .stel-chapter {
+    max-width: 650px;
+    padding: 24px 34px 22px;
+    border: 0;
+    border-top: 1px solid rgba(169,124,32,.65);
+    border-bottom: 1px solid rgba(169,124,32,.65);
+    background: transparent;
+    box-shadow: none;
+  }
+  #stelmaszewscy .stel-chapter::before {
+    content: "❧";
+    top: -15px;
+    background: var(--paper);
+    font-size: 19px;
+  }
+  #stelmaszewscy .stel-chapter::after {
+    content: "✦  ✦  ✦";
+    bottom: -9px;
+    background: var(--paper);
+    font-size: 9px;
+    letter-spacing: .35em;
+  }
+  #stelmaszewscy .stel-chapter-number { margin-top: 15px; font-size: .78rem; }
+  #stelmaszewscy .stel-chapter-ornament { margin: 3px 0 0; }
+  #stelmaszewscy .stel-chapter h2 {
+    padding: 0 8px 7px;
+    font-size: clamp(2rem, 3.8vw, 2.8rem);
+  }
+  #stelmaszewscy .stel-chapter-subtitle { margin-top: 10px; font-size: 1rem; }
+  #stelmaszewscy .stel-chapter-copy {
+    max-width: 48ch;
+    margin: 12px auto 16px;
+    font-size: .94rem;
+    line-height: 1.65;
+  }
+  #stelmaszewscy a.stel-chapter-link { padding: 9px 18px; font-size: .76rem; }
+}
+
+@media screen and (max-width: 600px) {
+  #stelmaszewscy .stel-chapter { padding: 30px 18px; }
+  #stelmaszewscy .stel-chapter-number { margin-top: 18px; }
+  #stelmaszewscy .stel-chapter-copy { font-size: .94rem; }
+}

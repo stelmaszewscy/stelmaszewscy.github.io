@@ -797,3 +797,48 @@ footer{margin-top:38px;text-align:center;font:.78rem 'Courier New',monospace;bor
     hyphens:auto;
   }
 }
+
+
+/* Mobile section rhythm: equal, visibly generous spacing before every main heading. */
+@media screen and (max-width: 650px) {
+  :root {
+    --section-before: 44px;
+    --section-heading-after: 14px;
+    --section-panel-gap: 28px;
+  }
+
+  /* Main headings on the homepage and content pages, including headings
+     directly inside semantic section wrappers. */
+  .wrap > h2,
+  .wrap > section > h2,
+  .wrap > #app > h2,
+  .wrap > #app > section > h2 {
+    margin-top: var(--section-before) !important;
+    margin-bottom: var(--section-heading-after) !important;
+  }
+
+  /* The first heading follows the page introduction and needs less lead-in. */
+  .wrap > h2:first-of-type,
+  .wrap > #app > h2:first-of-type {
+    margin-top: 30px !important;
+  }
+
+  /* Headings that label content inside a card are not new page sections. */
+  .wrap > #app > .panel > h2,
+  .wrap > #app > .panel > .tree > h2,
+  body:has(.hero) .panel > h2 {
+    margin-top: 0 !important;
+    margin-bottom: 14px !important;
+  }
+
+  /* Normalize vertical gaps between sibling panels without double margins. */
+  .wrap > #app > .panel,
+  #app > .panel {
+    margin-bottom: var(--section-panel-gap) !important;
+  }
+  .wrap > #app > .panel + .panel,
+  body:has(.hero) #app > .panel + .panel,
+  #app > .panel + .panel {
+    margin-top: 0 !important;
+  }
+}

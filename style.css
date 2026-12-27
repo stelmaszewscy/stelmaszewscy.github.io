@@ -1,0 +1,784 @@
+/* ==========================================================================
+   STELMASZEWSCY DESIGN LAB — GŁÓWNY ARKUSZ EKRANOWY
+   Style wszystkich podstron; reguły druku znajdują się wyłącznie w druk.css.
+   Kolejność kaskady jest celowa: baza i strony → wspólny motyw → korekty.
+   Nie przenosić bloków między sekcjami bez sprawdzenia zależności.
+   ========================================================================== */
+
+/* SPIS SEKCJI
+   01. Strona główna
+   02. Mapa, drzewo rodów i schematy
+   03. Karta osoby i tablica Sosa
+   04. Drzewo rodziny
+   05. Źródła
+   06. O autorze
+   07. Wspólny motyw Royal Archive
+   08. Komponenty i korekty stron
+*/
+
+/* Strona główna */
+
+:root{
+  --paper:#e9dcc0; --paper2:#dccba5; --ink:#2b1d12; --red:#8b1e1e;
+  --gold:#a97c20; --line:#6b4f2a; --shadow:rgba(40,25,10,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif; line-height:1.6;
+  background:
+    radial-gradient(ellipse at 20% 10%,rgba(255,255,255,.18),transparent 55%),
+    radial-gradient(ellipse at 80% 90%,rgba(0,0,0,.18),transparent 55%),
+    repeating-linear-gradient(0deg,rgba(0,0,0,.025) 0 2px,transparent 2px 4px),
+    var(--paper);
+  transition:background-color .6s,color .6s;
+}
+body::after{ /* delikatny efekt CRT/skanów */
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:50;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px);
+  mix-blend-mode:multiply;
+}
+.wrap{max-width:980px; margin:0 auto; padding:24px 18px 60px}
+
+/* pasek górny */
+.topbar{
+  display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
+  font-family:"Courier New",monospace; font-size:.85rem; letter-spacing:.08em;
+  border-top:3px double var(--line); border-bottom:3px double var(--line);
+  padding:8px 4px; text-transform:uppercase;
+}
+
+/* nagłówek */
+header{text-align:center; padding:46px 10px 30px; position:relative}
+h1{
+  font-size:clamp(2rem,6vw,3.8rem); margin:.2em 0 .1em; letter-spacing:.04em;
+  font-variant:small-caps; text-shadow:2px 2px 0 var(--shadow);
+}
+.type{
+  font-family:"Courier New",monospace; font-size:1.05rem; min-height:1.6em;
+  border-right:2px solid var(--ink); display:inline-block; padding-right:4px;
+  animation:blink .8s steps(1) infinite;
+}
+@keyframes blink{50%{border-color:transparent}}
+.rule{
+  height:14px; margin:18px 0;
+  background:
+    linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat,
+    radial-gradient(circle,var(--gold) 3px,transparent 4px) center/18px 14px repeat-x;
+}
+
+/* ticker */
+.ticker{
+  overflow:hidden; white-space:nowrap; border:1px solid var(--line);
+  background:var(--paper2); font-family:"Courier New",monospace; font-size:.9rem;
+}
+.ticker span{display:inline-block; padding:6px 0; padding-left:100%; animation:scroll 40s linear infinite}
+@keyframes scroll{to{transform:translateX(-100%)}}
+.ticker:hover span{animation-play-state:paused}
+
+/* sekcje */
+h2{
+  font-variant:small-caps; font-size:1.7rem; margin:36px 0 6px;
+  border-bottom:1px solid var(--line); padding-bottom:4px;
+}
+.lead{max-width:70ch}
+.search{
+  width:100%; padding:12px 14px; margin:14px 0 4px; font:inherit;
+  background:var(--paper2); color:var(--ink); border:2px solid var(--line);
+  font-family:"Courier New",monospace;
+}
+.search:focus{outline:3px solid var(--gold)}
+
+/* karty linii rodowych */
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:18px; margin-top:16px}
+.card{
+  position:relative; background:var(--paper2); padding:18px 18px 16px;
+  border:1px solid var(--line); box-shadow:5px 5px 0 var(--shadow);
+  transition:transform .25s, box-shadow .25s;
+}
+.card::before{
+  content:""; position:absolute; inset:5px; border:1px dashed var(--line); pointer-events:none; opacity:.6;
+}
+.card:hover{transform:translate(-3px,-3px) rotate(-.4deg); box-shadow:9px 9px 0 var(--shadow)}
+.card h3{margin:0 0 2px; font-size:1.3rem}
+.card .where{font-family:"Courier New",monospace; font-size:.8rem; color:var(--red); text-transform:uppercase; letter-spacing:.08em}
+.card p{margin:.5em 0 0; font-size:.95rem}
+.hide{display:none}
+/* Naprawa filtra: karty są linkami <a class="card">, więc ten selektor musi mieć większą specyficzność niż a.card{display:block}. */
+.grid > a.card.hide{display:none !important}
+
+/* statystyki */
+.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; margin-top:16px}
+.stat{text-align:center; border:3px double var(--line); padding:16px 8px; background:var(--paper2)}
+.stat b{display:block; font-size:2.2rem; font-family:"Courier New",monospace; color:var(--red)}
+.stat small{text-transform:uppercase; letter-spacing:.1em; font-size:.7rem}
+
+/* przycisk */
+.btn{
+  display:inline-block; margin:10px 10px 0 0; padding:12px 22px; text-decoration:none;
+  color:var(--paper); background:var(--ink); font-family:"Courier New",monospace;
+  text-transform:uppercase; letter-spacing:.1em; border:2px solid var(--ink);
+  box-shadow:4px 4px 0 var(--red); transition:transform .15s, box-shadow .15s;
+}
+.btn:hover{transform:translate(2px,2px); box-shadow:2px 2px 0 var(--red)}
+.btn.alt{background:transparent; color:var(--ink)}
+
+.quote{
+  margin:30px 0 0; padding:18px 22px; border-left:5px solid var(--red);
+  background:var(--paper2); font-style:italic;
+}
+footer{
+  margin-top:50px; text-align:center; font-family:"Courier New",monospace; font-size:.8rem;
+  border-top:3px double var(--line); padding-top:14px; opacity:.85;
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  a.card{display:block;color:inherit;text-decoration:none}
+.card .dates{font-family:"Courier New",monospace;font-size:.85rem;color:var(--red)}
+  /* mapa rodzinna */
+.map-box{
+  position:relative; margin-top:16px;
+  border:2px solid var(--line); box-shadow:6px 6px 0 var(--shadow);
+  background:var(--paper2); overflow:hidden;
+}
+.map-box img{
+  display:block; width:100%; height:auto;
+  filter:sepia(.12) contrast(1.02);
+  transition:filter .6s;
+}
+
+.pin{
+  position:absolute; transform:translate(-50%,-50%);
+  display:inline-flex; align-items:center; justify-content:center;
+  background:none; border:none; padding:0; cursor:pointer; z-index:10;
+  transition:transform .15s;
+}
+.pin:hover,.pin.active{transform:translate(-50%,-50%) scale(1.06); z-index:20}
+.pin-num{
+  position:relative;
+  width:25px; height:25px; border-radius:50%; flex-shrink:0;
+  background:var(--red); color:#f7f1e3; border:2px solid #f7f1e3;
+  font-family:"Courier New",monospace; font-size:13px; font-weight:bold;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:2px 2px 0 rgba(0,0,0,.5);
+}
+.pin.gold .pin-num{background:var(--gold); color:#2b1d12}
+.pin.active .pin-num{box-shadow:0 0 0 3px var(--gold), 3px 3px 0 rgba(0,0,0,.6)}
+.pin-lbl{
+  position:absolute; top:50%; transform:translateY(-50%);
+  padding:1px 6px;
+  background:#2b1d12; color:#e9dcc0; border:1px solid var(--gold);
+  font-family:"Courier New",monospace; font-size:11px; letter-spacing:.03em;
+  white-space:nowrap; box-shadow:2px 2px 0 rgba(0,0,0,.45);
+}
+.pin .pin-lbl{left:calc(100% + 5px)}
+.pin.side-left .pin-lbl{left:auto; right:calc(100% + 5px)}
+
+
+/* okienko opisu miejsca pod mapą */
+.place-panel{
+  position:relative; margin-top:16px; padding:18px 20px;
+  background:var(--paper2); border:1px solid var(--line);
+  border-left:5px solid var(--red); box-shadow:5px 5px 0 var(--shadow);
+}
+.place-panel.gold{border-left-color:var(--gold)}
+.place-panel::before{
+  content:""; position:absolute; inset:5px; border:1px dashed var(--line);
+  pointer-events:none; opacity:.55;
+}
+.place-head{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.place-badge{
+  width:26px; height:26px; border-radius:50%;
+  background:var(--red); color:#f7f1e3;
+  font-family:"Courier New",monospace; font-weight:bold; font-size:13px;
+  display:inline-flex; align-items:center; justify-content:center;
+}
+.place-panel.gold .place-badge{background:var(--gold); color:#2b1d12}
+.place-head h3{margin:0; font-size:1.35rem; font-variant:small-caps}
+.place-period{
+  font-family:"Courier New",monospace; font-size:.82rem;
+  color:var(--red); text-transform:uppercase; letter-spacing:.08em;
+}
+.place-body p{margin:.65em 0 0; max-width:72ch}
+.place-empty{font-style:italic; opacity:.75}
+.place-links{
+  margin-top:12px; padding-top:10px; border-top:1px dashed var(--line);
+  font-family:"Courier New",monospace; font-size:.82rem;
+}
+.place-links a{color:var(--red); text-decoration:none; border-bottom:1px solid var(--red); margin-right:12px}
+.place-links a:hover{background:var(--red); color:var(--paper)}
+
+@media (max-width:600px){
+  .pin-num{width:20px; height:20px; font-size:11px; border-width:1.5px}
+  .pin-lbl{font-size:9px; padding:1px 4px}
+  .pin .pin-lbl{left:calc(100% + 3px)}
+  .pin.side-left .pin-lbl{left:auto; right:calc(100% + 3px)}
+}
+  /* --- DRZEWO RODÓW --- */
+.oak{position:relative;max-width:900px;margin:14px auto 0}
+.oak img{display:block;width:100%;height:auto}
+.oak-btn{position:absolute;transform:translate(-50%,-50%);padding:4px 9px;white-space:nowrap;text-decoration:none;
+ font:700 clamp(.62rem,1.55vw,.85rem) "Courier New",monospace;letter-spacing:.06em;text-transform:uppercase;
+ color:var(--paper,#e9dcc0);background:rgba(43,29,18,.92);border:1px solid var(--gold,#a97c20);
+ box-shadow:2px 2px 0 var(--shadow,rgba(40,25,10,.35));transition:background .15s,transform .15s}
+.oak-btn:hover,.oak-btn:focus{background:var(--red,#8b1e1e);transform:translate(-50%,-50%) scale(1.06);outline:none}
+.oak-list{display:none}
+@media (max-width:640px){
+ .oak-btn{display:none}
+ .oak-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+ .oak-list a{display:block;text-align:center;padding:12px 8px;text-decoration:none;font:700 .85rem "Courier New",monospace;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--paper,#e9dcc0);background:var(--ink,#2b1d12);
+  border:1px solid var(--gold,#a97c20);box-shadow:3px 3px 0 var(--shadow,rgba(40,25,10,.35))}
+}
+
+/* --- SCHEMAT RODZINNY --- */
+.schemat{margin:14px 0 26px}
+.schemat ul{list-style:none;margin:0;padding:0}
+.schemat li{position:relative}
+.sbox{display:block;background:var(--paper2);color:var(--ink);border:2px solid var(--line);border-radius:10px;
+ box-shadow:3px 3px 0 var(--shadow);padding:8px 10px;font-weight:700;font-size:.9rem;line-height:1.25;text-decoration:none;text-align:center}
+.sbox small{display:block;margin-top:2px;font:400 .72rem "Courier New",monospace;color:var(--red)}
+.sbox.adam{background:var(--ink);color:var(--paper);font-size:1.05rem}
+.sbox.anon{font-style:italic;font-weight:400}
+a.sbox{transition:background .15s,color .15s,transform .15s}
+a.sbox:hover,a.sbox:focus-visible{background:var(--ink);color:var(--paper);transform:translateY(-2px);outline:none}
+a.sbox:hover small,a.sbox:focus-visible small{color:var(--gold)}
+@media (min-width:700px){
+ .schemat ul{display:flex;justify-content:center;position:relative;padding-top:22px}
+ .schemat>ul{padding-top:0}
+ .schemat ul ul::before{content:"";position:absolute;top:0;left:50%;border-left:2px solid var(--line);height:22px}
+ .schemat li{display:flex;flex-direction:column;align-items:center;flex:1 1 0;min-width:0;padding:22px 5px 0}
+ .schemat>ul>li{padding-top:0}
+ .schemat li::before,.schemat li::after{content:"";position:absolute;top:0;right:50%;width:50%;height:22px;border-top:2px solid var(--line)}
+ .schemat li::after{right:auto;left:50%;border-left:2px solid var(--line)}
+ .schemat>ul>li::before,.schemat>ul>li::after{display:none}
+ .schemat li:first-child::before,.schemat li:last-child::after{border:0}
+ .schemat li:last-child::before{border-right:2px solid var(--line);border-radius:0 6px 0 0}
+ .schemat li:first-child::after{border-radius:6px 0 0 0}
+ .schemat li li li .sbox{font-size:.8rem;padding:7px 6px}
+ .schemat .sbox{width:100%;max-width:230px}
+ .schemat li li li .sbox{max-width:140px}
+}
+@media (max-width:699px){
+ .schemat ul ul{margin:8px 0 0 12px;padding-left:14px;border-left:2px solid var(--line)}
+ .schemat li{margin:8px 0}
+ .schemat li li::before{content:"";position:absolute;left:-14px;top:20px;width:12px;border-top:2px solid var(--line)}
+ .sbox{text-align:left}
+ a.sbox{position:relative;padding-right:30px}
+ a.sbox::after{content:"\2192";position:absolute;right:11px;top:50%;transform:translateY(-50%);color:var(--red)}
+}
+
+/* --- WYSZUKIWANIE PO RODACH I MIEJSCACH --- */
+.q-extra{margin:10px 0 4px;padding:10px 14px;background:var(--paper2);border:1px solid var(--line);font-size:.92rem}
+.q-extra h4{margin:8px 0 4px;font:700 .75rem "Courier New",monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--red)}
+.q-extra h4:first-child{margin-top:0}
+.q-extra ul{list-style:none;margin:0;padding:0}
+.q-extra li{padding:4px 0;border-bottom:1px dotted var(--line)}
+.q-extra li span{opacity:.75;font-size:.82rem}
+/* --- ROZWIJANY SCHEMAT --- */
+.schemat-box{margin:14px 0 18px;border:2px solid var(--line);box-shadow:3px 3px 0 var(--shadow)}
+.schemat-box>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;
+ padding:12px 14px;background:var(--paper2);font:700 .85rem "Courier New",monospace;letter-spacing:.06em;text-transform:uppercase}
+.schemat-box>summary::-webkit-details-marker{display:none}
+.schemat-box>summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--red)}
+.schemat-box[open]>summary::after{content:"−"}
+.schemat-box>summary:focus-visible{outline:3px solid var(--gold);outline-offset:-4px}
+.schemat-inner{padding:4px 14px 16px;border-top:1px dashed var(--line)}
+
+/* Karta osoby */
+
+
+body{margin:0;color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.6;background:var(--paper)}.wrap{max-width:980px;margin:auto;padding:24px 18px 60px}a{color:var(--red)}.back{font: .85rem 'Courier New',monospace;letter-spacing:.08em;text-transform:uppercase;border-top:3px double var(--line);border-bottom:3px double var(--line);padding:8px 4px;display:block}.role{font:.85rem 'Courier New',monospace;color:var(--red);text-transform:uppercase;letter-spacing:.1em;margin-top:28px}h1{font-variant:small-caps;font-size:clamp(2rem,6vw,3.2rem);margin:.1em 0}.dates{font:1.1rem 'Courier New',monospace}h2{font-variant:small-caps;font-size:1.6rem;margin:34px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}.lead{max-width:70ch}.note{font-size:.85rem;opacity:.85;margin:4px 0 12px}.scroll{overflow-x:auto;padding:4px 4px 12px}.heads,.ped{display:grid;grid-template-columns:repeat(4,minmax(180px,1fr));gap:8px 22px;min-width:800px}.heads div{font:.75rem 'Courier New',monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--red)}.ped{grid-template-rows:repeat(8,minmax(54px,auto))}.p{display:flex;flex-direction:column;justify-content:center;background:var(--paper2);border:1px solid var(--line);padding:6px 24px 6px 10px;position:relative;box-shadow:3px 3px 0 var(--shadow);font-size:.9rem}.p b{display:block;line-height:1.25}.p .d{font:.78rem 'Courier New',monospace;color:var(--red)}.p .m{font-size:.78rem;opacity:.85}.p .n{position:absolute;top:2px;right:6px;font:.65rem 'Courier New',monospace;opacity:.55}.p.empty{background:transparent;border-style:dashed;box-shadow:none;opacity:.6;font-style:italic}.p-foto{display:block;width:100%;max-width:170px;max-height:215px;aspect-ratio:1122/1402;object-fit:cover;object-position:center top;margin:0 auto 10px;border:1px solid var(--line)}.nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:40px;font:.85rem 'Courier New',monospace;text-transform:uppercase;letter-spacing:.06em}footer{margin-top:40px;text-align:center;font:.8rem 'Courier New',monospace;border-top:3px double var(--line);padding-top:14px}h3.gen{font-variant:small-caps;font-size:1.2rem;margin:22px 0 6px}.anc-grid{display:grid;grid-template-columns:1fr;gap:10px;margin:12px 0 26px}.sosa-pair{border:1px solid var(--line);background:var(--paper2);padding:8px;min-width:0}.sosa-pair-title{font:700 .78rem 'Courier New',monospace;letter-spacing:.06em;margin:0 0 7px}.sosa-pair-members{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.anc-card{min-width:0;background:var(--paper2);border:1px solid var(--line);border-left:3px solid var(--line);padding:10px;overflow-wrap:anywhere}.anc-card.unknown,.anc-card.sosa-missing{border-style:dashed;opacity:.8}.anc-top{display:flex;flex-direction:column-reverse;gap:5px}.anc-name{font-weight:bold;font-size:1rem;line-height:1.3}.anc-right{display:flex;align-items:center;gap:6px}.anc-sosa{padding:2px 6px;border-radius:4px;background:var(--red);color:#fff3dc;font:700 .75rem 'Courier New',monospace}.anc-meta{margin-top:6px;font:.8rem/1.45 'Courier New',monospace}.anc-meta div{margin-top:2px}.anc-note{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);font-size:.85rem;font-style:italic}.dot,.lv,.anc-lv{display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid var(--ink);vertical-align:middle;flex-shrink:0}.dot[data-lv='2'],.lv[data-lv='2'],.anc-lv[data-lv='2']{background:var(--ink)}.dot[data-lv='1'],.lv[data-lv='1'],.anc-lv[data-lv='1']{border-color:var(--gold);background:linear-gradient(90deg,var(--gold) 50%,transparent 50%)}.dot[data-lv='0'],.lv[data-lv='0'],.anc-lv[data-lv='0']{border-color:var(--line);opacity:.65}.lv{position:absolute;right:7px;bottom:6px}.lv-legend{font-size:.85rem;padding:8px 12px;border:1px dashed var(--line);background:rgba(220,203,165,.45)}.lv-legend .dot{margin-right:5px}.src{list-style:none;margin:8px 0 0;padding:0}.src li{padding:8px 0;border-bottom:1px dotted var(--line)}.src .s-who{font-size:.92rem}.src .s-sosa{font:.8rem 'Courier New',monospace;color:var(--red);margin-right:4px}.src .s-ev{font:.72rem 'Courier New',monospace;text-transform:uppercase;letter-spacing:.06em;opacity:.75;margin-left:4px}.src .s-t{font-weight:700}.src .s-meta{font-size:.85rem;opacity:.9}.src .s-n{font-size:.82rem;font-style:italic;opacity:.85}h3.sec-h{font:.8rem 'Courier New',monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--red);margin:18px 0 4px}@media(max-width:600px){.wrap{padding:15px 10px 40px}.sosa-pair{padding:6px}.sosa-pair-members{gap:5px}.anc-card{padding:7px 6px}.anc-name{font-size:.86rem}.anc-meta{font-size:.7rem}.anc-sosa{font-size:.68rem}}
+
+
+/* Drzewo rodziny */
+
+
+body{margin:0;color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.6;
+ background:repeating-linear-gradient(0deg,rgba(0,0,0,.025) 0 2px,transparent 2px 4px),var(--paper)}
+.wrap{max-width:980px;margin:0 auto;padding:24px 18px 60px}
+a{color:var(--red)}
+.back{font-family:"Courier New",monospace;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;
+ border-top:3px double var(--line);border-bottom:3px double var(--line);padding:8px 4px;display:block}
+.role{font-family:"Courier New",monospace;color:var(--red);text-transform:uppercase;letter-spacing:.1em;font-size:.85rem;margin-top:28px}
+h1{font-variant:small-caps;font-size:clamp(2rem,6vw,3.2rem);margin:.1em 0;text-shadow:2px 2px 0 var(--shadow)}
+.stat{font-family:"Courier New",monospace;font-size:1rem}
+h2{font-variant:small-caps;font-size:1.6rem;margin:34px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.lead{max-width:70ch}
+.note{font-size:.85rem;opacity:.85;margin:4px 0 14px}
+ol.chain{list-style:none;margin:0;padding:0 0 0 26px;position:relative}
+ol.chain::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;border-left:2px dashed var(--line)}
+ol.chain>li{position:relative;background:var(--paper2);border:1px solid var(--line);padding:10px 14px 12px;margin:0 0 18px;
+ box-shadow:3px 3px 0 var(--shadow)}
+ol.chain>li::before{content:"";position:absolute;left:-26px;top:16px;width:14px;height:14px;border-radius:50%;
+ background:var(--paper);border:3px solid var(--red)}
+ol.chain>li.first::before{background:var(--red)}
+ol.chain>li.last{border-left:5px solid var(--gold)}
+.gen{font-family:"Courier New",monospace;font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--red)}
+.nm{font-size:1.15rem;font-weight:bold;display:block}
+.d{font-family:"Courier New",monospace;font-size:.85rem;color:var(--red)}
+.m,.z{display:block;font-size:.85rem;opacity:.9}
+details{margin-top:8px}
+summary{cursor:pointer;font-family:"Courier New",monospace;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}
+.sib{list-style:none;margin:6px 0 0;padding:0}
+.sib li{padding:3px 0;border-bottom:1px dotted var(--line);font-size:.88rem}
+.sib .c{font-family:"Courier New",monospace;font-size:.75rem;color:var(--red);margin-left:4px}
+.sib .sp{display:block;font-size:.8rem;margin:1px 0 0 14px;opacity:.9}
+.marriages{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0 4px}
+.marriage-card{border:1px solid var(--line);border-left:5px solid hsl(var(--marriage-hue),32%,38%);background:hsl(var(--marriage-hue),30%,88%);padding:9px 11px;min-width:0}
+.marriage-title{font-weight:bold;font-variant:small-caps}
+.marriage-meta{display:block;font-size:.78rem;opacity:.85}
+.marriage-children{margin:6px 0 0;padding:5px 0 0 18px;border-top:1px dotted var(--line);font-size:.82rem}
+.marriage-children li{padding:1px 0}
+.sib li.marriage-mark{border-left:4px solid hsl(var(--marriage-hue),32%,38%);background:hsl(var(--marriage-hue),30%,88%);padding:4px 7px;margin:3px 0}
+.stel-branch{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0 24px}
+.stel-child{display:block;text-decoration:none;color:var(--ink);background:var(--paper2);border:1px solid var(--line);border-left:4px solid var(--red);padding:12px 14px;box-shadow:3px 3px 0 var(--shadow);transition:transform .18s,box-shadow .18s}
+.stel-child:hover{transform:translateY(-3px);box-shadow:5px 5px 0 var(--shadow)}
+.stel-child strong{display:block;font-variant:small-caps;font-size:1.08rem}
+.stel-child small{display:block;font:.76rem "Courier New",monospace;color:var(--red);margin:3px 0 6px}
+.stel-child em{display:block;font-size:.84rem;line-height:1.4}
+.stel-child .stel-spouse{display:block;font-size:.78rem;margin-top:7px;border-top:1px dotted var(--line);padding-top:6px}
+.stel-child .stel-status{display:inline-block;font:.68rem "Courier New",monospace;text-transform:uppercase;letter-spacing:.05em;margin-top:8px;color:#5a4528}
+@media(max-width:520px){.stel-branch{grid-template-columns:1fr}}
+.go{display:inline-block;margin-top:8px;font-family:"Courier New",monospace;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}
+.nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:40px;
+ font-family:"Courier New",monospace;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}
+footer{margin-top:40px;text-align:center;font-family:"Courier New",monospace;font-size:.8rem;border-top:3px double var(--line);padding-top:14px}
+
+
+/* Źródła */
+
+
+body{margin:0;color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.6;
+ background:repeating-linear-gradient(0deg,rgba(0,0,0,.025) 0 2px,transparent 2px 4px),var(--paper)}
+.wrap{max-width:980px;margin:0 auto;padding:24px 18px 60px}
+a{color:var(--red)}
+.back{font-family:"Courier New",monospace;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;
+ border-top:3px double var(--line);border-bottom:3px double var(--line);padding:8px 4px;display:block}
+.role{font-family:"Courier New",monospace;color:var(--red);text-transform:uppercase;letter-spacing:.1em;font-size:.85rem;margin-top:28px}
+h1{font-variant:small-caps;font-size:clamp(2rem,6vw,3.2rem);margin:.1em 0;text-shadow:2px 2px 0 var(--shadow)}
+.stat{font-family:"Courier New",monospace;font-size:1rem}
+h2{font-variant:small-caps;font-size:1.4rem;margin:30px 0 6px;border-bottom:1px solid var(--line);padding-bottom:4px}
+h3{font-family:"Courier New",monospace;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--red);margin:16px 0 4px}
+.lead{max-width:70ch}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:14px 0}
+.lg{background:var(--paper2);border:1px solid var(--line);padding:10px 12px;font-size:.9rem;box-shadow:3px 3px 0 var(--shadow)}
+.lg b{display:block;font-family:"Courier New",monospace;font-size:1.05rem}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;border:2px solid var(--ink);margin-right:8px;vertical-align:middle}
+.dot[data-lv="2"]{background:var(--ink)}
+.dot[data-lv="1"]{border-color:var(--gold);background:linear-gradient(90deg,var(--gold) 50%,transparent 50%)}
+.dot[data-lv="0"]{border-color:var(--line);opacity:.65}
+.lg small{display:block;margin-top:2px;opacity:.85}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{font:700 .75rem "Courier New",monospace;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;
+ color:var(--ink);background:var(--paper2);border:1px solid var(--line);padding:6px 10px;border-radius:999px}
+.chip b{color:var(--red);margin-left:4px}
+.chip.on{background:var(--ink);color:var(--paper)}
+.chip.on b{color:var(--gold)}
+.chip:focus-visible,.search:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.search{width:100%;padding:12px 14px;margin:6px 0 4px;font:inherit;background:var(--paper2);color:var(--ink);
+ border:2px solid var(--line);font-family:"Courier New",monospace}
+ul.src{list-style:none;margin:8px 0 0;padding:0}
+ul.src li{padding:8px 0;border-bottom:1px dotted var(--line)}
+.s-who{font-size:.92rem}
+.s-sosa{font-family:"Courier New",monospace;color:var(--red);font-size:.8rem;margin-right:4px}
+.s-ev{font-family:"Courier New",monospace;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;opacity:.75;margin-left:4px}
+.s-t{font-weight:700}
+.s-meta{font-size:.85rem;opacity:.9}
+.s-n{font-size:.82rem;font-style:italic;opacity:.85}
+.sec ul.src li{opacity:.9}
+.hide{display:none}
+.empty{font-style:italic}
+details.todo{margin-top:30px;border:1px dashed var(--line);padding:8px 14px;background:rgba(220,203,165,.45)}
+details.todo summary{cursor:pointer;font-family:"Courier New",monospace;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}
+details.todo p{font-size:.88rem;margin:6px 0}
+footer{margin-top:40px;text-align:center;font-family:"Courier New",monospace;font-size:.8rem;border-top:3px double var(--line);padding-top:14px}
+
+
+/* O autorze */
+
+
+body{margin:0;color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.65;
+ background:repeating-linear-gradient(0deg,rgba(0,0,0,.025) 0 2px,transparent 2px 4px),var(--paper)}
+.wrap{max-width:980px;margin:0 auto;padding:24px 18px 60px}
+a{color:var(--red)}
+.back{font-family:"Courier New",monospace;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;
+ border-top:3px double var(--line);border-bottom:3px double var(--line);padding:8px 4px;display:block}
+.role{font-family:"Courier New",monospace;color:var(--red);text-transform:uppercase;letter-spacing:.1em;font-size:.85rem;margin-top:28px}
+h1{font-variant:small-caps;font-size:clamp(2rem,6vw,3.2rem);margin:.1em 0;text-shadow:2px 2px 0 var(--shadow)}
+h2{font-variant:small-caps;font-size:1.6rem;margin:34px 0 10px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.lead{max-width:70ch}
+.box{
+  background:var(--paper2);
+  border:1px solid var(--line);
+  border-left:4px solid var(--line);
+  box-shadow:3px 3px 0 var(--shadow);
+  padding:14px 16px;
+  margin:24px 0;
+  max-width:70ch;
+}
+.box b{color:var(--red);font-family:"Courier New",monospace;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:4px}
+ul{max-width:70ch;padding-left:20px}
+li{margin-bottom:8px}
+footer{margin-top:48px;text-align:center;font-family:"Courier New",monospace;font-size:.8rem;
+ border-top:3px double var(--line);padding-top:14px}
+ .btn{
+  display:inline-block; margin:8px 8px 0 0; padding:10px 20px; text-decoration:none;
+  color:var(--paper); background:var(--ink); font-family:"Courier New",monospace;
+  text-transform:uppercase; letter-spacing:.1em; border:2px solid var(--ink);
+  box-shadow:4px 4px 0 var(--red); transition:transform .15s, box-shadow .15s;
+}
+ .sepia-links {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .sepia-btn {
+    display: inline-block;
+    padding: 7px 16px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-decoration: none;
+    color: #f6efe2;
+    background-color: #704214;
+    border: 1px solid #4e2d0d;
+    border-radius: 5px;
+    box-shadow: 0 1px 3px rgba(59, 35, 14, 0.25);
+    transition: background-color 0.2s ease, transform 0.15s ease;
+  }
+
+  .sepia-btn:hover {
+    background-color: #56320f;
+    color: #fffaf0;
+    transform: translateY(-1px);
+  }
+
+  .sepia-btn:active {
+    transform: translateY(0);
+  }
+
+
+/* Wspólny motyw Royal Archive i komponenty dodatkowe */
+
+/* merged: royal-archive.css */
+/* ROYAL ARCHIVE DELUXE | Design Lab. CSS only; genealogical records unchanged. */
+@media screen {
+:root{--paper:#0a1422;--paper2:#192b3e;--ink:#f4e9d5;--red:#dfb66c;--gold:#d7ac60;--line:#92784f;--shadow:rgba(0,0,0,.36)}
+html{background:#08111d}body{color:var(--ink);background:radial-gradient(ellipse at 50% -10%,rgba(211,158,77,.2),transparent 38%),radial-gradient(ellipse at 100% 60%,rgba(43,88,119,.22),transparent 55%),repeating-linear-gradient(90deg,transparent 0 89px,rgba(225,184,112,.015) 90px),linear-gradient(145deg,#08111e,#13283b 55%,#0b1727)}body::after{opacity:.08;mix-blend-mode:screen}
+.wrap{max-width:1080px;border-left:1px solid rgba(207,168,100,.24);border-right:1px solid rgba(207,168,100,.24)}
+.topbar,.back{color:#e6c991;border-color:#9c8154}.back{background:#101f31;padding:12px 15px;text-decoration:none}.back:hover{background:#253d52}
+/* 1: archive entrance, compact but theatrical */
+header{position:relative;isolation:isolate;overflow:hidden;margin:22px 0 28px;padding:42px 18px 40px;border:1px solid #a88b5c;background:radial-gradient(ellipse at center,rgba(215,171,96,.17),transparent 64%),linear-gradient(135deg,#20374c,#0a192a 65%,#20344a);box-shadow:inset 0 0 0 5px #0d1d30,inset 0 0 0 6px #9d8255,0 22px 48px rgba(0,0,0,.4)}
+header::before{content:'✦  ARCHIWUM RODZINNE  ✦';display:block;color:#e7c17f;font:700 .72rem 'Courier New',monospace;letter-spacing:.32em;margin-bottom:12px}
+header::after{content:'❦';position:absolute;right:4%;bottom:-98px;font:250px Georgia,serif;color:rgba(228,185,105,.12);pointer-events:none;z-index:-1;transform:rotate(-20deg)}
+h1{color:#fff2d9;font-size:clamp(2.1rem,5vw,3.7rem);line-height:1.13;letter-spacing:.045em;font-weight:500;text-shadow:0 2px 0 #795b34,0 14px 28px #050b15}.type{color:#e7cda0;border-right-color:#e7c17f}.role{color:#e7c17f}.dates{color:#eed5a8}
+h2{color:#f4d9a3;border-bottom:1px solid #92784f;padding-bottom:12px;font-size:clamp(1.6rem,3vw,2.1rem)}h2::before{content:'✥ ';color:#e3b967}.rule{height:26px;background:linear-gradient(90deg,transparent,#b6975b,transparent) center/100% 1px no-repeat,radial-gradient(circle,#e6c37d 5px,#0c1929 6px,#d0a765 7px,transparent 9px) center/30px 24px no-repeat}.ticker{background:#24384b;border:1px solid #8b734c;color:#e8d2a8}
+/* 2: museum record cards */
+.stat,.card,a.card{position:relative;background:linear-gradient(145deg,#263e52,#15283b 72%);border:1px solid #a78b5c;border-radius:4px;box-shadow:inset 0 0 0 4px #1a2e40,inset 0 0 0 5px rgba(213,171,100,.32),0 15px 30px rgba(0,0,0,.35)}.stat{padding:22px 9px}.stat::before{content:'✦';display:block;color:#dfbb7a}.stat b{color:#f4cc85;font-family:Georgia,serif}.stat small{color:#e5d4b6}.card,a.card{padding:25px 21px 22px;transition:transform .28s,box-shadow .28s,border-color .28s}.card::before{content:'❧';display:block;position:static;inset:auto;border:0;opacity:1;color:#d9b473;font-size:1.7rem;line-height:1;margin-bottom:10px}.card:hover{transform:translateY(-5px) rotate(0deg);border-color:#f0c986;box-shadow:inset 0 0 0 4px #1a2e40,0 23px 43px rgba(0,0,0,.5)}.card h3{color:#fff1d9;font-size:1.45rem}.card .where,.card .dates{color:#edc580}.search{background:#13283b;border:1px solid #b49765;border-radius:4px;color:#fff5e4;padding:16px}.search::placeholder{color:#c7c0b3}
+.btn{background:linear-gradient(120deg,#f6dca3,#c89b51,#a97837);color:#111b29;border:1px solid #f2cf8e;border-radius:4px;box-shadow:0 7px 0 #654a2c,0 15px 25px #060c16;position:relative;overflow:hidden}.btn:hover{transform:translateY(-2px);box-shadow:0 9px 0 #654a2c,0 18px 29px #060c16}.btn::after{content:'';position:absolute;inset:-50%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.35) 50%,transparent 58%);transform:translateX(-140%);transition:transform .65s;pointer-events:none}.btn:hover::after{transform:translateX(140%)}.btn.alt{background:#172a3d;color:#f3d9a8}
+/* 3: cartographic atlas without touching pin coordinates */
+.map-box{position:relative;border:7px ridge #b39763;outline:1px solid #4c402e;background:#102336;box-shadow:inset 0 0 0 4px #14283a,0 24px 48px #050c17}.map-box::before{content:'✦';position:absolute;left:9px;top:7px;color:#e4c28c;text-shadow:0 2px 8px #09121d;z-index:8;pointer-events:none}.map-box img{filter:sepia(.13) saturate(.86) contrast(1.06)}.pin-num{background:linear-gradient(145deg,#edca85,#a77635);color:#0c1c2c;border:2px solid #fff0ce;box-shadow:0 0 0 3px #1b2d3c,0 4px 13px #050d18;transition:box-shadow .25s,filter .25s}.pin:hover .pin-num,.pin.active .pin-num{filter:brightness(1.12);box-shadow:0 0 0 4px #f6d590,0 0 22px rgba(242,190,100,.65)}.pin-lbl{background:#142439;color:#f3dfb6;border-color:#e0b772}.place-panel{position:relative;background:linear-gradient(135deg,#253d51,#14283b);border:1px solid #9c8154;border-left:5px solid #d7ac60;border-radius:4px;padding:23px;box-shadow:inset 0 0 0 4px #182b3c,0 14px 35px #060d18}.place-panel::before{display:none}.place-badge{background:#c79c58;color:#101927}.place-period,.place-links a{color:#e8c17d}
+/* 4: pedigree panels and Sosa markers. Original grid positions remain authoritative. */
+.heads div{color:#e6c17c;font-weight:bold}.ped{position:relative;background:linear-gradient(90deg,rgba(175,130,70,.07),transparent 50%,rgba(175,130,70,.07));border-radius:5px}.p{background:linear-gradient(145deg,#274258,#172d42);border:1px solid #a58a58;border-left:4px solid #d6b171;border-radius:5px;color:#f8ebd4;box-shadow:0 5px 15px #07111d;transition:background .2s,box-shadow .2s}.p:nth-child(even){border-left-color:#86aeb5}.p:hover{background:#344e62;box-shadow:0 0 0 2px #c8a36a,0 8px 22px #050c15}.p b{color:#fff2d8}.p .d{color:#e9c47d}.p .n{background:#e7c27f;color:#0c1a2b;opacity:1;border-radius:4px;padding:1px 5px;top:4px;right:5px;font-weight:bold}.p.empty{background:#102235;border-style:dashed;opacity:.8}.p-foto{border:2px solid #d5b376;box-shadow:0 5px 15px #050b13}.lv-legend{background:#1b2e41;border:1px solid #9a815b;color:#f4e7d2}.dot[data-lv='2'],.lv[data-lv='2'],.anc-lv[data-lv='2']{background:#f4e9d5;border-color:#f4e9d5}
+/* 5: restrained transitions and visual polish */
+.schemat-box,.q-extra{background:#1d3247;border:1px solid #9c8154;box-shadow:0 15px 35px #060d18}.schemat-box>summary{background:#2a4155;color:#f1d8a6}.sbox{background:#254056;color:#f8e7c9;border:1px solid #aa8e5d}.sbox small{color:#e8c17d}.sbox.adam{background:#c5a36b;color:#111b29}.sbox:hover{box-shadow:0 0 0 2px #d3ac6c,0 9px 20px #060d18}.oak-btn,.oak-list a{background:#15283c;color:#f7dfae;border:1px solid #e1b975}.quote{background:#253b50;border-left:5px solid #d7ac60;color:#f0ddbc}footer{border-color:#a78b5c;color:#dfcfb1}a{color:#f0c77f}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #f3d48d;outline-offset:3px}
+/* Keep the approved two-column generation list, including mobile. */
+h3.gen{font:600 clamp(1.2rem,2.7vw,1.55rem)/1.4 Georgia,serif;color:#f0cd8e;margin:30px 0 14px;padding:12px 16px;background:linear-gradient(90deg,#2a3d4e,#142536);border-left:4px solid #d5ad6b;border-bottom:1px solid #8e7752}
+.anc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0 32px}.anc-card{min-width:0;min-height:120px;padding:18px;background:linear-gradient(140deg,#253d51,#14283c);border:1px solid #a88c5c;border-radius:8px;box-shadow:inset 0 0 0 3px #1a2e41,0 9px 25px #07101a;opacity:1}.anc-card.unknown{opacity:1;background:#1b2c3d;border:1px dashed #9a8a6f}.anc-top{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:12px}.anc-right{display:flex;align-items:center;gap:9px}.anc-sosa{background:linear-gradient(135deg,#f2d493,#bf914e);color:#122237;border-radius:5px;padding:3px 10px;font:700 .86rem/1.4 'Courier New',monospace}.anc-name{font:700 clamp(1.12rem,2vw,1.45rem)/1.35 Georgia,serif;color:#fff2da;overflow-wrap:anywhere}.anc-card.unknown .anc-name{color:#ded6ca}.anc-meta{font:400 1rem/1.6 Georgia,serif;color:#f1e5d3;margin-top:10px;overflow-wrap:anywhere}.anc-meta div+div{color:#e3cba7;margin-top:5px}.anc-note{font-size:.92rem;color:#e3cba7}
+@media(max-width:650px){.wrap{padding:12px 10px 40px}header{padding:32px 10px}.anc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.anc-card{min-height:0;padding:11px 9px;border-radius:5px}.anc-top{gap:8px}.anc-name{font-size:clamp(.9rem,3.4vw,1.1rem)}.anc-meta{font-size:clamp(.78rem,2.8vw,.9rem);line-height:1.45}.anc-sosa{font-size:.72rem;padding:2px 6px}.anc-right{gap:5px}.anc-lv{width:9px;height:9px}h3.gen{padding:10px;font-size:1.16rem}.map-box{border-width:4px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+}
+
+
+/* merged: family-contrast.css */
+/* Royal Archive: readable family relationships. Screen only; no data changes. */
+@media screen {
+/* descendant lineage */
+ol.chain::before{border-left:2px solid #caa567}
+ol.chain>li{background:linear-gradient(135deg,#223a50,#14283d);border:1px solid #a88c5c;border-left:4px solid #cba566;color:#f7ebd8;box-shadow:0 9px 25px rgba(0,0,0,.27);border-radius:5px;padding:15px 17px;margin-bottom:18px}
+ol.chain>li::before{background:#14283d;border:3px solid #dfb66c;box-shadow:0 0 0 3px #0d1b2b}
+ol.chain>li.first::before{background:#dfb66c}
+ol.chain>li.last{border-left:5px solid #edc680}
+.chain .gen{color:#e9bf78;font-weight:bold;font-size:.76rem}
+.chain .nm{color:#fff2d9;font-size:clamp(1.13rem,2.5vw,1.4rem);line-height:1.4}
+.chain .d{color:#e8c586;font-size:.9rem}
+.chain .m,.chain .z{color:#e9dfce;opacity:1;font-size:.9rem}
+.chain details{margin-top:12px;border:1px solid #806f55;border-radius:4px;background:#13283c;overflow:hidden}
+.chain details>summary{color:#f1d39d;background:#243c50;padding:10px 13px;font-weight:700;font-size:.82rem;list-style-position:inside}
+.chain details[open]>summary{border-bottom:1px solid #806f55;background:#2a4256}
+.chain details>summary:hover{background:#344d61}
+/* siblings and descendants */
+.sib{padding:8px 12px 12px;margin:0;background:#13283c}
+.sib li{color:#f5e8d5;background:transparent;border-bottom:1px dotted #74674f;font-size:.93rem;padding:8px 6px;overflow-wrap:anywhere}
+.sib li:last-child{border-bottom:0}
+.sib .c{color:#f1c47c;font-size:.8rem;font-weight:700}
+.sib .sp{color:#d9d6cd;opacity:1;font-size:.85rem;margin:4px 0 0 10px}
+.sib li.marriage-mark{background:linear-gradient(90deg,hsl(var(--marriage-hue),27%,28%),#20374a);color:#fff2dc;border:1px solid hsl(var(--marriage-hue),43%,57%);border-left:4px solid hsl(var(--marriage-hue),62%,68%);border-radius:3px;padding:9px 11px;margin:7px 0}
+.sib li.marriage-mark .sp{color:#f5e4c8}
+/* separate marriage groups, dark with light text */
+.marriages{gap:12px;margin:14px 0 7px}
+.marriage-card{background:linear-gradient(135deg,hsl(var(--marriage-hue),27%,26%),#1b3044);border:1px solid hsl(var(--marriage-hue),37%,55%);border-left:5px solid hsl(var(--marriage-hue),62%,68%);border-radius:5px;color:#f8ebd8;padding:14px;box-shadow:0 7px 17px rgba(0,0,0,.25);min-width:0;overflow-wrap:anywhere}
+.marriage-title{color:#fff1d5;font-size:1.04rem;line-height:1.45}
+.marriage-meta{color:#e5d7c2;opacity:1;font-size:.85rem}
+.marriage-children{color:#f8ebd8;border-top:1px dotted #b49a73;padding-top:9px;font-size:.9rem;line-height:1.65}
+.marriage-children li{color:#f8ebd8;padding:3px 0}
+.marriage-card a,.sib a{color:#ffda95;text-decoration:underline;text-underline-offset:3px}
+/* side branches and children of the Stelmaszewski line */
+.stel-child{background:linear-gradient(145deg,#273f53,#14283d);color:#f5e9d6;border:1px solid #9c8154;border-left:4px solid #dfb66c;border-radius:5px;box-shadow:0 9px 22px rgba(0,0,0,.26);padding:15px}
+.stel-child strong{color:#fff0d4;font-size:1.12rem}
+.stel-child small{color:#eac27d;font-size:.85rem}
+.stel-child em,.stel-child .stel-spouse{color:#e8dfd0;opacity:1}
+.stel-child .stel-status{color:#f2cc8c;background:#233c50;border:1px solid #9d8258;border-radius:3px;padding:4px 7px}
+a.stel-child:hover{transform:translateY(-3px);border-color:#f1c781;box-shadow:0 16px 30px rgba(0,0,0,.36);color:#fff5e2}
+@media(max-width:600px){.marriages{grid-template-columns:1fr}.marriage-card{padding:12px}.sib{padding:6px 9px}.chain .nm{font-size:1.17rem}}
+}
+
+
+/* merged: ancestor-compact.css */
+/* Compact ancestor presentation; Sosa couples generated in osoba.html. */
+@media screen {
+.anc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px;margin:12px 0 26px;align-items:stretch}
+.sosa-pair{display:block;min-width:0;background:linear-gradient(145deg,#22394d,#142638);border:1px solid #b49763;border-left:4px solid #dfb66c;border-radius:6px;padding:10px 12px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.sosa-pair-title{display:block;color:#f0cb86;font:700 .82rem/1.4 'Courier New',monospace;letter-spacing:.06em;margin:0 0 9px;overflow-wrap:anywhere}
+.sosa-pair-members{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px;align-items:stretch}
+.sosa-pair .anc-card{min-width:0;min-height:0;margin:0;padding:9px;background:#1b3044;border:1px solid #876f4c;border-radius:4px;box-shadow:none;overflow-wrap:anywhere}
+.sosa-pair .anc-card.sosa-father{border-left:3px solid #d7ac60}.sosa-pair .anc-card.sosa-mother{border-left:3px solid #8bb8c1}
+.sosa-pair .anc-card.unknown,.sosa-pair .anc-card.sosa-missing{background:#17293a;border-style:dashed;opacity:.85}
+.sosa-pair .anc-top{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:5px}.sosa-pair .anc-right{display:inline-flex;align-items:center;gap:6px}
+.sosa-pair .anc-sosa{padding:2px 6px;font:700 .72rem/1.4 'Courier New',monospace;border-radius:3px;background:#e4bd77;color:#142439}
+.sosa-pair .anc-name{display:block;font:700 clamp(.86rem,1.3vw,1.05rem)/1.3 Georgia,serif;color:#fff0d6;overflow-wrap:anywhere}
+.sosa-pair .anc-meta{margin-top:7px;font:400 .78rem/1.45 Georgia,serif;color:#f2e5cf;overflow-wrap:anywhere}
+.sosa-pair .anc-meta div+div{margin-top:3px}.sosa-pair .anc-note{font-size:.77rem;margin-top:6px;padding-top:6px}
+h3.gen{font-size:1.15rem;padding:7px 11px;margin:23px 0 9px}
+/* Mobile: two couple modules across, but father and mother stacked inside each. */
+@media(max-width:760px){
+.anc-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
+.sosa-pair{padding:7px 6px;min-width:0}
+.sosa-pair-title{font-size:clamp(.62rem,2.1vw,.77rem);letter-spacing:0;line-height:1.35}
+.sosa-pair-members{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:7px;align-items:start}
+.sosa-pair .anc-card{padding:9px 8px;min-width:0}
+.sosa-pair .anc-name{font-size:clamp(.86rem,3.4vw,1.04rem);line-height:1.35;overflow-wrap:break-word}
+.sosa-pair .anc-meta{font-size:clamp(.75rem,2.8vw,.88rem);line-height:1.45}
+.sosa-pair .anc-sosa{font-size:.7rem}
+}
+}
+
+
+/* merged: stelmaszewscy-cards.css */
+/* Screen-only overrides for osoba-2.html. !important is needed because its inline stylesheet follows druk.css. */
+@media screen {
+body:has(.hero){background:radial-gradient(ellipse at 50% -10%,rgba(211,158,77,.14),transparent 45%),linear-gradient(145deg,#08111e,#14283c 55%,#0b1727)!important;color:#f4e9d5!important}
+body:has(.hero) .wrap{background:transparent!important}
+body:has(.hero) a{color:#f1c984!important}
+body:has(.hero) .back{background:#102136!important;color:#f0cf92!important;border-color:#9c8154!important}
+body:has(.hero) .prn{color:#f0cf92!important}
+body:has(.hero) .hero{background:radial-gradient(ellipse at center,rgba(218,173,97,.17),transparent 65%),linear-gradient(135deg,#20384d,#0d1e31)!important;border:1px solid #a88b5c!important;box-shadow:inset 0 0 0 5px #0d1d30,inset 0 0 0 6px #9d8255,0 18px 40px #060d18!important;padding:34px 18px!important;margin-top:22px!important}
+body:has(.hero) .hero::before{color:#e7c17f!important}
+body:has(.hero) .hero .eyebrow,body:has(.hero) .role,body:has(.hero) .mono{color:#e8c17d!important}
+body:has(.hero) .hero h1{color:#fff0d4!important;font-size:clamp(2rem,5vw,3.5rem)!important;text-shadow:0 4px 18px #050b14!important}
+body:has(.hero) .hero .dates,body:has(.hero) .person-dates{color:#f0c986!important}
+body:has(.hero) .hero p{color:#f2e3ca!important}
+body:has(.hero) .parents-links{background:#1c3045!important;border:1px solid #a58a58!important;color:#f5e6ce!important;box-shadow:0 8px 25px #060d18!important}
+body:has(.hero) .parents-links strong{color:#e8c17d!important}
+body:has(.hero) .panel{background:linear-gradient(140deg,#21384d,#12263b)!important;border:1px solid #a58a58!important;color:#f4e9d5!important;box-shadow:0 15px 35px #060d18!important}
+body:has(.hero) .panel::before{border-color:rgba(221,181,111,.28)!important}
+body:has(.hero) .panel h2,body:has(.hero) .panel h3{color:#f4d9a3!important;border-color:#9c8154!important}
+body:has(.hero) .person-name{color:#fff0d4!important}
+body:has(.hero) .story,body:has(.hero) .story p{color:#f3e5d1!important}
+body:has(.hero) .portrait,body:has(.hero) .portrait-fallback{background:#1a2d40!important;border-color:#d1ad70!important;color:#e8d5b4!important}
+body:has(.hero) .kids{background:#1b3045!important;border-left-color:#e3b971!important;color:#f4e7d2!important}
+
+
+
+
+
+body:has(.hero) .generation-section h3,body:has(.hero) .ancestor-heads div{color:#e7c17f!important}
+body:has(.hero) .ancestor-node{background:#20374b!important;color:#f4e7d3!important;border:1px solid #a58a58!important;box-shadow:0 5px 15px #060d18!important}
+body:has(.hero) .ancestor-node.empty{background:#11263a!important;opacity:.85!important}
+body:has(.hero) .ancestor-node .node-dates{color:#e7c17f!important}
+body:has(.hero) .ancestor-node .node-place{color:#e8d7bc!important;opacity:1!important}
+body:has(.hero) .ancestor-node .node-num{color:#e7c17f!important;opacity:1!important}
+body:has(.hero) .nav a{background:#20384c!important;border-color:#a58a58!important;color:#f1d29b!important}
+body:has(.hero) footer{color:#d9c6a7!important;border-color:#9c8154!important}
+}
+
+/* merged: osoba-2.css */
+@media screen {
+/* Karty dzieci Jana i Ewy: layout only. Shared colors are in royal-archive.css and stelmaszewscy-cards.css. */
+
+body{margin:0;font-family:Georgia,'Times New Roman',serif;line-height:1.6}
+.wrap{max-width:1080px;margin:auto;padding:24px 18px 60px}
+.back{font:.82rem 'Courier New',monospace;letter-spacing:.08em;text-transform:uppercase;border-block:3px double var(--line);padding:8px 4px;display:block;text-decoration:none}
+.hero{text-align:center;padding:34px 12px 24px;border-bottom:1px solid var(--line)}
+.eyebrow,.role,.mono{font-family:'Courier New',monospace;text-transform:uppercase;letter-spacing:.12em}.eyebrow{font-size:.76rem}
+h1{font-variant:small-caps;font-size:clamp(2.2rem,7vw,4rem);line-height:1.1;margin:.2em 0}.dates{font:1rem 'Courier New',monospace}.hero p{max-width:68ch;margin:12px auto 0}
+.panel{padding:clamp(16px,3vw,28px);margin:22px 0;position:relative}.panel>*{position:relative}
+h2{font-variant:small-caps;font-size:1.65rem;margin:0 0 10px;border-bottom:1px solid var(--line);padding-bottom:5px}h3{font-variant:small-caps;margin:0 0 8px;font-size:1.25rem}
+.couple{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.person{min-width:0}.person-head{display:flex;gap:14px;align-items:flex-start}
+.portrait,.portrait-fallback{width:clamp(112px,20vw,190px);aspect-ratio:4/5;flex:none;padding:4px;object-fit:cover;object-position:center top}.portrait-fallback{display:grid;place-items:center;text-align:center;padding:12px;font:.75rem 'Courier New',monospace;border-style:dashed}
+.person-name{font-variant:small-caps;font-size:1.45rem;line-height:1.2;margin:2px 0 6px}.person-dates{font:.85rem 'Courier New',monospace}.story{margin-top:14px}.story p{margin:0 0 9px}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:18px 0}.kids{border-left:3px solid var(--gold);padding:9px 13px;margin-top:16px}.kids ul{margin:5px 0 0;padding-left:20px}
+.tree{margin-top:16px}.ancestor-node a{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+.ancestor-scroll{overflow-x:auto;padding:4px 4px 14px;touch-action:pan-x pan-y}.ancestor-heads,.ancestor-ped{display:grid;grid-template-columns:repeat(4,minmax(180px,1fr));gap:8px 22px;min-width:800px}.ancestor-heads div{font:.75rem 'Courier New',monospace;text-transform:uppercase;letter-spacing:.1em}.ancestor-ped{grid-template-rows:repeat(8,minmax(64px,auto))}
+.ancestor-node{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:7px 22px 7px 10px;position:relative;font-size:.88rem}.ancestor-node b{display:block;line-height:1.25}.ancestor-node .node-dates{font:.76rem 'Courier New',monospace}.ancestor-node .node-place{font-size:.76rem}.ancestor-node .node-num{position:absolute;top:2px;right:6px;font:.65rem 'Courier New',monospace}.ancestor-node.empty{border-style:dashed;font-style:italic}
+.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:30px;font:.8rem 'Courier New',monospace;text-transform:uppercase;letter-spacing:.06em}.nav a{padding:8px 10px;border:1px solid var(--line);text-decoration:none}
+footer{margin-top:38px;text-align:center;font:.78rem 'Courier New',monospace;border-top:3px double var(--line);padding-top:14px}.error{text-align:center;padding:55px 15px}
+.eyebrow a{text-decoration:none;border-bottom:1px dotted currentColor}
+.parents-links{display:flex;justify-content:center;align-items:center;gap:10px 22px;flex-wrap:wrap;margin:18px auto 0;padding:12px 16px;max-width:680px;text-align:center}.parents-links strong{font:700 .72rem 'Courier New',monospace;text-transform:uppercase;letter-spacing:.1em}.parents-links a{font-variant:small-caps;font-size:1.08rem;text-decoration-color:var(--gold);text-underline-offset:3px}
+
+@media(max-width:680px){.couple{grid-template-columns:1fr}.person-head{align-items:flex-start}.portrait,.portrait-fallback{width:116px}.panel{padding:17px 14px}}
+@media(max-width:390px){.person-head{display:block}.portrait,.portrait-fallback{display:block;margin:0 auto 12px;width:150px}.person-name,.person-dates{text-align:center}}
+
+
+}
+
+
+
+
+/* Layout corrections: consistent section rhythm and Sosa-style spouse ancestors. */
+@media screen {
+  /* Other pages: give top-level sections and adjacent content panels room to breathe. */
+  body:not(:has(.ticker)) .wrap > h2 { margin-top: 48px; margin-bottom: 14px; }
+  body:not(:has(.ticker)) .wrap > .role + h1 { margin-top: 12px; }
+  body:not(:has(.ticker)) .wrap > .lead + h2,
+  body:not(:has(.ticker)) .wrap > p + h2 { margin-top: 46px; }
+  body:has(.hero) #app > .panel + .panel { margin-top: 38px !important; }
+  body:has(.hero) .panel > h2 { margin-bottom: 18px !important; }
+  body:has(.hero) .generation-section { margin: 24px 0 30px !important; }
+
+}
+
+
+@media screen {
+  .wrap > #app > h2 { margin:46px 0 14px !important; }
+  .wrap > #app > .panel > h2,
+  .wrap > #app > .panel > .tree > h2 { margin:0 0 18px !important; }
+  .wrap > #app > .panel + .panel { margin-top:38px !important; }
+  .wrap > #app > .generation-section + .generation-section { margin-top:30px !important; }
+}
+
+
+
+/* Consistent, more generous vertical rhythm across the merged pages. */
+@media screen {
+  /* Homepage: preserve the original layout, with clearer separation of sections. */
+  body:has(.ticker) .wrap > h2 { margin-top: 40px; margin-bottom: 10px; }
+  body:has(.ticker) .grid { row-gap: 20px; }
+
+  /* Ancestor/Sosa pages: undo the overly compressed merged-card rhythm. */
+  #app .generation-section { margin: 28px 0 34px !important; }
+  #app .generation-section + .generation-section { margin-top: 32px !important; }
+  #app h3.gen { margin: 28px 0 12px !important; padding: 10px 14px !important; }
+  #app .anc-grid { gap: 14px !important; margin: 16px 0 32px !important; }
+  #app .sosa-pair { padding: 12px 14px !important; }
+  #app .sosa-pair-members { gap: 10px !important; }
+  #app .sosa-pair .anc-card { padding: 11px 10px !important; }
+
+  /* Family/person panels: consistent breathing room without changing content order. */
+  #app > .panel { margin-bottom: 30px !important; }
+  #app > .panel + .panel { margin-top: 30px !important; }
+}
+@media screen and (max-width: 650px) {
+  #app .generation-section { margin: 22px 0 28px !important; }
+  #app h3.gen { margin: 24px 0 10px !important; padding: 9px 10px !important; }
+  #app .anc-grid { gap: 10px !important; margin: 12px 0 26px !important; }
+  #app .sosa-pair { padding: 9px 8px !important; }
+  #app .sosa-pair-members { gap: 8px !important; }
+  #app .sosa-pair .anc-card { padding: 9px 8px !important; }
+}
+
+/* Zachowanie tła po scaleniu arkuszy stron: każda podstrona zachowuje własny wariant. */
+
+@media screen { body:has(.ticker){background:radial-gradient(ellipse at 20% 10%,rgba(255,255,255,.18),transparent 55%),radial-gradient(ellipse at 80% 90%,rgba(0,0,0,.18),transparent 55%),repeating-linear-gradient(0deg,rgba(0,0,0,.025) 0 2px,transparent 2px 4px),var(--paper)} body:has(.ped){background:var(--paper)} }
+
+/* Fix: nested flex trees must stretch to the full width of their parent branch.
+   Without this, the nested ULs shrink to their contents and later generations
+   become narrow, uneven and can collide with neighboring cards. */
+@media screen and (min-width:700px) {
+  .schemat {
+    display:block;
+    width:100%;
+    max-width:100%;
+    box-sizing:border-box;
+  }
+  .schemat > ul {
+    display:flex;
+    width:100%;
+    min-width:0;
+    box-sizing:border-box;
+  }
+  .schemat ul ul {
+    display:flex;
+    align-self:stretch;
+    width:100%;
+    min-width:0;
+    box-sizing:border-box;
+  }
+  .schemat li {
+    flex:1 1 0;
+    min-width:0;
+    box-sizing:border-box;
+  }
+  .schemat .sbox {
+    display:block;
+    width:100%;
+    max-width:230px;
+    min-width:0;
+    box-sizing:border-box;
+    overflow-wrap:anywhere;
+  }
+  .schemat li li li .sbox {
+    max-width:140px;
+  }
+}
+
+/* Full-width ancestry layout: carry the available width through every
+   nested generation, and let the eight great-grandparent cards use their
+   complete column instead of being capped at a narrow fixed maximum. */
+@media screen and (min-width:700px) {
+  #schematBox,
+  #schematBox .schemat-inner,
+  #schematBox .schemat {
+    display:block;
+    width:100%;
+    max-width:none;
+    box-sizing:border-box;
+  }
+  #schematBox .schemat > ul {
+    display:flex;
+    width:100%;
+    min-width:100%;
+    flex:1 1 100%;
+    justify-content:stretch;
+    box-sizing:border-box;
+  }
+  #schematBox .schemat ul ul {
+    display:flex;
+    width:100%;
+    min-width:100%;
+    flex:1 1 100%;
+    align-self:stretch;
+    justify-content:stretch;
+    box-sizing:border-box;
+  }
+  #schematBox .schemat li {
+    flex:1 1 0;
+    width:auto;
+    min-width:0;
+    box-sizing:border-box;
+  }
+  #schematBox .schemat li li li .sbox {
+    width:100%;
+    max-width:none;
+    min-width:0;
+    padding:7px 4px;
+    font-size:.78rem;
+    line-height:1.25;
+    overflow-wrap:normal;
+    word-break:normal;
+    hyphens:auto;
+  }
+}
